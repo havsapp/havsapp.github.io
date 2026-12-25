@@ -1213,7 +1213,7 @@ code {
   color: var(--muted);
 }
 
-/* ---------- Dùng thử / tải về ---------- */
+/* ---------- Trải nghiệm / tải về ---------- */
 
 .trial {
   background: linear-gradient(180deg, var(--bg) 0%, #e7f3ea 52%, var(--bg) 100%);

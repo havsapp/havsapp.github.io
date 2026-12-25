@@ -1,6 +1,6 @@
 # havsapp.github.io
 
-Trang chủ **HAVS** — kho phần mềm dùng thử cho Windows. Mỗi phần mềm có một trang riêng.
+Trang chủ **HAVS** — kho phần mềm trải nghiệm cho Windows. Mỗi phần mềm có một trang riêng.
 
 - Trang chủ (cổng nhiều phần mềm): <https://havsapp.github.io/>
 - Havs Text Search: <https://havsapp.github.io/havs-text-search/>
@@ -12,7 +12,7 @@ Trang chủ **HAVS** — kho phần mềm dùng thử cho Windows. Mỗi phần 
 ## Cấu trúc
 
 ```text
-index.html                  Trang chủ HAVS — danh mục phần mềm dùng thử
+index.html                  Trang chủ HAVS — danh mục phần mềm trải nghiệm
 havs-text-search/index.html Trang riêng của Havs Text Search (tính năng, ảnh, tải về, FAQ)
 havs-audio/index.html       Trang riêng của HAVS Audio (văn bản → giọng nói 48 kHz)
 styles.css, script.js       CSS và JS dùng chung (đường dẫn tuyệt đối từ gốc)
@@ -38,6 +38,6 @@ robots.txt, sitemap.xml     SEO
 
 ## Cập nhật khi có phiên bản mới
 
-1. Đăng tệp `.zip` và `.zip.sha256` lên kho phát hành tương ứng (`havsapp/havs-text-search` hoặc `havsapp/havs-audio`) (Releases).
-2. Cập nhật trong `index.html` gốc (mục phần mềm: phiên bản, dung lượng, SHA-256 rút gọn, URL tải) và trong trang riêng `havs-text-search/index.html` hoặc `havs-audio/index.html`: URL tải, dung lượng, mã SHA-256, số ngày dùng thử, JSON-LD.
+1. Đăng tệp `.zip` và `.zip.sha256` lên kho phát hành tương ứng (`havsapp/havs-text-search` hoặc `havsapp/havs-audio`) (Releases) — ví dụ `Havs-Text-Search-<phiên bản>-experience-windows-x64.zip` cho bản trải nghiệm.
+2. Cập nhật trong `index.html` gốc (mục phần mềm: phiên bản, dung lượng, SHA-256 rút gọn, URL tải) và trong trang riêng `havs-text-search/index.html` hoặc `havs-audio/index.html`: URL tải, dung lượng, mã SHA-256, số ngày trải nghiệm, JSON-LD.
 3. Commit và push nhánh `main`; GitHub Pages tự triển khai. Kiểm tra link tải trả 200 và SHA-256 khớp ở 3 nơi: tệp `.zip.sha256`, ghi chú phát hành GitHub, trang web.
