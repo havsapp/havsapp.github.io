@@ -3,484 +3,305 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Havs Text Search — Tìm kiếm mọi thứ trong PDF, Word, Excel ngay trên máy</title>
-  <meta name="description" content="Tìm kiếm hàng nghìn tài liệu PDF, Word, Excel trong vài mili-giây. Gõ tiếng Việt không dấu vẫn ra đúng dấu, OCR bản quét ngay trên máy, xem trước đúng trang và đúng ô. Bản dùng thử 30 ngày cho Windows 10/11.">
+  <title>HAVS — Trang phần mềm của Phạm Văn Long</title>
+  <meta name="description" content="HAVS là trang chia sẻ phần mềm của Phạm Văn Long: Havs Text Search và các phần mềm khác cho Windows, mỗi phần mềm có trang riêng và bản dùng thử đầy đủ. Liên hệ Zalo 0982 958 730 hoặc email mierpmta2024@gmail.com.">
   <meta name="theme-color" content="#0b9444">
   <link rel="canonical" href="https://havsapp.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="HAVS">
-  <meta property="og:title" content="Havs Text Search — Tìm kiếm mọi thứ trong văn bản">
-  <meta property="og:description" content="Gõ “hop dong” ra ngay “hợp đồng”. Tìm kiếm PDF, Word, Excel, OCR bản quét và xem trước đúng vị trí — tất cả trên máy của bạn. Dùng thử 30 ngày.">
+  <meta property="og:title" content="HAVS — Trang phần mềm của Phạm Văn Long">
+  <meta property="og:description" content="Những phần mềm tôi làm, chia sẻ để bạn dùng thử. Mỗi phần mềm có trang riêng và bản dùng thử đầy đủ — không cần đăng ký.">
   <meta property="og:url" content="https://havsapp.github.io/">
-  <meta property="og:image" content="https://havsapp.github.io/assets/og-cover.png">
+  <meta property="og:image" content="https://havsapp.github.io/assets/og-cover-hub.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Havs Text Search — Tìm kiếm mọi thứ trong văn bản">
-  <meta name="twitter:description" content="Tìm kiếm PDF, Word, Excel không dấu vẫn ra đúng dấu, OCR bản quét ngay trên máy. Dùng thử 30 ngày.">
-  <meta name="twitter:image" content="https://havsapp.github.io/assets/og-cover.png">
+  <meta name="twitter:title" content="HAVS — Trang phần mềm của Phạm Văn Long">
+  <meta name="twitter:description" content="Những phần mềm tôi làm, chia sẻ để bạn dùng thử. Khám phá Havs Text Search và các phần mềm tiếp theo.">
+  <meta name="twitter:image" content="https://havsapp.github.io/assets/og-cover-hub.png">
 
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/app-icon.png">
-  <link rel="preload" href="assets/fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/BeVietnamPro-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="/assets/havs-favicon.png">
+  <link rel="apple-touch-icon" href="/assets/havs-apple-touch.png">
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Havs Text Search",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Windows 10, Windows 11 (x64)",
-    "softwareVersion": "1.3.0",
-    "inLanguage": "vi",
-    "description": "Tìm kiếm mọi thứ trong văn bản: PDF, Word, Excel, OCR tài liệu quét và xem trước đúng vị trí khớp. Xử lý 100% trên máy.",
+    "@type": "WebSite",
+    "name": "HAVS",
+    "alternateName": "HAVS — Trang phần mềm của Phạm Văn Long",
     "url": "https://havsapp.github.io/",
-    "downloadUrl": "https://github.com/havsapp/havs-text-search/releases/download/v1.3.0/Havs-Text-Search-1.3.0-windows-x64.zip",
-    "screenshot": "https://havsapp.github.io/assets/screenshots/hero.png",
-    "publisher": { "@type": "Organization", "name": "HAVS", "url": "https://havsapp.github.io/" },
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND", "description": "Bản dùng thử 30 ngày" }
+    "inLanguage": "vi",
+    "description": "Trang chia sẻ phần mềm của Phạm Văn Long. Mỗi phần mềm có bản dùng thử riêng.",
+    "author": { "@type": "Person", "name": "Phạm Văn Long", "url": "https://havsapp.github.io/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "HAVS",
+      "url": "https://havsapp.github.io/",
+      "founder": { "@type": "Person", "name": "Phạm Văn Long" },
+      "contactPoint": [
+        { "@type": "ContactPoint", "contactType": "customer support", "url": "https://zalo.me/0982958730", "availableLanguage": "Vietnamese" },
+        { "@type": "ContactPoint", "contactType": "customer support", "email": "mierpmta2024@gmail.com", "availableLanguage": "Vietnamese" }
+      ]
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Havs Text Search",
+            "url": "https://havsapp.github.io/havs-text-search/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11 (x64)",
+            "softwareVersion": "1.3.0"
+          }
+        }
+      ]
+    }
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 
-  <!-- Bộ biểu tượng dùng chung -->
   <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 9.8 4.1-1.4 7-5.4 7-9.8V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
-    <symbol id="i-files" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
-    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10M9 9h6M9 15h6"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 9.8 4.1-1.4 7-5.4 7-9.8V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
-    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
-    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v5l-4 2v-7L4 5Z"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-zalo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0068ff"/><path d="M24 10.5c-7.6 0-13.8 5.4-13.8 12 0 3.7 1.9 7 4.9 9.2-.2 1.7-.9 3.3-2.1 4.6 2.4-.2 4.6-1.1 6.3-2.4 1.5.4 3.1.6 4.7.6 7.6 0 13.8-5.4 13.8-12s-6.2-12-13.8-12Z" fill="#ffffff"/><text x="24" y="27.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#0068ff">Zalo</text></symbol>
   </svg>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="HAVS — Havs Text Search, về đầu trang">
-        <img src="assets/app-icon.png" width="38" height="38" alt="" class="brand-icon">
+      <a class="brand" href="/" aria-label="HAVS — trang chủ">
+        <img src="/assets/havs-logo.png" width="38" height="38" alt="" class="brand-icon">
         <span class="brand-text">
           <span class="brand-name">HAVS</span>
-          <span class="brand-product">Havs Text Search</span>
+          <span class="brand-product">Phần mềm của Phạm Văn Long</span>
         </span>
       </a>
       <nav class="site-nav" aria-label="Điều hướng chính">
-        <a href="#tinh-nang">Tính năng</a>
-        <a href="#cach-dung">Cách dùng</a>
-        <a href="#tai-ve">Dùng thử</a>
-        <a href="#cau-hoi">Câu hỏi</a>
+        <a href="#phan-mem">Phần mềm</a>
+        <a href="#lien-he">Liên hệ</a>
+        <a href="/havs-text-search/">Havs Text Search</a>
       </nav>
-      <a class="btn btn-primary btn-sm header-cta" href="#tai-ve">
-        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-        <span>Tải bản dùng thử</span>
+      <a class="btn btn-zalo btn-sm header-cta" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+        <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+        <span>Chat Zalo</span>
       </a>
     </div>
   </header>
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero hub-hero" id="top" aria-labelledby="hub-title">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="pulse-dot" aria-hidden="true"></span>
-            Bản dùng thử 30 ngày · Windows 10/11 x64
+            HAVS · Trang phần mềm của Phạm Văn Long
           </p>
-          <h1 id="hero-title">Tìm kiếm <span class="hl">mọi thứ</span> trong văn bản.</h1>
+          <h1 id="hub-title">Những phần mềm tôi làm, <span class="hl">chia sẻ</span> để bạn dùng thử.</h1>
           <p class="hero-lead">
-            Hàng nghìn PDF, Word, Excel — gõ <code>hop dong</code> là ra ngay <strong>“hợp đồng”</strong>.
-            Lập chỉ mục toàn bộ tài liệu, OCR bản quét ngay trên máy và xem trước đúng trang, đúng ô
-            chỉ với một cú nhấp.
+            Tôi là Phạm Văn Long. HAVS là nơi tôi giới thiệu các phần mềm do mình phát triển cho Windows —
+            mỗi phần mềm có trang riêng, bản dùng thử đầy đủ tính năng và được hỗ trợ trực tiếp qua Zalo hoặc email.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/havsapp/havs-text-search/releases/download/v1.3.0/Havs-Text-Search-1.3.0-windows-x64.zip">
-              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-              Tải bản dùng thử
-            </a>
-            <a class="btn btn-ghost btn-lg" href="#tinh-nang">
-              Xem tính năng
+            <a class="btn btn-primary btn-lg" href="#phan-mem">
+              Xem phần mềm
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-zalo btn-lg" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+              <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+              Chat Zalo: 0982 958 730
             </a>
           </div>
           <ul class="hero-meta" role="list">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Miễn phí dùng thử 30 ngày</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dùng thử trước khi quyết định</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Không cần đăng ký</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 tệp <code>.exe</code>, không cần cài đặt</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hỗ trợ trực tiếp qua Zalo &amp; email</li>
           </ul>
         </div>
 
-        <div class="hero-media">
-          <div class="shot shot-hero">
-            <img src="assets/screenshots/hero.png" width="1920" height="1030"
-                 alt="Giao diện Havs Text Search: tìm kiếm “hợp đồng + hải dương” trả về 6 đoạn khớp trong 5 tài liệu, bên phải là bản xem trước PDF trang 3 với vị trí khớp được tô sáng.">
+        <div class="hero-media hub-visual">
+          <div class="shelf-card">
+            <div class="shelf-head">
+              <span class="shelf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Kho phần mềm HAVS</span>
+            </div>
+            <a class="shelf-item" href="/havs-text-search/">
+              <img src="/assets/app-icon.png" width="44" height="44" alt="" class="shelf-app-icon">
+              <span class="shelf-item-text">
+                <strong>Havs Text Search</strong>
+                <small>Tìm kiếm PDF · Word · Excel</small>
+              </span>
+              <span class="shelf-badge">Dùng thử</span>
+            </a>
+            <div class="shelf-item soon">
+              <span class="shelf-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              <span class="shelf-item-text">
+                <strong>Phần mềm tiếp theo</strong>
+                <small>Đang hoàn thiện</small>
+              </span>
+              <span class="shelf-badge soon">Sắp ra mắt</span>
+            </div>
+            <div class="shelf-foot">
+              <span>Windows 10/11</span><span aria-hidden="true">·</span>
+              <span>Không cần đăng ký</span><span aria-hidden="true">·</span>
+              <span>Dùng thử trước</span>
+            </div>
           </div>
-          <div class="float-card float-query" aria-hidden="true">
-            <span class="float-label">Gõ không dấu</span>
-            <span class="query-demo"><code>hop dong</code><svg class="icon"><use href="#i-arrow"/></svg><mark>hợp đồng</mark></span>
+          <div class="float-card shelf-float-top" aria-hidden="true">
+            <svg class="icon"><use href="#i-shield"/></svg>
+            <span><strong>Chạy trên máy</strong> · riêng tư</span>
           </div>
-          <div class="float-card float-speed" aria-hidden="true">
-            <svg class="icon"><use href="#i-bolt"/></svg>
-            <span><strong>6 đoạn khớp</strong> · 2 ms</span>
+          <div class="float-card shelf-float-bottom" aria-hidden="true">
+            <svg class="icon"><use href="#i-check"/></svg>
+            <span>Dùng thử <strong>đầy đủ</strong> trước khi quyết định</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TRUST STRIP -->
-    <section class="trust" aria-label="Điểm nổi bật của Havs Text Search">
+    <!-- TRUST -->
+    <section class="trust" aria-label="Nguyên tắc của HAVS">
       <div class="container trust-grid">
         <div class="trust-item">
-          <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
-          <div><strong>100% trên máy</strong><span>Tài liệu không rời khỏi máy tính của bạn.</span></div>
+          <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+          <div><strong>Dùng thử trước</strong><span>Mỗi phần mềm đều có bản dùng thử đầy đủ tính năng.</span></div>
         </div>
         <div class="trust-item">
-          <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
-          <div><strong>Kết quả trong vài mili-giây</strong><span>Tìm trên chỉ mục đã dựng sẵn của cả thư viện.</span></div>
+          <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div><strong>Chạy trên máy</strong><span>Phần mềm xử lý cục bộ, không gửi dữ liệu lên mạng.</span></div>
         </div>
         <div class="trust-item">
-          <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
-          <div><strong>PDF · Word · Excel</strong><span>Một chỗ tìm cho mọi định dạng văn phòng.</span></div>
+          <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+          <div><strong>Tiếng Việt</strong><span>Giao diện và trải nghiệm viết cho người dùng Việt.</span></div>
         </div>
         <div class="trust-item">
-          <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
-          <div><strong>OCR tiếng Việt</strong><span>Bản quét, giấy tờ chụp — nhận dạng ngay trên máy.</span></div>
+          <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <div><strong>Hỗ trợ trực tiếp</strong><span>Chat Zalo hoặc email — không qua trung gian.</span></div>
         </div>
       </div>
     </section>
 
-    <!-- FEATURES -->
-    <section class="section features" id="tinh-nang" aria-labelledby="features-title">
+    <!-- DANH MỤC PHẦN MỀM -->
+    <section class="section hub-products" id="phan-mem" aria-labelledby="hub-products-title">
       <div class="container">
         <header class="section-head">
-          <p class="kicker">Tính năng</p>
-          <h2 id="features-title">Tra cứu tài liệu, không phải mở từng tệp rồi bấm Ctrl+F</h2>
-          <p class="section-lead">Mọi thứ bạn cần để tìm đúng thông tin trong kho tài liệu — gói gọn trong một tệp <code>.exe</code> chạy ngay trên Windows.</p>
+          <p class="kicker">Danh mục phần mềm</p>
+          <h2 id="hub-products-title">Chọn phần mềm để dùng thử</h2>
+          <p class="section-lead">Mỗi phần mềm có trang riêng với tính năng, ảnh chụp, bản dùng thử và hướng dẫn sử dụng.</p>
         </header>
 
-        <article class="feature-row">
-          <div class="feature-copy">
-            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Tìm kiếm tiếng Việt</p>
-            <h3>Gõ không dấu, vẫn ra đúng dấu</h3>
-            <p>Chỉ cần gõ <code>hop dong</code> hay <code>hai duong</code> — vẫn tìm đúng <strong>“hợp đồng”</strong>, <strong>“Hải Dương”</strong>, kể cả chữ <strong>đ</strong>. Nối nhiều cụm bằng dấu <code>+</code> để lọc chính xác khi cả hai phải xuất hiện trong cùng một đoạn.</p>
-            <ul class="ticks" role="list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Cụm từ chính xác, không phân biệt hoa thường hay dấu</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Nối cụm bằng <code>+</code>, bọc ngoặc kép khi cần</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Lọc theo định dạng PDF / Word / Excel, thư mục và ngày cập nhật</li>
-            </ul>
-            <div class="query-chips" aria-label="Ví dụ truy vấn">
-              <code>hop dong</code>
-              <code>hợp đồng + hải dương</code>
-              <code>"nguyen van dao" + "hai duong"</code>
-            </div>
-          </div>
-          <figure class="feature-media">
-            <div class="shot">
-              <img src="assets/screenshots/excel-preview.png" width="1742" height="973" loading="lazy"
-                   alt="Tìm “hop dong” trong tệp Excel: kết quả tô sáng từ “hợp đồng” trong ô B4 và bản xem trước bảng tính nhảy đúng tới ô đó.">
-            </div>
-            <figcaption>Tìm <code>hop dong</code> trong Excel — nhảy thẳng tới ô khớp.</figcaption>
-          </figure>
-        </article>
-
-        <article class="feature-row reverse">
-          <div class="feature-copy">
-            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Xem trước tại chỗ</p>
-            <h3>Đúng trang, đúng ô, đúng đoạn</h3>
-            <p>Không cần mở phần mềm nào khác. Kết quả được tô sáng ngay trong bản xem trước PDF, bảng tính Excel hay đoạn văn Word — rồi bạn có thể mở tệp gốc ở chế độ chỉ đọc, nhảy đúng vị trí khớp.</p>
-            <ul class="ticks" role="list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Xem trước PDF theo trang, tô sáng vị trí khớp</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Xem trước Excel theo sheet, nhảy đúng ô khớp</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mở tệp gốc trong Word/Excel/Edge bằng chế độ read-only</li>
-            </ul>
-          </div>
-          <figure class="feature-media">
-            <div class="mock mock-preview" role="img" aria-label="Minh hoạ bản xem trước PDF: trang 3 của một hợp đồng mẫu với hai đoạn văn được tô sáng tại vị trí khớp từ khoá.">
-              <div class="mock-bar">
-                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="mock-title">Hợp đồng mẫu.pdf · Trang 3 / 3</span>
-                <span class="mock-tools" aria-hidden="true"><i>−</i><i>100%</i><i>+</i></span>
+        <div class="hub-products-grid">
+          <article class="app-card" aria-labelledby="app-hts-title">
+            <a class="app-card-media" href="/havs-text-search/" aria-label="Xem chi tiết và tải bản dùng thử Havs Text Search">
+              <div class="shot">
+                <img src="/assets/screenshots/hero.png" width="1920" height="1030" loading="lazy"
+                     alt="Giao diện Havs Text Search: tìm kiếm “hợp đồng + hải dương” trả về 6 đoạn khớp trong 5 tài liệu, bên phải là bản xem trước PDF với vị trí khớp được tô sáng.">
               </div>
-              <div class="mock-doc">
-                <div class="mock-page">
-                  <p class="mock-overline">Hợp đồng mẫu</p>
-                  <h4>Điều khoản thanh toán</h4>
-                  <p class="mock-line">Thanh toán <mark>hợp đồng</mark> trong vòng 30 ngày kể từ ngày nghiệm thu.</p>
-                  <p class="mock-line">Mọi tranh chấp được giải quyết tại tòa án <mark>Hải Dương</mark>.</p>
-                  <p class="mock-line subtle">Các điều khoản khác được quy định tại phụ lục hợp đồng…</p>
-                </div>
-                <span class="mock-chip">2 điểm tô sáng</span>
-              </div>
-              <p class="mock-foot">Xem trước ngay trong ứng dụng — mở tệp gốc chỉ đọc khi cần.</p>
-            </div>
-            <figcaption>Minh hoạ bản xem trước PDF — vị trí khớp được tô sáng.</figcaption>
-          </figure>
-        </article>
-
-        <article class="feature-row">
-          <div class="feature-copy">
-            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>OCR tại chỗ</p>
-            <h3>OCR bản quét, không cần Internet</h3>
-            <p>PDF scan, giấy tờ chụp hay hóa đơn không có lớp văn bản vẫn tìm được. Bật <strong>OCR tài liệu quét</strong> trong Cài đặt và chạy OCR cho các tài liệu được đánh dấu — toàn bộ diễn ra trên máy.</p>
-            <ul class="ticks" role="list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Model nhận dạng tiếng Việt đóng gói sẵn trong ứng dụng</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Không tải model khi chạy, không cần kết nối mạng</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Chủ động bật/tắt, chỉ xử lý tài liệu đang cần OCR</li>
-            </ul>
-          </div>
-          <figure class="feature-media">
-            <div class="shot">
-              <img src="assets/screenshots/settings.png" width="1742" height="973" loading="lazy"
-                   alt="Trang Cài đặt của Havs Text Search: mục OCR tài liệu quét với trạng thái OCR sẵn sàng và vị trí lưu database.">
-            </div>
-            <figcaption>Bật OCR trong Cài đặt — trạng thái sẵn sàng hiển thị ngay.</figcaption>
-          </figure>
-        </article>
-
-        <article class="feature-row reverse">
-          <div class="feature-copy">
-            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Thư viện &amp; an toàn dữ liệu</p>
-            <h3>Thêm thư mục một lần, tìm mãi về sau</h3>
-            <p>Chỉ định các thư mục chứa tài liệu, để ứng dụng quét và lập chỉ mục. Từ đó mọi tìm kiếm đều chạy trên chỉ mục cục bộ — nhanh, kể cả khi thư viện có hàng nghìn tệp.</p>
-            <ul class="ticks" role="list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Theo dõi nhiều thư mục, làm mới từng thư mục khi cần</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tiến trình quét, index và OCR hiển thị ở thanh trạng thái</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tệp gốc luôn được mở chỉ đọc — không sửa, không đổi tên, không xoá</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dữ liệu lưu tại <code>%LOCALAPPDATA%\Havs-Text-Search\</code></li>
-            </ul>
-          </div>
-          <figure class="feature-media">
-            <div class="mock mock-library" role="img" aria-label="Minh hoạ tổng quan thư viện: 4 thẻ thống kê (tổng tệp, đã index, cần OCR, lỗi) và danh sách thư mục theo dõi.">
-              <div class="mock-bar">
-                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="mock-title">Thư viện tài liệu</span>
-                <span class="mock-pill">Sẵn sàng</span>
-              </div>
-              <div class="mock-lib">
-                <div class="mock-stats">
-                  <div class="mock-stat"><strong>1.248</strong><span>Tổng tệp</span></div>
-                  <div class="mock-stat ok"><strong>1.240</strong><span>Đã index</span></div>
-                  <div class="mock-stat warn"><strong>6</strong><span>Cần OCR</span></div>
-                  <div class="mock-stat"><strong>0</strong><span>Lỗi</span></div>
-                </div>
-                <div class="mock-folders">
-                  <div class="mock-folder">
-                    <span class="mock-dot" aria-hidden="true"></span>
-                    <div><strong>Hợp đồng 2026</strong><small>412 tài liệu · Đã index</small></div>
-                    <span class="mock-tag">Đã index</span>
-                  </div>
-                  <div class="mock-folder">
-                    <span class="mock-dot" aria-hidden="true"></span>
-                    <div><strong>Biểu mẫu &amp; báo giá</strong><small>136 tài liệu · Đã index</small></div>
-                    <span class="mock-tag">Đã index</span>
-                  </div>
-                  <div class="mock-folder">
-                    <span class="mock-dot orange" aria-hidden="true"></span>
-                    <div><strong>Hồ sơ quét</strong><small>6 tài liệu · Chờ OCR</small></div>
-                    <span class="mock-tag orange">Cần OCR</span>
-                  </div>
-                </div>
-              </div>
-              <p class="mock-foot">Tệp gốc luôn được mở chỉ đọc — không sửa, không đổi tên, không xoá.</p>
-            </div>
-            <figcaption>Minh hoạ tổng quan thư viện — số liệu và tên thư mục chỉ để minh hoạ.</figcaption>
-          </figure>
-        </article>
-
-        <div class="mini-grid" aria-label="Các khả năng khác">
-          <div class="mini-card">
-            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
-            <h4>Tiếng Việt không dấu</h4>
-            <p>Chuẩn hoá dấu và chữ <strong>đ</strong>: gõ thế nào cũng tìm đúng từ.</p>
-          </div>
-          <div class="mini-card">
-            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg></span>
-            <h4>Bộ lọc linh hoạt</h4>
-            <p>Lọc theo định dạng, thư mục và khoảng ngày cập nhật tài liệu.</p>
-          </div>
-          <div class="mini-card">
-            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
-            <h4>Word, Excel, PDF</h4>
-            <p>Hỗ trợ <code>.pdf, .doc, .docx, .xls, .xlsx</code>.</p>
-          </div>
-          <div class="mini-card">
-            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
-            <h4>API cục bộ (nâng cao)</h4>
-            <p>HTTP API trên <code>127.0.0.1</code> kèm token để tích hợp với công cụ khác.</p>
-          </div>
-          <div class="mini-card">
-            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
-            <h4>Riêng tư</h4>
-            <p>Không gửi nội dung tài liệu ra mạng. Không tài khoản, không đám mây.</p>
-          </div>
-          <div class="mini-card">
-            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
-            <h4>Gọn nhẹ</h4>
-            <p>Một tệp <code>.exe</code> portable, không cần cài đặt hay cài thêm runtime.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEPS -->
-    <section class="section steps" id="cach-dung" aria-labelledby="steps-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="kicker">Cách dùng</p>
-          <h2 id="steps-title">Bắt đầu trong 3 bước</h2>
-        </header>
-        <ol class="steps-grid" role="list">
-          <li class="step-card">
-            <span class="step-num" aria-hidden="true">01</span>
-            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
-            <h3>Thêm thư mục</h3>
-            <p>Mở tab <strong>Thư viện</strong> → <strong>Thêm thư mục</strong> → chọn nơi chứa tài liệu cần tra cứu.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-num" aria-hidden="true">02</span>
-            <span class="step-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
-            <h3>Quét &amp; lập chỉ mục</h3>
-            <p>Bấm <strong>Quét thư viện</strong>. Tài liệu không có lớp văn bản sẽ được đánh dấu để OCR khi bạn bật.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-num" aria-hidden="true">03</span>
-            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
-            <h3>Tìm &amp; xem trước</h3>
-            <p>Sang tab <strong>Tìm kiếm</strong>, gõ từ khóa, xem kết quả tô sáng và mở đúng trang hoặc ô khớp.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- TRIAL / DOWNLOAD -->
-    <section class="section trial" id="tai-ve" aria-labelledby="trial-title">
-      <div class="container">
-        <div class="trial-card">
-          <div class="trial-info">
-            <p class="kicker">Bản dùng thử</p>
-            <h2 id="trial-title">Dùng thử đầy đủ tính năng trong 30 ngày</h2>
-            <p class="trial-lead">Không cần đăng ký, không cần tài khoản, không cần mạng. Thời gian dùng thử được tính từ lần chạy đầu tiên trên máy của bạn.</p>
-            <ul class="ticks" role="list">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Đầy đủ tính năng: tìm kiếm, OCR, xem trước, thư viện</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Chạy offline 100%, không gửi tài liệu đi đâu</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hết 30 ngày: ứng dụng khóa và hiển thị hướng dẫn nhận bản chính thức</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Thư viện và chỉ mục tài liệu của bạn vẫn được giữ nguyên</li>
-            </ul>
-            <p class="trial-contact">Cần bản sử dụng chính thức hoặc có câu hỏi? <a href="https://github.com/havsapp/havs-text-search/issues" target="_blank" rel="noopener">Gửi liên hệ cho HAVS</a>.</p>
-          </div>
-
-          <div class="download-card">
-            <div class="download-head">
-              <img src="assets/app-icon.png" width="56" height="56" alt="" class="download-icon">
-              <div>
-                <h3>Havs Text Search <span class="ver">v1.3.0</span></h3>
-                <p class="download-sub">Bản dùng thử 30 ngày · Windows 10/11 x64</p>
-              </div>
-            </div>
-
-            <a class="btn btn-primary btn-block btn-lg" href="https://github.com/havsapp/havs-text-search/releases/download/v1.3.0/Havs-Text-Search-1.3.0-windows-x64.zip">
-              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-              Tải bản dùng thử (.zip)
+              <span class="app-status">Đang mở dùng thử</span>
             </a>
-            <p class="download-meta">73,0 MB · 1 tệp <code>.exe</code> sau khi giải nén · Không cần cài đặt</p>
-
-            <div class="sha-box">
-              <div class="sha-head">
-                <span>SHA-256</span>
-                <button class="copy-btn" type="button" data-copy="99397d1411b325b13ebca2867dab7a6c2a584270a992f8bf37a366f93612fabc" hidden>
-                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
-                  <span data-copy-label>Sao chép</span>
-                </button>
+            <div class="app-card-body">
+              <div class="app-card-head">
+                <img src="/assets/app-icon.png" width="54" height="54" alt="" class="app-card-icon">
+                <div>
+                  <h3 id="app-hts-title">Havs Text Search <span class="ver">v1.3.0</span></h3>
+                  <p class="app-card-tag">Tìm kiếm mọi thứ trong văn bản</p>
+                </div>
               </div>
-              <code class="sha-value" id="sha-value">99397d1411b325b13ebca2867dab7a6c2a584270a992f8bf37a366f93612fabc</code>
+              <p class="app-card-desc">
+                Hàng nghìn PDF, Word, Excel trong một chỗ: gõ <code>hop dong</code> là ra <strong>“hợp đồng”</strong>,
+                OCR bản quét ngay trên máy và xem trước đúng trang, đúng ô chỉ với một cú nhấp.
+              </p>
+              <ul class="ticks" role="list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tìm tiếng Việt không dấu, nối cụm bằng dấu <code>+</code></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>OCR tài liệu quét đóng gói sẵn, không cần Internet</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Xem trước PDF / Excel / Word, mở tệp gốc chỉ đọc</li>
+              </ul>
+              <div class="app-meta" aria-label="Thông tin bản dùng thử">
+                <span>Windows 10/11 x64</span>
+                <span>73,0 MB</span>
+                <span>v1.3.0</span>
+                <span>Dùng thử 30 ngày</span>
+              </div>
+              <div class="app-download" id="tai-ve">
+                <div class="app-actions">
+                  <a class="btn btn-primary btn-lg" href="/havs-text-search/">
+                    Xem chi tiết &amp; tải về
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </a>
+                  <a class="btn btn-ghost btn-lg" href="https://github.com/havsapp/havs-text-search/releases/download/v1.3.0/Havs-Text-Search-1.3.0-windows-x64.zip">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                    Tải trực tiếp (.zip)
+                  </a>
+                </div>
+                <p class="app-sha">
+                  SHA-256 (v1.3.0): <code>99397d14…fabc</code> —
+                  <a href="/havs-text-search/#tai-ve">xem đầy đủ &amp; cách kiểm tra</a>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <aside class="hub-side" aria-label="Thông tin thêm">
+            <div class="side-card soon-card">
+              <span class="soon-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              <h3>Phần mềm tiếp theo</h3>
+              <p>Tôi đang hoàn thiện thêm các phần mềm khác. Nhận thông báo khi có bản dùng thử mới qua Zalo hoặc email.</p>
+              <div class="soon-actions">
+                <a class="btn btn-zalo" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+                  <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+                  Zalo: 0982 958 730
+                </a>
+                <a class="btn btn-ghost" href="mailto:mierpmta2024@gmail.com">
+                  <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                  Email
+                </a>
+              </div>
             </div>
 
-            <ol class="install-steps" role="list">
-              <li>Tải tệp <code>.zip</code> về máy</li>
-              <li>Giải nén ra thư mục bất kỳ</li>
-              <li>Chạy <code>havs-text-search.exe</code></li>
-            </ol>
-
-            <div class="smart-note">
-              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-              <p><strong>Bản dựng chưa ký số:</strong> Windows SmartScreen có thể hiện cảnh báo. Bấm <em>More info</em> → <em>Run anyway</em>, và nên đối chiếu mã SHA-256 ở trên trước khi chạy.</p>
+            <div class="side-card contact-card" id="lien-he">
+              <p class="kicker">Liên hệ</p>
+              <h3>Cần hỗ trợ hoặc nhận bản chính thức?</h3>
+              <ul class="contact-list" role="list">
+                <li>
+                  <a class="contact-link" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+                    <span class="contact-ico"><svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg></span>
+                    <span class="contact-text"><small>Zalo</small><strong>0982 958 730</strong></span>
+                    <svg class="icon contact-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="contact-link" href="mailto:mierpmta2024@gmail.com">
+                    <span class="contact-ico mail"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                    <span class="contact-text"><small>Email</small><strong>mierpmta2024@gmail.com</strong></span>
+                    <svg class="icon contact-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="contact-link" href="https://github.com/havsapp/havs-text-search/releases" target="_blank" rel="noopener">
+                    <span class="contact-ico gray"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                    <span class="contact-text"><small>Bản phát hành</small><strong>github.com/havsapp</strong></span>
+                    <svg class="icon contact-go" aria-hidden="true"><use href="#i-external"/></svg>
+                  </a>
+                </li>
+              </ul>
             </div>
-
-            <a class="text-link" href="https://github.com/havsapp/havs-text-search/releases" target="_blank" rel="noopener">
-              Xem tất cả bản phát hành trên GitHub
-              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section faq" id="cau-hoi" aria-labelledby="faq-title">
-      <div class="container faq-wrap">
-        <header class="section-head left">
-          <p class="kicker">Câu hỏi thường gặp</p>
-          <h2 id="faq-title">Những điều bạn có thể đang thắc mắc</h2>
-        </header>
-        <div class="faq-list">
-          <details>
-            <summary>Bản dùng thử có giới hạn gì?</summary>
-            <p>Bản dùng thử dùng đầy đủ tính năng trong <strong>30 ngày</strong> kể từ lần chạy đầu tiên. Không cần đăng ký tài khoản và không cần kết nối mạng. Khi hết 30 ngày, ứng dụng khóa và hiển thị thông báo để bạn liên hệ HAVS nhận bản sử dụng chính thức.</p>
-          </details>
-          <details>
-            <summary>Hết hạn dùng thử thì dữ liệu của tôi có mất không?</summary>
-            <p>Không. Thư viện, chỉ mục tìm kiếm và cấu hình vẫn nằm nguyên trên máy tại <code>%LOCALAPPDATA%\Havs-Text-Search\</code>. Khi dùng bản chính thức, bạn tiếp tục với đúng dữ liệu đã lập chỉ mục trước đó.</p>
-          </details>
-          <details>
-            <summary>Ứng dụng có gửi tài liệu của tôi lên mạng không?</summary>
-            <p>Không. Toàn bộ quá trình trích xuất văn bản, lập chỉ mục, OCR và xem trước diễn ra cục bộ trên máy. Ứng dụng không có tính năng gửi nội dung tài liệu ra ngoài; API nội bộ chỉ lắng nghe trên <code>127.0.0.1</code> và yêu cầu token. Trạng thái dùng thử (ngày bắt đầu, lần chạy gần nhất) cũng chỉ lưu cục bộ trên máy. Bạn có thể rút mạng và vẫn sử dụng bình thường.</p>
-          </details>
-          <details>
-            <summary>Vì sao Windows hiện cảnh báo khi tôi chạy tệp .exe?</summary>
-            <p>Bản dựng chưa có chữ ký số nên SmartScreen có thể cảnh báo với phần mềm mới. Bạn bấm <em>More info</em> → <em>Run anyway</em>. Để yên tâm, hãy đối chiếu mã SHA-256 của tệp tải về với mã công bố trên trang này trước khi chạy.</p>
-          </details>
-          <details>
-            <summary>Tôi có cần cài Microsoft Office hay Internet không?</summary>
-            <p>Không bắt buộc. Havs Text Search tự đọc PDF, Word và Excel. Nếu máy có Microsoft Word/Excel, ứng dụng tận dụng thêm để chuyển Word sang PDF có số trang thật và mở tệp gốc đúng trang, đúng ô. Microsoft Edge được dùng để mở PDF đúng trang. OCR đã kèm model tiếng Việt đóng gói sẵn nên không cần Internet.</p>
-          </details>
-          <details>
-            <summary>Cấu hình máy cần những gì?</summary>
-            <p>Windows 10 hoặc Windows 11 bản 64-bit. Ứng dụng là một tệp portable, không cần cài đặt và không cần cài thêm Python, Node.js hay runtime nào khác. Dung lượng tải về khoảng 73,0 MB.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT CTA -->
-    <section class="contact" aria-labelledby="contact-title">
-      <div class="container contact-inner">
-        <div>
-          <h2 id="contact-title">Cần bản chính thức hoặc muốn báo lỗi?</h2>
-          <p>Gửi góp ý cho HAVS để được hỗ trợ và nhận bản sử dụng chính thức.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/havsapp/havs-text-search/issues" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
-            Liên hệ HAVS
-          </a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/havsapp/havs-text-search/releases" target="_blank" rel="noopener">
-            Tất cả bản phát hành
-            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-          </a>
+          </aside>
         </div>
       </div>
     </section>
@@ -489,26 +310,26 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/app-icon.png" width="32" height="32" alt="" class="brand-icon">
+        <img src="/assets/havs-logo.png" width="32" height="32" alt="" class="brand-icon">
         <div>
-          <strong>HAVS · Havs Text Search</strong>
-          <p>Tìm kiếm mọi thứ trong văn bản — chính xác từng chữ.</p>
+          <strong>HAVS</strong>
+          <p>Trang chia sẻ phần mềm của Phạm Văn Long — mỗi phần mềm đều có bản dùng thử.</p>
         </div>
       </div>
       <nav class="footer-nav" aria-label="Liên kết chân trang">
-        <a href="#tinh-nang">Tính năng</a>
-        <a href="#cach-dung">Cách dùng</a>
-        <a href="#tai-ve">Dùng thử</a>
-        <a href="#cau-hoi">Câu hỏi</a>
-        <a href="https://github.com/havsapp/havs-text-search/releases" target="_blank" rel="noopener">GitHub</a>
+        <a href="#phan-mem">Phần mềm</a>
+        <a href="/havs-text-search/">Havs Text Search</a>
+        <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">Zalo</a>
+        <a href="mailto:mierpmta2024@gmail.com">Email</a>
+        <a href="https://github.com/havsapp" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
     <div class="container footer-bottom">
-      <p>© 2026 HAVS · Phạm Văn Long. Havs Text Search là phần mềm dành cho Windows 10/11 x64.</p>
+      <p>© 2026 HAVS · Phạm Văn Long.</p>
       <p>Không thu thập dữ liệu · Không cookie theo dõi</p>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="/script.js" defer></script>
 </body>
 </html>

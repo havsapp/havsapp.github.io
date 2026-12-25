@@ -1,20 +1,33 @@
 # havsapp.github.io
 
-Trang giới thiệu **Havs Text Search** — phần mềm tìm kiếm tài liệu PDF, Word, Excel trên Windows.
+Trang chủ **HAVS** — kho phần mềm dùng thử cho Windows. Mỗi phần mềm có một trang riêng.
 
-- Trang: <https://havsapp.github.io>
+- Trang chủ (cổng nhiều phần mềm): <https://havsapp.github.io/>
+- Havs Text Search: <https://havsapp.github.io/havs-text-search/>
 - Bản tải về (zip + SHA-256): <https://github.com/havsapp/havs-text-search/releases>
-- Mã nguồn ứng dụng: kho riêng tư của MiERP (không nằm trong kho này).
+- Liên hệ: Zalo [0982 958 730](https://zalo.me/0982958730) · Email <mierpmta2024@gmail.com>
 
 ## Cấu trúc
 
-- `index.html`, `styles.css`, `script.js` — trang tĩnh, không cần bước build.
-- `assets/` — icon, font Be Vietnam Pro (OFL), ảnh chụp màn hình, ảnh chia sẻ mạng xã hội.
-- `.nojekyll` — tắt xử lý Jekyll để phục vụ nguyên trạng tệp tĩnh.
+```text
+index.html                  Trang chủ HAVS — danh mục phần mềm dùng thử
+havs-text-search/index.html Trang riêng của Havs Text Search (tính năng, ảnh, tải về, FAQ)
+styles.css, script.js       CSS và JS dùng chung (đường dẫn tuyệt đối từ gốc)
+assets/                     icon, font Be Vietnam Pro (OFL), ảnh chụp, ảnh OG
+  screenshots/              Chỉ dùng ảnh không chứa tài liệu nội bộ
+robots.txt, sitemap.xml     SEO
+.nojekyll                  Tắt xử lý Jekyll để phục vụ nguyên trạng tệp tĩnh
+```
+
+## Thêm phần mềm mới
+
+1. Tạo thư mục `ten-phan-mem/index.html` (chép từ `havs-text-search/index.html` rồi sửa nội dung; cập nhật `canonical`, `og:url`, JSON-LD).
+2. Trong `index.html` ở gốc: đổi thẻ "Phần mềm tiếp theo" thành thẻ phần mềm mới (hoặc thêm thẻ vào `.hub-products-grid`).
+3. Thêm URL vào `sitemap.xml` và giữ ảnh mới trong `assets/screenshots/` (chỉ ảnh đã kiểm duyệt, không có tài liệu thật).
+4. Commit và push nhánh `main`; GitHub Pages tự triển khai.
 
 ## Cập nhật khi có phiên bản mới
 
 1. Đăng tệp `.zip` và `.zip.sha256` lên kho `havsapp/havs-text-search` (Releases).
-2. Cập nhật trong `index.html`: URL tải, dung lượng, mã SHA-256 (các chỗ đang ghi `v1.3.0`, `{{...}}` đã được thay bằng giá trị thật), số ngày dùng thử và ghi chú phiên bản.
-3. Cập nhật `softwareVersion` trong JSON-LD và `lastmod` trong `sitemap.xml` nếu cần.
-4. Commit và push lên nhánh `main`; GitHub Pages tự triển khai.
+2. Cập nhật trong `index.html` gốc (mục `Havs Text Search`: `v1.3.0`, dung lượng) và trong `havs-text-search/index.html`: URL tải, dung lượng, mã SHA-256, số ngày dùng thử, JSON-LD.
+3. Commit và push nhánh `main`.

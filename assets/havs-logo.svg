@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HAVS">
+  <defs>
+    <linearGradient id="havs-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#109e4c"/>
+      <stop offset="1" stop-color="#065c2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#havs-bg)"/>
+  <rect x="142" y="118" width="74" height="276" rx="26" fill="#ffffff"/>
+  <rect x="296" y="118" width="74" height="276" rx="26" fill="#ffffff"/>
+  <rect x="142" y="218" width="228" height="76" rx="24" fill="#f7941d"/>
+</svg>
