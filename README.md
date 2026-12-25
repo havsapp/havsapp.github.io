@@ -5,6 +5,7 @@ Trang chủ **HAVS** — kho phần mềm trải nghiệm cho Windows. Mỗi ph�
 - Trang chủ (cổng nhiều phần mềm): <https://havsapp.github.io/>
 - Havs Text Search: <https://havsapp.github.io/havs-text-search/>
   · Bản tải về (zip + SHA-256): <https://github.com/havsapp/havs-text-search/releases>
+  · Kích hoạt bản chính thức (368.000đ): <https://havsapp.github.io/havs-text-search/kich-hoat/>
 - HAVS Audio: <https://havsapp.github.io/havs-audio/>
   · Bản tải về (zip + SHA-256): <https://github.com/havsapp/havs-audio/releases>
 - Liên hệ: Zalo [0982 958 730](https://zalo.me/0982958730) · Email <mierpmta2024@gmail.com>
@@ -14,8 +15,11 @@ Trang chủ **HAVS** — kho phần mềm trải nghiệm cho Windows. Mỗi ph�
 ```text
 index.html                  Trang chủ HAVS — danh mục phần mềm trải nghiệm
 havs-text-search/index.html Trang riêng của Havs Text Search (tính năng, ảnh, tải về, FAQ)
+havs-text-search/kich-hoat/index.html Trang kích hoạt bản chính thức (3 bước, QR Zalo + QR chuyển khoản, FAQ)
 havs-audio/index.html       Trang riêng của HAVS Audio (văn bản → giọng nói 48 kHz)
 styles.css, script.js       CSS và JS dùng chung (đường dẫn tuyệt đối từ gốc)
+activation.js               JS riêng cho trang kích hoạt (đọc #may=, nội dung soạn sẵn, nút sao chép)
+assets/qr/                  Ảnh QR dùng trên trang kích hoạt: zalo.png (QR Zalo), bank.png (QR chuyển khoản — thay bằng ảnh VietQR thật)
 assets/                     icon + logo HAVS (nguồn: assets/havs-logo.svg, PNG xuất từ đó), icon HAVS Audio, font Be Vietnam Pro (OFL), ảnh chụp, ảnh OG
   screenshots/              Chỉ dùng ảnh mẫu/tổng hợp đã kiểm duyệt (havs-text-search: hero.png, excel-preview.png, settings.png; HAVS Audio: havs-audio-*.png)
 robots.txt, sitemap.xml     SEO
