@@ -13,8 +13,8 @@ Trang chủ **HAVS** — kho phần mềm dùng thử cho Windows. Mỗi phần 
 index.html                  Trang chủ HAVS — danh mục phần mềm dùng thử
 havs-text-search/index.html Trang riêng của Havs Text Search (tính năng, ảnh, tải về, FAQ)
 styles.css, script.js       CSS và JS dùng chung (đường dẫn tuyệt đối từ gốc)
-assets/                     icon, font Be Vietnam Pro (OFL), ảnh chụp, ảnh OG
-  screenshots/              Chỉ dùng ảnh không chứa tài liệu nội bộ
+assets/                     icon + logo HAVS (nguồn: assets/havs-logo.svg, PNG xuất từ đó), font Be Vietnam Pro (OFL), ảnh chụp, ảnh OG
+  screenshots/              Chỉ dùng ảnh không chứa tài liệu nội bộ (hero.png, excel-preview.png, settings.png)
 robots.txt, sitemap.xml     SEO
 .nojekyll                  Tắt xử lý Jekyll để phục vụ nguyên trạng tệp tĩnh
 ```
@@ -29,5 +29,5 @@ robots.txt, sitemap.xml     SEO
 ## Cập nhật khi có phiên bản mới
 
 1. Đăng tệp `.zip` và `.zip.sha256` lên kho `havsapp/havs-text-search` (Releases).
-2. Cập nhật trong `index.html` gốc (mục `Havs Text Search`: `v1.3.0`, dung lượng) và trong `havs-text-search/index.html`: URL tải, dung lượng, mã SHA-256, số ngày dùng thử, JSON-LD.
+2. Cập nhật trong `index.html` gốc (mục `Havs Text Search`: `v1.3.1`, dung lượng) và trong `havs-text-search/index.html`: URL tải, dung lượng, mã SHA-256, số ngày dùng thử, JSON-LD.
 3. Commit và push nhánh `main`.
