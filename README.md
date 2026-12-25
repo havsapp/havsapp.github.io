@@ -4,7 +4,9 @@ Trang chủ **HAVS** — kho phần mềm dùng thử cho Windows. Mỗi phần 
 
 - Trang chủ (cổng nhiều phần mềm): <https://havsapp.github.io/>
 - Havs Text Search: <https://havsapp.github.io/havs-text-search/>
-- Bản tải về (zip + SHA-256): <https://github.com/havsapp/havs-text-search/releases>
+  · Bản tải về (zip + SHA-256): <https://github.com/havsapp/havs-text-search/releases>
+- HAVS Audio: <https://havsapp.github.io/havs-audio/>
+  · Bản tải về (zip + SHA-256): <https://github.com/havsapp/havs-audio/releases>
 - Liên hệ: Zalo [0982 958 730](https://zalo.me/0982958730) · Email <mierpmta2024@gmail.com>
 
 ## Cấu trúc
@@ -12,9 +14,10 @@ Trang chủ **HAVS** — kho phần mềm dùng thử cho Windows. Mỗi phần 
 ```text
 index.html                  Trang chủ HAVS — danh mục phần mềm dùng thử
 havs-text-search/index.html Trang riêng của Havs Text Search (tính năng, ảnh, tải về, FAQ)
+havs-audio/index.html       Trang riêng của HAVS Audio (văn bản → giọng nói 48 kHz)
 styles.css, script.js       CSS và JS dùng chung (đường dẫn tuyệt đối từ gốc)
-assets/                     icon + logo HAVS (nguồn: assets/havs-logo.svg, PNG xuất từ đó), font Be Vietnam Pro (OFL), ảnh chụp, ảnh OG
-  screenshots/              Chỉ dùng ảnh không chứa tài liệu nội bộ (hero.png, excel-preview.png, settings.png)
+assets/                     icon + logo HAVS (nguồn: assets/havs-logo.svg, PNG xuất từ đó), icon HAVS Audio, font Be Vietnam Pro (OFL), ảnh chụp, ảnh OG
+  screenshots/              Chỉ dùng ảnh mẫu/tổng hợp đã kiểm duyệt (havs-text-search: hero.png, excel-preview.png, settings.png; HAVS Audio: havs-audio-*.png)
 robots.txt, sitemap.xml     SEO
 .nojekyll                  Tắt xử lý Jekyll để phục vụ nguyên trạng tệp tĩnh
 ```
@@ -28,6 +31,6 @@ robots.txt, sitemap.xml     SEO
 
 ## Cập nhật khi có phiên bản mới
 
-1. Đăng tệp `.zip` và `.zip.sha256` lên kho `havsapp/havs-text-search` (Releases).
-2. Cập nhật trong `index.html` gốc (mục `Havs Text Search`: `v1.3.1`, dung lượng) và trong `havs-text-search/index.html`: URL tải, dung lượng, mã SHA-256, số ngày dùng thử, JSON-LD.
-3. Commit và push nhánh `main`.
+1. Đăng tệp `.zip` và `.zip.sha256` lên kho phát hành tương ứng (`havsapp/havs-text-search` hoặc `havsapp/havs-audio`) (Releases).
+2. Cập nhật trong `index.html` gốc (mục phần mềm: phiên bản, dung lượng, SHA-256 rút gọn, URL tải) và trong trang riêng `havs-text-search/index.html` hoặc `havs-audio/index.html`: URL tải, dung lượng, mã SHA-256, số ngày dùng thử, JSON-LD.
+3. Commit và push nhánh `main`; GitHub Pages tự triển khai. Kiểm tra link tải trả 200 và SHA-256 khớp ở 3 nơi: tệp `.zip.sha256`, ghi chú phát hành GitHub, trang web.

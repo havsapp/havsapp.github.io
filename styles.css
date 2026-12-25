@@ -1766,7 +1766,7 @@ a.shelf-item:hover {
 }
 .hub-products-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.82fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   align-items: start;
 }
@@ -1902,9 +1902,11 @@ a.shelf-item:hover {
 }
 
 .hub-side {
+  grid-column: 1 / -1;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  align-content: start;
+  align-items: stretch;
 }
 .side-card {
   padding: 24px;

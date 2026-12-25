@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAVS Audio — Studio chuyển văn bản thành giọng nói tiếng Việt 48 kHz trên máy</title>
+  <meta name="description" content="Biến văn bản tiếng Việt thành giọng đọc 48 kHz tự nhiên ngay trên máy: 25 giọng dựng sẵn, từ viết tắt, hậu kỳ cắt/fade/nhạc nền, trạm truyền thông nội bộ và xuất MP3/WAV/M4A/OGG/FLAC. Bản dùng thử 30 ngày cho Windows 10/11.">
+  <meta name="theme-color" content="#0b9444">
+  <link rel="canonical" href="https://havsapp.github.io/havs-audio/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="HAVS">
+  <meta property="og:title" content="HAVS Audio — Studio giọng nói tiếng Việt 48 kHz">
+  <meta property="og:description" content="Biến văn bản thành giọng nói tiếng Việt 48 kHz ngay trên máy: 25 giọng dựng sẵn, hậu kỳ chuyên nghiệp, trạm truyền thông nội bộ. Dùng thử 30 ngày.">
+  <meta property="og:url" content="https://havsapp.github.io/havs-audio/">
+  <meta property="og:image" content="https://havsapp.github.io/assets/og-cover-audio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HAVS Audio — Studio giọng nói tiếng Việt 48 kHz">
+  <meta name="twitter:description" content="Biến văn bản thành giọng nói tiếng Việt 48 kHz ngay trên máy. 25 giọng dựng sẵn, hậu kỳ chuyên nghiệp. Dùng thử 30 ngày.">
+  <meta name="twitter:image" content="https://havsapp.github.io/assets/og-cover-audio.png">
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/havs-audio-icon.png">
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HAVS Audio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11 (x64)",
+    "softwareVersion": "2.3.0",
+    "inLanguage": "vi",
+    "description": "Studio chuyển văn bản thành giọng nói tiếng Việt 48 kHz, 25 giọng dựng sẵn, hậu kỳ chuyên nghiệp, trạm truyền thông nội bộ và xuất MP3/WAV/M4A/OGG/FLAC. Xử lý 100% trên máy.",
+    "url": "https://havsapp.github.io/havs-audio/",
+    "downloadUrl": "https://github.com/havsapp/havs-audio/releases/download/v2.3.0/HAVS-Audio-2.3.0-windows-x64.zip",
+    "screenshot": "https://havsapp.github.io/assets/screenshots/havs-audio-text.png",
+    "publisher": { "@type": "Organization", "name": "HAVS", "url": "https://havsapp.github.io/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND", "description": "Bản dùng thử 30 ngày" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 9.8 4.1-1.4 7-5.4 7-9.8V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 12v-2M8 16V8M12 19V5M16 16V8M20 13v-2"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-zalo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0068ff"/><path d="M24 10.5c-7.6 0-13.8 5.4-13.8 12 0 3.7 1.9 7 4.9 9.2-.2 1.7-.9 3.3-2.1 4.6 2.4-.2 4.6-1.1 6.3-2.4 1.5.4 3.1.6 4.7.6 7.6 0 13.8-5.4 13.8-12s-6.2-12-13.8-12Z" fill="#ffffff"/><text x="24" y="27.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#0068ff">Zalo</text></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="HAVS — về trang chủ">
+        <img src="/assets/havs-logo.png" width="38" height="38" alt="" class="brand-icon">
+        <span class="brand-text">
+          <span class="brand-name">HAVS</span>
+          <span class="brand-product">HAVS Audio</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#cach-dung">Cách dùng</a>
+        <a href="#tai-ve">Dùng thử</a>
+        <a href="#cau-hoi">Câu hỏi</a>
+        <a href="/#phan-mem">Tất cả phần mềm</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#tai-ve">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        <span>Tải bản dùng thử</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn trang">
+          <a href="/"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Tất cả phần mềm</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">HAVS Audio</span>
+        </nav>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Bản dùng thử 30 ngày · Windows 10/11 x64
+          </p>
+          <h1 id="hero-title">Biến văn bản thành <span class="hl">giọng nói</span> tiếng Việt.</h1>
+          <p class="hero-lead">
+            Studio chuyển văn bản thành giọng đọc <strong>48 kHz</strong> tự nhiên ngay trên máy:
+            <strong>25 giọng dựng sẵn</strong> ba miền, từ viết tắt, hậu kỳ chuyên nghiệp và trạm truyền
+            thông nội bộ — không cần tài khoản, không cần Internet.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/havsapp/havs-audio/releases/download/v2.3.0/HAVS-Audio-2.3.0-windows-x64.zip">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Tải bản dùng thử
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#tinh-nang">
+              Xem tính năng
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <ul class="hero-meta" role="list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Miễn phí dùng thử 30 ngày</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Không cần đăng ký</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>100% cục bộ trên máy</li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="shot shot-hero">
+            <img src="/assets/screenshots/havs-audio-text.png" width="1440" height="844"
+                 alt="Giao diện HAVS Audio: trang Văn bản với hai đoạn mẫu đã tạo giọng, 25 giọng dựng sẵn và huy hiệu Dùng thử còn 30 ngày.">
+          </div>
+          <div class="float-card float-query" aria-hidden="true">
+            <span class="float-label">Giọng đọc</span>
+            <span class="query-demo"><code>25 giọng</code><svg class="icon"><use href="#i-arrow"/></svg><mark>48 kHz</mark></span>
+          </div>
+          <div class="float-card float-speed" aria-hidden="true">
+            <svg class="icon"><use href="#i-wave"/></svg>
+            <span><strong>MP3 · WAV · M4A · OGG · FLAC</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust" aria-label="Điểm nổi bật của HAVS Audio">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div><strong>100% trên máy</strong><span>Văn bản và âm thanh không rời khỏi máy tính của bạn.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span>
+          <div><strong>25 giọng 48 kHz</strong><span>Ba miền Bắc / Trung / Nam, nghe câu mẫu trước khi chọn.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+          <div><strong>Hậu kỳ chuyên nghiệp</strong><span>Cắt, fade, chuẩn hoá −16 LUFS, nhạc nền và ducking tự động.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg></span>
+          <div><strong>Trạm truyền thông nội bộ</strong><span>Bản tin, lịch phát theo giờ và phát khẩn cấp ngay trên máy.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features" id="tinh-nang" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Tính năng</p>
+          <h2 id="features-title">Từ văn bản đến bản thu hoàn chỉnh — chỉ trong một ứng dụng</h2>
+          <p class="section-lead">Mọi công đoạn lồng tiếng, đọc báo, audiobook hay bản tin nội bộ đều diễn ra ngay trên máy Windows của bạn.</p>
+        </header>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>Văn bản &amp; tạo giọng</p>
+            <h3>Dán văn bản dài, chia đoạn thông minh, tạo giọng hàng loạt</h3>
+            <p>Văn bản được tự động chia thành đoạn ≤ 800 ký tự theo dòng, câu, mệnh đề hoặc từ. Chọn giọng chung hoặc riêng từng đoạn, tốc độ 0,8×–1,5× giữ nguyên cao độ, khoảng nghỉ riêng từng đoạn và thẻ cảm xúc <code>[cười]</code>, <code>[thở dài]</code>, <code>[hắng giọng]</code>.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>25 giọng tiếng Việt dựng sẵn, nghe câu mẫu theo 4 phong cách</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Chế độ FP32 chất lượng cao và INT8 nhanh hơn ~1,6×</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tự đánh dấu đoạn cần tạo lại khi đổi nội dung, giọng hoặc từ viết tắt</li>
+            </ul>
+          </div>
+          <figure class="feature-media">
+            <div class="shot">
+              <img src="/assets/screenshots/havs-audio-text.png" width="1440" height="844" loading="lazy"
+                   alt="Trang Văn bản của HAVS Audio: hai đoạn văn mẫu đã sẵn sàng, nút Tạo tất cả, Nghe tất cả và bảng giọng đọc hiện tại.">
+            </div>
+            <figcaption>Trang <strong>Văn bản</strong> — soạn, chia đoạn và tạo giọng 48 kHz.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feature-row reverse">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>Phòng âm thanh</p>
+            <h3>Hậu kỳ và xuất file chuyên nghiệp</h3>
+            <p>Trộn bản hoàn chỉnh từ các đoạn đã tạo, kéo tay cầm cắt đầu/cuối trên waveform tương tác, thêm fade in/out, chuẩn hoá về <strong>−16 LUFS</strong> kèm soft-limiter và phối nhạc nền có <strong>ducking tự động</strong>.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Nhạc nền MP3, WAV, M4A, OGG, FLAC — tự lặp và crossfade mượt</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Xuất MP3, WAV 16-bit, M4A (AAC-LC), OGG Vorbis, FLAC — 48 kHz stereo</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Luôn trộn lại theo thiết lập hiện tại trước khi xuất</li>
+            </ul>
+          </div>
+          <figure class="feature-media">
+            <div class="shot">
+              <img src="/assets/screenshots/havs-audio-studio.png" width="1440" height="844" loading="lazy"
+                   alt="Phòng âm thanh của HAVS Audio: waveform bản trộn hoàn chỉnh đã chuẩn hoá −16 LUFS và bảng xuất MP3 192 kbps.">
+            </div>
+            <figcaption><strong>Phòng âm thanh</strong> — waveform, cắt/fade, −16 LUFS và xuất đa định dạng.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>Trạm truyền thông nội bộ</p>
+            <h3>Bản tin, lịch phát sóng và phát khẩn cấp</h3>
+            <p>Nối liền 3 bước <strong>Văn bản → Phòng âm thanh → Trạm truyền thông</strong>: gửi nội dung dự án thành bản tin văn bản hoặc gửi bản trộn hoàn chỉnh thành bản tin audio, rồi phát ngay, phát khẩn cấp hoặc xếp lịch tự động theo giờ và ngày trong tuần.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Thư viện bản tin, 5 mẫu nhanh và tạo giọng hàng loạt</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Bảng phát sóng On Air, hàng đợi và lịch sử phát sóng</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Lưu tự động vào <code>station.json</code>, hoạt động hoàn toàn trên máy</li>
+            </ul>
+          </div>
+          <figure class="feature-media">
+            <div class="shot">
+              <img src="/assets/screenshots/havs-audio-station.png" width="1440" height="844" loading="lazy"
+                   alt="Trạm truyền thông của HAVS Audio: bảng phát sóng STANDBY, bản tin Dự án mẫu đã sẵn sàng, lịch phát tự động và lịch sử phát sóng.">
+            </div>
+            <figcaption><strong>Trạm truyền thông</strong> — bản tin, lịch phát tự động và lịch sử phát sóng.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feature-row reverse">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Giọng đọc &amp; từ viết tắt</p>
+            <h3>Chọn đúng giọng, đọc đúng từ chuyên ngành</h3>
+            <p>Thư viện 25 giọng dựng sẵn ba miền với tìm kiếm không dấu, lọc theo giới tính / miền / phong cách và nghe câu mẫu trước khi chọn. Bảng từ viết tắt tiếng Việt mặc định 30 mục, hỗ trợ nhập/xuất CSV hoặc JSON cho từ điển y khoa, pháp luật, tài chính.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mở rộng theo ranh giới từ, ưu tiên cụm dài (<code>TP.HCM</code> trước <code>TP</code>)</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Xem trước văn bản sau khi mở rộng kèm số lần thay thế</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Quản lý nhiều dự án, tự động lưu sau mỗi thay đổi</li>
+            </ul>
+          </div>
+          <figure class="feature-media">
+            <div class="shot">
+              <img src="/assets/screenshots/havs-audio-voices.png" width="1440" height="844" loading="lazy"
+                   alt="Thư viện giọng đọc của HAVS Audio: 25 giọng tiếng Việt dựng sẵn trên ba miền, bộ lọc giới tính, miền và phong cách.">
+            </div>
+            <figcaption><strong>Thư viện giọng</strong> — 25 giọng dựng sẵn, nghe câu mẫu theo 4 phong cách.</figcaption>
+          </figure>
+        </article>
+
+        <div class="mini-grid" aria-label="Các khả năng khác">
+          <div class="mini-card">
+            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
+            <h4>5 định dạng xuất</h4>
+            <p>MP3, WAV, M4A, OGG Vorbis và FLAC — tất cả 48 kHz stereo.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <h4>FP32 &amp; INT8</h4>
+            <p>Chọn chất lượng cao hoặc tốc độ nhanh hơn ~1,6× tuỳ nhu cầu.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+            <h4>Từ viết tắt CSV/JSON</h4>
+            <p>Nhập, xuất và gộp từ điển chuyên ngành chỉ với vài cú nhấp.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <h4>Nhiều dự án</h4>
+            <p>Mỗi dự án lưu riêng đoạn văn, giọng đọc, hậu kỳ và mặc định xuất.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h4>Riêng tư</h4>
+            <p>Không gửi văn bản hay âm thanh ra mạng. Không tài khoản, không đám mây.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+            <h4>Giọng đọc 48 kHz</h4>
+            <p>Ngữ điệu tự nhiên, xử lý hoàn toàn trên CPU của máy bạn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="section steps" id="cach-dung" aria-labelledby="steps-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Cách dùng</p>
+          <h2 id="steps-title">Bắt đầu trong 3 bước</h2>
+        </header>
+        <ol class="steps-grid" role="list">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+            <h3>Dán văn bản</h3>
+            <p>Mở tab <strong>Văn bản</strong>, dán nội dung dài (tự chia đoạn) hoặc dùng dự án mẫu có sẵn.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <span class="step-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <h3>Tạo giọng 48 kHz</h3>
+            <p>Chọn giọng, tốc độ, từ viết tắt rồi bấm <strong>Tạo tất cả</strong>; nghe thử từng đoạn hoặc nghe tất cả.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+            <h3>Hậu kỳ &amp; xuất file</h3>
+            <p>Sang <strong>Phòng âm thanh</strong> để cắt, fade, chuẩn hoá, thêm nhạc nền rồi xuất — hoặc gửi lên <strong>Trạm</strong> phát sóng.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TRIAL / DOWNLOAD -->
+    <section class="section trial" id="tai-ve" aria-labelledby="trial-title">
+      <div class="container">
+        <div class="trial-card">
+          <div class="trial-info">
+            <p class="kicker">Bản dùng thử</p>
+            <h2 id="trial-title">Dùng thử đầy đủ tính năng trong 30 ngày</h2>
+            <p class="trial-lead">Không cần đăng ký, không cần tài khoản, không cần mạng. Thời gian dùng thử được tính từ lần chạy đầu tiên trên máy của bạn.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Đầy đủ tính năng: 25 giọng, từ viết tắt, Phòng âm thanh, Trạm truyền thông, xuất 5 định dạng</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Chạy offline 100%, không gửi văn bản hay âm thanh đi đâu</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hết 30 ngày: ứng dụng khóa và hiển thị hướng dẫn nhận bản chính thức</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dự án, bản thu và cài đặt của bạn vẫn được giữ nguyên</li>
+            </ul>
+            <p class="trial-contact">Cần bản sử dụng chính thức hoặc có câu hỏi? Chat Zalo <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">0982 958 730</a> hoặc gửi email <a href="mailto:mierpmta2024@gmail.com">mierpmta2024@gmail.com</a>.</p>
+          </div>
+
+          <div class="download-card">
+            <div class="download-head">
+              <img src="/assets/havs-audio-icon.png" width="56" height="56" alt="" class="download-icon">
+              <div>
+                <h3>HAVS Audio <span class="ver">v2.3.0</span></h3>
+                <p class="download-sub">Bản dùng thử 30 ngày · Windows 10/11 x64</p>
+              </div>
+            </div>
+
+            <a class="btn btn-primary btn-block btn-lg" href="https://github.com/havsapp/havs-audio/releases/download/v2.3.0/HAVS-Audio-2.3.0-windows-x64.zip">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Tải bản dùng thử (.zip)
+            </a>
+            <p class="download-meta">306,2 MB · Gồm bộ cài NSIS + hướng dẫn sử dụng + giấy phép · Cần cài đặt</p>
+
+            <div class="sha-box">
+              <div class="sha-head">
+                <span>SHA-256</span>
+                <button class="copy-btn" type="button" data-copy="efd54d90c9094d7232c6ea6d001fc771d9b1348bde542a2864416133d0fca4a7" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span data-copy-label>Sao chép</span>
+                </button>
+              </div>
+              <code class="sha-value" id="sha-value">efd54d90c9094d7232c6ea6d001fc771d9b1348bde542a2864416133d0fca4a7</code>
+            </div>
+            <p class="download-meta">Kiểm tra: <code>Get-FileHash .\HAVS-Audio-2.3.0-windows-x64.zip -Algorithm SHA256</code> — kết quả phải khớp mã trên.</p>
+
+            <ol class="install-steps" role="list">
+              <li>Tải tệp <code>.zip</code> và giải nén</li>
+              <li>Chạy <code>HAVS-Audio-2.3.0-windows-x64-setup.exe</code></li>
+              <li>Mở <strong>HAVS Audio</strong> từ Start Menu</li>
+            </ol>
+
+            <div class="smart-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <p><strong>Bản dựng chưa ký số:</strong> Windows SmartScreen có thể hiện cảnh báo. Bấm <em>More info</em> → <em>Run anyway</em>, và nên đối chiếu mã SHA-256 ở trên trước khi chạy.</p>
+            </div>
+
+            <a class="text-link" href="https://github.com/havsapp/havs-audio/releases" target="_blank" rel="noopener">
+              Xem tất cả bản phát hành trên GitHub
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="cau-hoi" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <header class="section-head left">
+          <p class="kicker">Câu hỏi thường gặp</p>
+          <h2 id="faq-title">Những điều bạn có thể đang thắc mắc</h2>
+        </header>
+        <div class="faq-list">
+          <details>
+            <summary>Bản dùng thử có giới hạn gì?</summary>
+            <p>Bản dùng thử dùng đầy đủ tính năng trong <strong>30 ngày</strong> kể từ lần chạy đầu tiên. Không cần đăng ký tài khoản và không cần kết nối mạng. Thanh bên hiển thị số ngày còn lại. Khi hết 30 ngày, ứng dụng khóa và hiển thị thông báo để bạn liên hệ HAVS nhận bản sử dụng chính thức.</p>
+          </details>
+          <details>
+            <summary>Hết hạn dùng thử thì dữ liệu của tôi có mất không?</summary>
+            <p>Không. Dự án, bản thu, cài đặt và tệp đã xuất vẫn nằm nguyên trên máy. Dữ liệu ứng dụng ở <code>%APPDATA%\H-Audio\</code>; khi dùng bản chính thức, bạn tiếp tục với đúng dữ liệu hiện có mà không cần tạo lại.</p>
+          </details>
+          <details>
+            <summary>Ứng dụng có gửi văn bản hay âm thanh của tôi lên mạng không?</summary>
+            <p>Không. Toàn bộ quá trình chuẩn hoá văn bản, chuyển âm vị, tạo giọng, hậu kỳ và mã hoá diễn ra cục bộ trên máy. Ứng dụng không có tính năng gửi nội dung ra ngoài. Trạng thái dùng thử (ngày bắt đầu, lần chạy gần nhất) cũng chỉ lưu cục bộ trên máy tại <code>%LOCALAPPDATA%\Havs-Audio\Trial\trial.json</code> và registry <code>HKCU\Software\Havs\HavsAudio</code>.</p>
+          </details>
+          <details>
+            <summary>Thời gian dùng thử được tính thế nào?</summary>
+            <p>Tính từ lần chạy đầu tiên trên máy, đủ 30 × 24 giờ; số ngày còn lại được làm tròn lên. Lùi đồng hồ hệ thống không kéo dài thời gian dùng thử vì ứng dụng luôn ghi nhớ thời điểm chạy xa nhất.</p>
+          </details>
+          <details>
+            <summary>Vì sao Windows hiện cảnh báo khi tôi chạy bộ cài?</summary>
+            <p>Bản dựng chưa có chữ ký số nên SmartScreen có thể cảnh báo với phần mềm mới. Bạn bấm <em>More info</em> → <em>Run anyway</em>. Để yên tâm, hãy đối chiếu mã SHA-256 của tệp tải về với mã công bố trên trang này trước khi chạy.</p>
+          </details>
+          <details>
+            <summary>Cấu hình máy cần những gì?</summary>
+            <p>Windows 10 hoặc Windows 11 bản 64-bit, CPU hỗ trợ AVX2, tối thiểu ~4 GB RAM trống (khuyến nghị 8 GB) và ~1,5 GB ổ đĩa. Bộ cài đã đóng gói sẵn giọng đọc, thư viện và runtime cần thiết; dùng WebView2 bootstrapper của Microsoft nên không cần cài thêm gì khác. Dung lượng tải về khoảng 306,2 MB.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="contact" id="lien-he" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div>
+          <h2 id="contact-title">Cần bản chính thức hoặc muốn báo lỗi?</h2>
+          <p>Chat Zalo hoặc gửi email để được hỗ trợ và nhận bản sử dụng chính thức.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-zalo btn-lg" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+            <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+            Zalo: 0982 958 730
+          </a>
+          <a class="btn btn-ghost btn-lg" href="mailto:mierpmta2024@gmail.com">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            mierpmta2024@gmail.com
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/havsapp/havs-audio/releases" target="_blank" rel="noopener">
+            Bản phát hành
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/havs-logo.png" width="32" height="32" alt="" class="brand-icon">
+        <div>
+          <strong>HAVS · HAVS Audio</strong>
+          <p>Studio chuyển văn bản thành giọng nói tiếng Việt 48 kHz — 100% trên máy.</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết chân trang">
+        <a href="/">Trang chủ HAVS</a>
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#cach-dung">Cách dùng</a>
+        <a href="#tai-ve">Dùng thử</a>
+        <a href="#cau-hoi">Câu hỏi</a>
+        <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">Zalo</a>
+        <a href="mailto:mierpmta2024@gmail.com">Email</a>
+        <a href="https://github.com/havsapp/havs-audio/releases" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 HAVS · Phạm Văn Long. HAVS Audio là phần mềm dành cho Windows 10/11 x64.</p>
+      <p>Không thu thập dữ liệu · Không cookie theo dõi</p>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>

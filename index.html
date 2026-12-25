@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HAVS — Trang phần mềm của LongPV</title>
-  <meta name="description" content="HAVS là trang chia sẻ phần mềm của LongPV: Havs Text Search và các phần mềm khác cho Windows, mỗi phần mềm có trang riêng và bản dùng thử đầy đủ. Liên hệ Zalo 0982 958 730 hoặc email mierpmta2024@gmail.com.">
+  <meta name="description" content="HAVS là trang chia sẻ phần mềm của LongPV: Havs Text Search, HAVS Audio và các phần mềm khác cho Windows, mỗi phần mềm có trang riêng và bản dùng thử đầy đủ. Liên hệ Zalo 0982 958 730 hoặc email mierpmta2024@gmail.com.">
   <meta name="theme-color" content="#0b9444">
   <link rel="canonical" href="https://havsapp.github.io/">
   <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HAVS — Trang phần mềm của LongPV">
-  <meta name="twitter:description" content="Những phần mềm tôi làm, chia sẻ để bạn dùng thử. Khám phá Havs Text Search và các phần mềm tiếp theo.">
+  <meta name="twitter:description" content="Những phần mềm tôi làm, chia sẻ để bạn dùng thử. Khám phá Havs Text Search, HAVS Audio và các phần mềm tiếp theo.">
   <meta name="twitter:image" content="https://havsapp.github.io/assets/og-cover-hub.png">
 
   <link rel="icon" type="image/png" href="/assets/havs-favicon.png">
@@ -61,6 +61,18 @@
             "operatingSystem": "Windows 10, Windows 11 (x64)",
             "softwareVersion": "1.3.1"
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "HAVS Audio",
+            "url": "https://havsapp.github.io/havs-audio/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Windows 10, Windows 11 (x64)",
+            "softwareVersion": "2.3.0"
+          }
         }
       ]
     }
@@ -96,6 +108,7 @@
         <a href="#phan-mem">Phần mềm</a>
         <a href="#lien-he">Liên hệ</a>
         <a href="/havs-text-search/">Havs Text Search</a>
+        <a href="/havs-audio/">HAVS Audio</a>
       </nav>
       <a class="btn btn-zalo btn-sm header-cta" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
         <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
@@ -149,14 +162,14 @@
               </span>
               <span class="shelf-badge">Dùng thử</span>
             </a>
-            <div class="shelf-item soon">
-              <span class="shelf-plus" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+            <a class="shelf-item" href="/havs-audio/">
+              <img src="/assets/havs-audio-icon.png" width="44" height="44" alt="" class="shelf-app-icon">
               <span class="shelf-item-text">
-                <strong>Phần mềm tiếp theo</strong>
-                <small>Đang hoàn thiện</small>
+                <strong>HAVS Audio</strong>
+                <small>Văn bản thành giọng nói 48 kHz</small>
               </span>
-              <span class="shelf-badge soon">Sắp ra mắt</span>
-            </div>
+              <span class="shelf-badge">Dùng thử</span>
+            </a>
             <div class="shelf-foot">
               <span>Windows 10/11</span><span aria-hidden="true">·</span>
               <span>Không cần đăng ký</span><span aria-hidden="true">·</span>
@@ -257,6 +270,57 @@
             </div>
           </article>
 
+          <article class="app-card" aria-labelledby="app-audio-title">
+            <a class="app-card-media" href="/havs-audio/" aria-label="Xem chi tiết và tải bản dùng thử HAVS Audio">
+              <div class="shot">
+                <img src="/assets/screenshots/havs-audio-text.png" width="1440" height="844" loading="lazy"
+                     alt="Giao diện HAVS Audio: trang Văn bản với hai đoạn mẫu đã tạo giọng 48 kHz, 25 giọng dựng sẵn và huy hiệu Dùng thử còn 30 ngày.">
+              </div>
+              <span class="app-status">Đang mở dùng thử</span>
+            </a>
+            <div class="app-card-body">
+              <div class="app-card-head">
+                <img src="/assets/havs-audio-icon.png" width="54" height="54" alt="" class="app-card-icon">
+                <div>
+                  <h3 id="app-audio-title">HAVS Audio <span class="ver">v2.3.0</span></h3>
+                  <p class="app-card-tag">Văn bản thành giọng nói tiếng Việt 48 kHz</p>
+                </div>
+              </div>
+              <p class="app-card-desc">
+                Dán văn bản dài là có ngay giọng đọc <strong>48 kHz</strong> tự nhiên với <strong>25 giọng</strong> ba miền.
+                Hậu kỳ cắt, fade, chuẩn hoá −16 LUFS, nhạc nền ducking tự động và gửi lên <strong>Trạm truyền thông</strong> —
+                tất cả trên máy của bạn.
+              </p>
+              <ul class="ticks" role="list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>25 giọng dựng sẵn, từ viết tắt CSV/JSON, thẻ cảm xúc</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Phòng âm thanh: waveform, nhạc nền ducking, −16 LUFS</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Xuất MP3, WAV, M4A, OGG, FLAC · Trạm bản tin nội bộ</li>
+              </ul>
+              <div class="app-meta" aria-label="Thông tin bản dùng thử">
+                <span>Windows 10/11 x64</span>
+                <span>306,2 MB</span>
+                <span>v2.3.0</span>
+                <span>Dùng thử 30 ngày</span>
+              </div>
+              <div class="app-download">
+                <div class="app-actions">
+                  <a class="btn btn-primary btn-lg" href="/havs-audio/">
+                    Xem chi tiết &amp; tải về
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </a>
+                  <a class="btn btn-ghost btn-lg" href="https://github.com/havsapp/havs-audio/releases/download/v2.3.0/HAVS-Audio-2.3.0-windows-x64.zip">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                    Tải trực tiếp (.zip)
+                  </a>
+                </div>
+                <p class="app-sha">
+                  SHA-256 (v2.3.0): <code>efd54d90…a4a7</code> —
+                  <a href="/havs-audio/#tai-ve">xem đầy đủ &amp; cách kiểm tra</a>
+                </p>
+              </div>
+            </div>
+          </article>
+
           <aside class="hub-side" aria-label="Thông tin thêm">
             <div class="side-card soon-card">
               <span class="soon-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
@@ -293,7 +357,7 @@
                   </a>
                 </li>
                 <li>
-                  <a class="contact-link" href="https://github.com/havsapp/havs-text-search/releases" target="_blank" rel="noopener">
+                  <a class="contact-link" href="https://github.com/havsapp" target="_blank" rel="noopener">
                     <span class="contact-ico gray"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
                     <span class="contact-text"><small>Bản phát hành</small><strong>github.com/havsapp</strong></span>
                     <svg class="icon contact-go" aria-hidden="true"><use href="#i-external"/></svg>
@@ -319,6 +383,7 @@
       <nav class="footer-nav" aria-label="Liên kết chân trang">
         <a href="#phan-mem">Phần mềm</a>
         <a href="/havs-text-search/">Havs Text Search</a>
+        <a href="/havs-audio/">HAVS Audio</a>
         <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">Zalo</a>
         <a href="mailto:mierpmta2024@gmail.com">Email</a>
         <a href="https://github.com/havsapp" target="_blank" rel="noopener">GitHub</a>
