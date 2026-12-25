@@ -1381,23 +1381,6 @@ code {
 .smart-note p {
   margin: 0;
 }
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  align-self: flex-start;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--green-ink);
-  text-decoration: none;
-}
-.text-link:hover {
-  text-decoration: underline;
-}
-.text-link .icon {
-  width: 14px;
-  height: 14px;
-}
 
 /* ---------- FAQ ---------- */
 
@@ -2235,16 +2218,10 @@ a.shelf-item:hover {
   height: 28px;
   vertical-align: middle;
 }
-.contact-ico.mail .icon,
-.contact-ico.gray .icon {
+.contact-ico.mail .icon {
   width: 19px;
   height: 19px;
-}
-.contact-ico.mail .icon {
   color: var(--green-ink);
-}
-.contact-ico.gray .icon {
-  color: var(--muted);
 }
 .contact-text {
   flex: 1;
