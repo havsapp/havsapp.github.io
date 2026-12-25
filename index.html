@@ -93,9 +93,15 @@
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-zalo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0068ff"/><path d="M24 10.5c-7.6 0-13.8 5.4-13.8 12 0 3.7 1.9 7 4.9 9.2-.2 1.7-.9 3.3-2.1 4.6 2.4-.2 4.6-1.1 6.3-2.4 1.5.4 3.1.6 4.7.6 7.6 0 13.8-5.4 13.8-12s-6.2-12-13.8-12Z" fill="#ffffff"/><text x="24" y="27.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#0068ff">Zalo</text></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
   </svg>
 
-  <header class="site-header">
+  <header class="site-header" data-site-header>
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="HAVS — trang chủ">
         <img src="/assets/havs-logo.png" width="38" height="38" alt="" class="brand-icon">
@@ -104,16 +110,52 @@
           <span class="brand-product">Phần mềm của LongPV</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Điều hướng chính">
-        <a href="#phan-mem">Phần mềm</a>
-        <a href="#lien-he">Liên hệ</a>
-        <a href="/havs-text-search/">Havs Text Search</a>
-        <a href="/havs-audio/">HAVS Audio</a>
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="Điều hướng chính">
+        <div class="nav-group" data-dropdown>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="software-menu" data-dropdown-trigger>
+            Phần mềm
+            <svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="software-menu" id="software-menu">
+            <p class="software-menu-label">Ứng dụng Windows</p>
+            <a class="software-item" href="/havs-text-search/">
+              <img src="/assets/app-icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>Havs Text Search</strong>
+                <small>Tìm kiếm PDF · Word · Excel</small>
+              </span>
+              <span class="software-badge">Dùng thử</span>
+            </a>
+            <a class="software-item" href="/havs-audio/">
+              <img src="/assets/havs-audio-icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>HAVS Audio</strong>
+                <small>Văn bản thành giọng nói 48 kHz</small>
+              </span>
+              <span class="software-badge">Dùng thử</span>
+            </a>
+            <a class="software-all" href="#phan-mem">
+              Xem tất cả phần mềm
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="#lien-he">Liên hệ &amp; Phản hồi</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-zalo" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+            <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+            Chat Zalo: 0982 958 730
+          </a>
+        </div>
       </nav>
       <a class="btn btn-zalo btn-sm header-cta" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
         <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
         <span>Chat Zalo</span>
       </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-nav-toggle>
+        <svg class="icon nav-toggle-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon nav-toggle-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
     </div>
   </header>
 
@@ -338,9 +380,47 @@
               </div>
             </div>
 
-            <div class="side-card contact-card" id="lien-he">
-              <p class="kicker">Liên hệ</p>
-              <h3>Cần hỗ trợ hoặc nhận bản chính thức?</h3>
+            <div class="side-card feedback-teaser">
+              <span class="soon-icon feedback-teaser-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+              <p class="kicker">Phản hồi</p>
+              <h3>Gặp lỗi hoặc có góp ý?</h3>
+              <p>Gửi phản hồi riêng tư cho đúng phần mềm bạn đang dùng — HAVS trả lời trực tiếp qua email hoặc Zalo.</p>
+              <a class="btn btn-primary" href="#lien-he">
+                Gửi phản hồi
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIÊN HỆ & PHẢN HỒI -->
+    <section class="section feedback-section" id="lien-he" aria-labelledby="feedback-title">
+      <div class="container">
+        <div class="feedback-grid">
+          <div class="feedback-intro">
+            <p class="kicker">Liên hệ &amp; Phản hồi</p>
+            <h2 id="feedback-title">Cần hỗ trợ hoặc có góp ý? <span class="hl">Gửi phản hồi</span> ngay.</h2>
+            <p class="section-lead">Chọn đúng phần mềm để HAVS ghi nhận đúng ngữ cảnh và trả lời bạn qua email hoặc Zalo. Phản hồi là riêng tư — không hiển thị công khai.</p>
+
+            <ol class="feedback-steps" role="list">
+              <li>
+                <span class="feedback-step-num" aria-hidden="true">1</span>
+                <div><strong>Chọn phần mềm &amp; loại phản hồi</strong><span>Báo lỗi, góp ý tính năng hoặc câu hỏi sử dụng.</span></div>
+              </li>
+              <li>
+                <span class="feedback-step-num" aria-hidden="true">2</span>
+                <div><strong>Gửi qua email hoặc Zalo</strong><span>Biểu mẫu soạn sẵn nội dung kèm mã tham chiếu riêng.</span></div>
+              </li>
+              <li>
+                <span class="feedback-step-num" aria-hidden="true">3</span>
+                <div><strong>Nhận trả lời trực tiếp</strong><span>HAVS phản hồi qua email hoặc Zalo bạn để lại.</span></div>
+              </li>
+            </ol>
+
+            <div class="feedback-channels">
+              <p class="feedback-channels-title">Hoặc liên hệ trực tiếp</p>
               <ul class="contact-list" role="list">
                 <li>
                   <a class="contact-link" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
@@ -358,14 +438,140 @@
                 </li>
                 <li>
                   <a class="contact-link" href="https://github.com/havsapp" target="_blank" rel="noopener">
-                    <span class="contact-ico gray"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                    <span class="contact-ico gray"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
                     <span class="contact-text"><small>Bản phát hành</small><strong>github.com/havsapp</strong></span>
-                    <svg class="icon contact-go" aria-hidden="true"><use href="#i-external"/></svg>
+                    <svg class="icon contact-go" aria-hidden="true"><use href="#i-arrow"/></svg>
                   </a>
                 </li>
               </ul>
             </div>
-          </aside>
+
+            <div class="feedback-tracking">
+              <span class="feedback-tracking-icon" aria-hidden="true"><svg class="icon"><use href="#i-hash"/></svg></span>
+              <div>
+                <strong>Mã tham chiếu cho mỗi phản hồi</strong>
+                <p>Mỗi lần gửi, biểu mẫu tạo mã riêng (VD: <code>HTS-261225-A7F3</code>) để HAVS đối chiếu và trả lời đúng phản hồi. Tra cứu trực tuyến sẽ mở khi HAVS kết nối máy chủ phản hồi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback-card" data-feedback-wrap>
+            <div class="feedback-card-head">
+              <div>
+                <h3>Biểu mẫu phản hồi</h3>
+                <p>Điền thông tin bên dưới — nội dung sẽ được soạn sẵn để gửi qua email hoặc Zalo.</p>
+              </div>
+              <span class="privacy-pill"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Riêng tư</span>
+            </div>
+
+            <form class="feedback-form" data-feedback-form novalidate>
+              <div class="field">
+                <label for="feedback-software">Phần mềm <span class="req" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="feedback-software" name="software" required aria-describedby="feedback-software-error">
+                    <option value="" selected disabled>Chọn phần mềm…</option>
+                    <option value="havs-text-search" data-name="Havs Text Search">Havs Text Search</option>
+                    <option value="havs-audio" data-name="HAVS Audio">HAVS Audio</option>
+                    <option value="khac" data-name="Phần mềm khác / đề xuất mới">Phần mềm khác / đề xuất mới</option>
+                  </select>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                </div>
+                <p class="field-error" id="feedback-software-error" data-error-for="software" aria-live="polite"></p>
+              </div>
+
+              <fieldset class="field field-type" aria-describedby="feedback-type-error">
+                <legend>Loại phản hồi <span class="req" aria-hidden="true">*</span></legend>
+                <div class="type-options">
+                  <label class="type-option">
+                    <input type="radio" name="type" value="bug" required>
+                    <span>Báo lỗi</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="feature">
+                    <span>Góp ý tính năng</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="question">
+                    <span>Câu hỏi</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="other">
+                    <span>Khác</span>
+                  </label>
+                </div>
+                <p class="field-error" id="feedback-type-error" data-error-for="type" aria-live="polite"></p>
+              </fieldset>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="feedback-name">Tên / cách xưng hô <span class="optional">(không bắt buộc)</span></label>
+                  <input id="feedback-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="VD: Anh Minh">
+                </div>
+                <div class="field">
+                  <label for="feedback-contact">Email hoặc Zalo để nhận trả lời <span class="req" aria-hidden="true">*</span></label>
+                  <input id="feedback-contact" name="contact" type="text" inputmode="email" maxlength="120" autocomplete="email" placeholder="email hoặc số Zalo" required aria-describedby="feedback-contact-error">
+                  <p class="field-error" id="feedback-contact-error" data-error-for="contact" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="feedback-message">Nội dung phản hồi <span class="req" aria-hidden="true">*</span></label>
+                  <span class="char-count" data-char-count>0 / 1500</span>
+                </div>
+                <textarea id="feedback-message" name="message" rows="5" maxlength="1500" minlength="10" required placeholder="Mô tả điều bạn gặp phải hoặc mong muốn… Càng cụ thể (phiên bản, thao tác, thông báo lỗi) càng dễ hỗ trợ." aria-describedby="feedback-message-error"></textarea>
+                <p class="field-error" id="feedback-message-error" data-error-for="message" aria-live="polite"></p>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="feedback-website">Website</label>
+                <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="feedback-submit-row">
+                <button class="btn btn-primary btn-lg" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                  Gửi qua email
+                </button>
+                <button class="btn btn-ghost btn-lg" type="button" data-feedback-zalo>
+                  <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+                  Gửi qua Zalo
+                </button>
+              </div>
+              <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Biểu mẫu soạn nội dung ngay trên trình duyệt và mở ứng dụng email/Zalo — trang web không lưu dữ liệu của bạn.</p>
+            </form>
+
+            <div class="feedback-result" data-feedback-result hidden tabindex="-1" aria-live="polite">
+              <div class="feedback-result-head">
+                <span class="feedback-result-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                <div>
+                  <strong data-feedback-result-title>Phản hồi đã sẵn sàng để gửi</strong>
+                  <p data-feedback-result-desc></p>
+                </div>
+              </div>
+              <div class="feedback-ref">
+                <span>Mã tham chiếu</span>
+                <code data-feedback-ref>—</code>
+                <button class="copy-btn" type="button" data-feedback-copy-ref>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span data-feedback-ref-label>Sao chép mã</span>
+                </button>
+              </div>
+              <div class="feedback-result-actions">
+                <a class="btn btn-primary" data-feedback-mailto href="#">Mở email</a>
+                <a class="btn btn-ghost" data-feedback-zalo-link href="https://zalo.me/0982958730" target="_blank" rel="noopener">Mở Zalo</a>
+                <button class="btn btn-ghost" type="button" data-feedback-copy>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span data-feedback-copy-label>Sao chép nội dung</span>
+                </button>
+              </div>
+              <p class="feedback-copy-status" data-feedback-status role="status" aria-live="polite"></p>
+              <details class="feedback-preview">
+                <summary>Xem nội dung sẽ gửi</summary>
+                <pre data-feedback-preview></pre>
+              </details>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -384,6 +590,7 @@
         <a href="#phan-mem">Phần mềm</a>
         <a href="/havs-text-search/">Havs Text Search</a>
         <a href="/havs-audio/">HAVS Audio</a>
+        <a href="#lien-he">Liên hệ &amp; Phản hồi</a>
         <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">Zalo</a>
         <a href="mailto:mierpmta2024@gmail.com">Email</a>
         <a href="https://github.com/havsapp" target="_blank" rel="noopener">GitHub</a>

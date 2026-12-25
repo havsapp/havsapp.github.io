@@ -24,10 +24,17 @@ robots.txt, sitemap.xml     SEO
 
 ## Thêm phần mềm mới
 
-1. Tạo thư mục `ten-phan-mem/index.html` (chép từ `havs-text-search/index.html` rồi sửa nội dung; cập nhật `canonical`, `og:url`, JSON-LD).
+1. Tạo thư mục `ten-phan-mem/index.html` (chép từ `havs-text-search/index.html` rồi sửa nội dung; cập nhật `canonical`, `og:url`, JSON-LD, tiêu đề phần phản hồi và `selected` cho đúng phần mềm).
 2. Trong `index.html` ở gốc: đổi thẻ "Phần mềm tiếp theo" thành thẻ phần mềm mới (hoặc thêm thẻ vào `.hub-products-grid`).
-3. Thêm URL vào `sitemap.xml` và giữ ảnh mới trong `assets/screenshots/` (chỉ ảnh đã kiểm duyệt, không có tài liệu thật).
-4. Commit và push nhánh `main`; GitHub Pages tự triển khai.
+3. Thêm mục vào dropdown **Phần mềm** trong header của cả 3 trang (`index.html`, `havs-text-search/index.html`, `havs-audio/index.html`) và thêm `<option>` tương ứng vào ô chọn phần mềm trong biểu mẫu `#lien-he` của cả 3 trang.
+4. Thêm URL vào `sitemap.xml` và giữ ảnh mới trong `assets/screenshots/` (chỉ ảnh đã kiểm duyệt, không có tài liệu thật).
+5. Commit và push nhánh `main`; GitHub Pages tự triển khai.
+
+## Liên hệ & Phản hồi
+
+- Mục `#lien-he` trên cả 3 trang dùng chung biểu mẫu `[data-feedback-form]` trong `script.js`; phản hồi luôn gắn với phần mềm được chọn.
+- Hiện chưa có backend: biểu mẫu kiểm tra dữ liệu, tạo mã tham chiếu riêng (`HTS`/`HAU`/`HAVS-YYMMDD-XXXX`), soạn sẵn nội dung rồi mở email (`mailto:`) hoặc sao chép để gửi qua Zalo. HAVS trả lời trực tiếp qua email/Zalo người gửi để lại.
+- Khi kết nối backend (Supabase/Worker…), thay bước gửi trong `setupFeedbackForm` bằng lời gọi API và giữ nguyên payload/mã tham chiếu; khi đó mới bật tra cứu trạng thái trực tuyến.
 
 ## Cập nhật khi có phiên bản mới
 

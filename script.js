@@ -1,30 +1,71 @@
-// Tương tác nhỏ, không phụ thuộc thư viện: nút sao chép SHA-256.
+// Tương tác nhỏ, không phụ thuộc thư viện: menu, sao chép SHA-256 và biểu mẫu phản hồi.
 (function () {
   "use strict";
+
+  var EMAIL_TO = "mierpmta2024@gmail.com";
+  var ZALO_URL = "https://zalo.me/0982958730";
+  var TYPE_LABELS = { bug: "Báo lỗi", feature: "Góp ý tính năng", question: "Câu hỏi", other: "Khác" };
+  var REF_PREFIX = { "havs-text-search": "HTS", "havs-audio": "HAU", "khac": "HAVS" };
+
+  function ready(fn) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn);
+    } else {
+      fn();
+    }
+  }
+
+  function legacyCopy(value) {
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = value;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error("copy failed"));
+      } catch (error) {
+        document.body.removeChild(area);
+        reject(error);
+      }
+    });
+  }
+
+  function copyText(value) {
+    if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(value).catch(function () {
+        return legacyCopy(value);
+      });
+    }
+    return legacyCopy(value);
+  }
 
   function initCopyButtons() {
     var buttons = document.querySelectorAll("[data-copy]");
     if (!buttons.length) return;
 
-    var canCopy = window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText;
-
     Array.prototype.forEach.call(buttons, function (button) {
-      if (!canCopy) return;
       button.hidden = false;
-
-      var originalLabel = button.querySelector("[data-copy-label]");
+      var label = button.querySelector("[data-copy-label]");
+      var originalLabel = label ? label.textContent : "";
       var timer = null;
 
       button.addEventListener("click", function () {
         var value = button.getAttribute("data-copy") || "";
-        navigator.clipboard.writeText(value).then(
+        copyText(value).then(
           function () {
-            if (!originalLabel) return;
-            originalLabel.textContent = "Đã sao chép";
+            if (!label) return;
+            label.textContent = "Đã sao chép";
             button.classList.add("is-copied");
             window.clearTimeout(timer);
             timer = window.setTimeout(function () {
-              originalLabel.textContent = "Sao chép";
+              label.textContent = originalLabel;
               button.classList.remove("is-copied");
             }, 1800);
           },
@@ -36,9 +77,378 @@
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initCopyButtons);
-  } else {
-    initCopyButtons();
+  function initSiteNav() {
+    var header = document.querySelector("[data-site-header]");
+    if (!header) return;
+
+    var nav = header.querySelector("[data-site-nav]");
+    var toggle = header.querySelector("[data-nav-toggle]");
+    var dropdown = header.querySelector("[data-dropdown]");
+    var trigger = dropdown ? dropdown.querySelector("[data-dropdown-trigger]") : null;
+    var firstItem = dropdown ? dropdown.querySelector(".software-item") : null;
+
+    function setDropdown(open) {
+      if (!dropdown || !trigger) return;
+      dropdown.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    function closeMobile(returnFocus) {
+      if (!header.classList.contains("is-menu-open")) return;
+      header.classList.remove("is-menu-open");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Mở menu");
+        if (returnFocus) toggle.focus();
+      }
+    }
+
+    if (trigger && dropdown) {
+      trigger.addEventListener("click", function () {
+        setDropdown(!dropdown.classList.contains("is-open"));
+      });
+      trigger.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown" && firstItem) {
+          event.preventDefault();
+          setDropdown(true);
+          firstItem.focus();
+        }
+      });
+      dropdown.addEventListener("focusout", function (event) {
+        if (!dropdown.contains(event.relatedTarget)) setDropdown(false);
+      });
+      dropdown.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && dropdown.classList.contains("is-open")) {
+          event.stopPropagation();
+          setDropdown(false);
+          trigger.focus();
+        }
+      });
+    }
+
+    if (nav) {
+      nav.addEventListener("click", function (event) {
+        var target = event.target;
+        var link = target && target.closest ? target.closest("a") : null;
+        if (!link) return;
+        setDropdown(false);
+        closeMobile(false);
+      });
+    }
+
+    if (toggle && nav) {
+      toggle.addEventListener("click", function () {
+        var open = !header.classList.contains("is-menu-open");
+        header.classList.toggle("is-menu-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+      });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 820) {
+          closeMobile(false);
+          setDropdown(false);
+        }
+      });
+    }
+
+    document.addEventListener("click", function (event) {
+      if (dropdown && dropdown.classList.contains("is-open") && !dropdown.contains(event.target)) {
+        setDropdown(false);
+      }
+      if (header.classList.contains("is-menu-open") && !header.contains(event.target)) {
+        closeMobile(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (header.classList.contains("is-menu-open")) {
+        closeMobile(true);
+      } else if (dropdown && dropdown.classList.contains("is-open")) {
+        setDropdown(false);
+        if (trigger) trigger.focus();
+      }
+    });
   }
+
+  function pad2(value) {
+    return value < 10 ? "0" + value : String(value);
+  }
+
+  function hex2(value) {
+    var hex = value.toString(16).toUpperCase();
+    return hex.length < 2 ? "0" + hex : hex;
+  }
+
+  function makeReference(software) {
+    var prefix = REF_PREFIX[software] || "HAVS";
+    var now = new Date();
+    var stamp = String(now.getFullYear()).slice(-2) + pad2(now.getMonth() + 1) + pad2(now.getDate());
+    var bytes = [Math.floor(Math.random() * 256), Math.floor(Math.random() * 256)];
+    if (window.crypto && window.crypto.getRandomValues) {
+      var buffer = new Uint8Array(2);
+      window.crypto.getRandomValues(buffer);
+      bytes = [buffer[0], buffer[1]];
+    }
+    return prefix + "-" + stamp + "-" + hex2(bytes[0]) + hex2(bytes[1]);
+  }
+
+  function isValidContact(value) {
+    var text = String(value || "").trim();
+    if (!text) return false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) return true;
+    var digits = text.replace(/[\s.()\-]/g, "");
+    return /^\+?\d{9,15}$/.test(digits);
+  }
+
+  function setupFeedbackForm(form) {
+    var wrap = form.closest("[data-feedback-wrap]") || form.parentElement;
+    var software = form.querySelector('[name="software"]');
+    var nameInput = form.querySelector('[name="name"]');
+    var contactInput = form.querySelector('[name="contact"]');
+    var messageInput = form.querySelector('[name="message"]');
+    var websiteInput = form.querySelector('[name="website"]');
+    var charCount = form.querySelector("[data-char-count]");
+    var zaloButton = form.querySelector("[data-feedback-zalo]");
+    var result = wrap ? wrap.querySelector("[data-feedback-result]") : null;
+    var resultTitle = wrap ? wrap.querySelector("[data-feedback-result-title]") : null;
+    var resultDesc = wrap ? wrap.querySelector("[data-feedback-result-desc]") : null;
+    var refEl = wrap ? wrap.querySelector("[data-feedback-ref]") : null;
+    var previewEl = wrap ? wrap.querySelector("[data-feedback-preview]") : null;
+    var mailtoLink = wrap ? wrap.querySelector("[data-feedback-mailto]") : null;
+    var statusEl = wrap ? wrap.querySelector("[data-feedback-status]") : null;
+    var copyRefButton = wrap ? wrap.querySelector("[data-feedback-copy-ref]") : null;
+    var copyButton = wrap ? wrap.querySelector("[data-feedback-copy]") : null;
+    var refLabel = wrap ? wrap.querySelector("[data-feedback-ref-label]") : null;
+    var copyLabel = wrap ? wrap.querySelector("[data-feedback-copy-label]") : null;
+    var errorKeys = ["software", "type", "contact", "message"];
+
+    if (!software || !contactInput || !messageInput) return;
+
+    function errorNode(key) {
+      return form.querySelector('[data-error-for="' + key + '"]');
+    }
+
+    function setError(key, message) {
+      var node = errorNode(key);
+      if (node) node.textContent = message;
+      var control = form.querySelector('[name="' + key + '"]');
+      if (control) control.setAttribute("aria-invalid", "true");
+      if (key === "type") {
+        var group = form.querySelector(".field-type");
+        if (group) group.setAttribute("aria-invalid", "true");
+      }
+    }
+
+    function clearError(key) {
+      var node = errorNode(key);
+      if (node) node.textContent = "";
+      var control = form.querySelector('[name="' + key + '"]');
+      if (control) control.removeAttribute("aria-invalid");
+      if (key === "type") {
+        var group = form.querySelector(".field-type");
+        if (group) group.removeAttribute("aria-invalid");
+      }
+    }
+
+    function clearAllErrors() {
+      errorKeys.forEach(clearError);
+    }
+
+    function updateCharCount() {
+      if (charCount) charCount.textContent = messageInput.value.length + " / 1500";
+    }
+
+    function getValues() {
+      var selected = software.options[software.selectedIndex];
+      var typeInput = form.querySelector('input[name="type"]:checked');
+      return {
+        software: software.value,
+        softwareName: selected ? selected.getAttribute("data-name") || selected.textContent.trim() : "",
+        type: typeInput ? typeInput.value : "",
+        typeLabel: typeInput ? TYPE_LABELS[typeInput.value] || "Khác" : "",
+        name: nameInput ? nameInput.value.trim() : "",
+        contact: contactInput.value.trim(),
+        message: messageInput.value.trim(),
+        website: websiteInput ? websiteInput.value : ""
+      };
+    }
+
+    function validate() {
+      clearAllErrors();
+      var values = getValues();
+      var firstInvalid = null;
+
+      if (values.website) {
+        return { valid: false, values: values, firstInvalid: null };
+      }
+      if (!values.software) {
+        setError("software", "Vui lòng chọn phần mềm bạn muốn phản hồi.");
+        firstInvalid = firstInvalid || software;
+      }
+      if (!values.type) {
+        setError("type", "Vui lòng chọn loại phản hồi.");
+        firstInvalid = firstInvalid || form.querySelector('input[name="type"]');
+      }
+      if (!values.contact) {
+        setError("contact", "Nhập email hoặc số Zalo để HAVS trả lời bạn.");
+        firstInvalid = firstInvalid || contactInput;
+      } else if (!isValidContact(values.contact)) {
+        setError("contact", "Thông tin liên hệ chưa đúng — nhập email hợp lệ hoặc số Zalo 9–15 chữ số.");
+        firstInvalid = firstInvalid || contactInput;
+      }
+      if (values.message.length < 10) {
+        setError("message", "Nội dung cần ít nhất 10 ký tự để HAVS nắm rõ vấn đề.");
+        firstInvalid = firstInvalid || messageInput;
+      } else if (values.message.length > 1500) {
+        setError("message", "Nội dung tối đa 1.500 ký tự.");
+        firstInvalid = firstInvalid || messageInput;
+      }
+
+      return { valid: !firstInvalid, values: values, firstInvalid: firstInvalid };
+    }
+
+    function buildPayload(values) {
+      var reference = makeReference(values.software);
+      var softwareName = values.softwareName || "Không xác định";
+      var subject = "[HAVS][" + softwareName + "][" + reference + "] " + values.typeLabel;
+      var pageUrl = window.location.href.split("#")[0];
+      var lines = [
+        "Mã tham chiếu: " + reference,
+        "Phần mềm: " + softwareName,
+        "Loại phản hồi: " + values.typeLabel,
+        "Người gửi: " + (values.name || "Không cung cấp"),
+        "Liên hệ: " + values.contact,
+        "",
+        "Nội dung:",
+        values.message,
+        "",
+        "— Gửi từ " + pageUrl
+      ];
+      var body = lines.join("\r\n");
+      return {
+        ref: reference,
+        subject: subject,
+        body: body,
+        text: "Tiêu đề: " + subject + "\r\n\r\n" + body,
+        mailto: "mailto:" + EMAIL_TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body)
+      };
+    }
+
+    function showResult(payload, mode) {
+      if (!result) return;
+      if (refEl) refEl.textContent = payload.ref;
+      if (previewEl) previewEl.textContent = payload.text;
+      if (mailtoLink) mailtoLink.href = payload.mailto;
+      if (resultTitle) {
+        resultTitle.textContent = mode === "zalo" ? "Phản hồi đã sẵn sàng để gửi qua Zalo" : "Phản hồi đã sẵn sàng để gửi";
+      }
+      if (resultDesc) {
+        resultDesc.textContent =
+          mode === "zalo"
+            ? "Hãy dán nội dung vào cuộc trò chuyện Zalo 0982 958 730 kèm mã tham chiếu để HAVS trả lời đúng phản hồi."
+            : "Ứng dụng email của bạn sẽ mở với nội dung soạn sẵn. Nếu không thấy mở, bấm “Mở email” hoặc sao chép nội dung và gửi tới " + EMAIL_TO + ".";
+      }
+      if (statusEl) statusEl.textContent = "";
+      if (refLabel) refLabel.textContent = "Sao chép mã";
+      if (copyLabel) copyLabel.textContent = "Sao chép nội dung";
+      result.dataset.ref = payload.ref;
+      result.dataset.text = payload.text;
+      result.hidden = false;
+      window.setTimeout(function () {
+        result.focus();
+      }, 0);
+    }
+
+    function copyWithFeedback(value, labelEl, button, doneLabel, statusText) {
+      copyText(value).then(
+        function () {
+          if (statusEl) statusEl.textContent = statusText;
+          if (!labelEl) return;
+          var original = labelEl.getAttribute("data-original-label") || labelEl.textContent;
+          labelEl.setAttribute("data-original-label", original);
+          labelEl.textContent = doneLabel;
+          window.clearTimeout(button._copyTimer);
+          button._copyTimer = window.setTimeout(function () {
+            labelEl.textContent = original;
+          }, 1800);
+        },
+        function () {
+          if (statusEl) statusEl.textContent = "Không sao chép tự động được — hãy bôi đen nội dung và sao chép thủ công.";
+        }
+      );
+    }
+
+    function handleEdit(event) {
+      var target = event.target;
+      if (!target) return;
+      if (target.name === "message") updateCharCount();
+      if (errorKeys.indexOf(target.name) !== -1) clearError(target.name);
+      if (result && !result.hidden) {
+        result.hidden = true;
+        if (statusEl) statusEl.textContent = "";
+      }
+    }
+
+    form.addEventListener("input", handleEdit);
+    form.addEventListener("change", handleEdit);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var check = validate();
+      if (!check.valid) {
+        if (check.firstInvalid && check.firstInvalid.focus) check.firstInvalid.focus();
+        return;
+      }
+      var payload = buildPayload(check.values);
+      showResult(payload, "email");
+      try {
+        window.location.href = payload.mailto;
+      } catch (error) {
+        // Trình duyệt chặn mở mailto: người dùng vẫn có nút “Mở email” trong kết quả.
+      }
+    });
+
+    if (zaloButton) {
+      zaloButton.addEventListener("click", function () {
+        var check = validate();
+        if (!check.valid) {
+          if (check.firstInvalid && check.firstInvalid.focus) check.firstInvalid.focus();
+          return;
+        }
+        var payload = buildPayload(check.values);
+        showResult(payload, "zalo");
+        copyWithFeedback(payload.text, null, zaloButton, "", "Đã sao chép nội dung — hãy dán vào Zalo.");
+        window.open(ZALO_URL, "_blank", "noopener");
+      });
+    }
+
+    if (copyRefButton) {
+      copyRefButton.addEventListener("click", function () {
+        if (!result || !result.dataset.ref) return;
+        copyWithFeedback(result.dataset.ref, refLabel, copyRefButton, "Đã sao chép", "Đã sao chép mã tham chiếu.");
+      });
+    }
+
+    if (copyButton) {
+      copyButton.addEventListener("click", function () {
+        if (!result || !result.dataset.text) return;
+        copyWithFeedback(result.dataset.text, copyLabel, copyButton, "Đã sao chép", "Đã sao chép nội dung phản hồi.");
+      });
+    }
+
+    updateCharCount();
+  }
+
+  function initFeedbackForms() {
+    var forms = document.querySelectorAll("[data-feedback-form]");
+    if (!forms.length) return;
+    Array.prototype.forEach.call(forms, setupFeedbackForm);
+  }
+
+  ready(function () {
+    initSiteNav();
+    initCopyButtons();
+    initFeedbackForms();
+  });
 })();
