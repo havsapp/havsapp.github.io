@@ -5,7 +5,7 @@ Trang chủ **HAVS** — kho phần mềm trải nghiệm cho Windows. Mỗi ph�
 - Trang chủ (cổng nhiều phần mềm): <https://havsapp.github.io/>
 - Havs Text Search: <https://havsapp.github.io/havs-text-search/>
   · Bản tải về (zip + SHA-256): <https://github.com/havsapp/havs-text-search/releases>
-  · Kích hoạt bản chính thức (368.000đ): <https://havsapp.github.io/havs-text-search/kich-hoat/>
+  · Kích hoạt bản chính thức: <https://havsapp.github.io/havs-text-search/kich-hoat/>
 - HAVS Audio: <https://havsapp.github.io/havs-audio/>
   · Bản tải về (zip + SHA-256): <https://github.com/havsapp/havs-audio/releases>
 - Liên hệ: Zalo [0982 958 730](https://zalo.me/0982958730) · Email <mierpmta2024@gmail.com>
@@ -44,4 +44,5 @@ robots.txt, sitemap.xml     SEO
 
 1. Đăng tệp `.zip` và `.zip.sha256` lên kho phát hành tương ứng (`havsapp/havs-text-search` hoặc `havsapp/havs-audio`) (Releases) — ví dụ `Havs-Text-Search-<phiên bản>-experience-windows-x64.zip` cho bản trải nghiệm.
 2. Cập nhật trong `index.html` gốc (mục phần mềm: phiên bản, dung lượng, SHA-256 rút gọn, URL tải) và trong trang riêng `havs-text-search/index.html` hoặc `havs-audio/index.html`: URL tải, dung lượng, mã SHA-256, số ngày trải nghiệm, JSON-LD.
-3. Commit và push nhánh `main`; GitHub Pages tự triển khai. Kiểm tra link tải trả 200 và SHA-256 khớp ở 3 nơi: tệp `.zip.sha256`, ghi chú phát hành GitHub, trang web.
+3. **Không công bố giá bán ở bất kỳ đâu công khai** (release notes, website, README, JSON-LD `price`/`offers`, UI): giá chỉ trao đổi riêng qua Zalo/email. Trước khi commit/push chạy `pwsh ./scripts/check-no-price.ps1` (workflow `Check no public price` cũng tự kiểm tra).
+4. Commit và push nhánh `main`; GitHub Pages tự triển khai. Kiểm tra link tải trả 200 và SHA-256 khớp ở 3 nơi: tệp `.zip.sha256`, ghi chú phát hành GitHub, trang web.

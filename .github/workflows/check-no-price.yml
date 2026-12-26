@@ -1,0 +1,19 @@
+name: Check no public price
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-no-price:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check no public price disclosure
+        shell: pwsh
+        run: ./scripts/check-no-price.ps1
