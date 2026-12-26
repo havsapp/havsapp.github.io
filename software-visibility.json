@@ -1,3 +1,7 @@
 {
-  "hidden": []
+  "hidden": [
+    "havs-audio",
+    "havs-lanshare-data",
+    "h-pdf-full"
+  ]
 }
