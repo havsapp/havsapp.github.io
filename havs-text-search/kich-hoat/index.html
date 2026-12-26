@@ -20,6 +20,7 @@
   <link rel="preload" href="/assets/fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/fonts/BeVietnamPro-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/visibility.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,6 +50,21 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
     <symbol id="i-zalo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0068ff"/><path d="M24 10.5c-7.6 0-13.8 5.4-13.8 12 0 3.7 1.9 7 4.9 9.2-.2 1.7-.9 3.3-2.1 4.6 2.4-.2 4.6-1.1 6.3-2.4 1.5.4 3.1.6 4.7.6 7.6 0 13.8-5.4 13.8-12s-6.2-12-13.8-12Z" fill="#ffffff"/><text x="24" y="27.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#0068ff">Zalo</text></symbol>
   </svg>
+
+  <section class="software-hidden-screen" data-software-hidden-screen aria-labelledby="software-hidden-title">
+    <div class="software-hidden-card">
+      <span class="software-hidden-icon" aria-hidden="true">
+        <svg class="icon"><use href="#i-shield"/></svg>
+      </span>
+      <p class="kicker">HAVS</p>
+      <h1 id="software-hidden-title" tabindex="-1">Phần mềm này đang tạm ẩn</h1>
+      <p>Trang bạn tìm hiện không khả dụng. Vui lòng quay lại trang chủ để xem các phần mềm khác.</p>
+      <a class="btn btn-primary" href="/">
+        Về trang chủ
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </section>
 
   <header class="site-header" data-site-header>
     <div class="container header-inner">
@@ -358,5 +374,6 @@
 
   <script src="/script.js" defer></script>
   <script src="/activation.js" defer></script>
+  <script src="/settings.js" defer></script>
 </body>
 </html>

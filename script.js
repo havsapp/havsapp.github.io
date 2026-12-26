@@ -5,7 +5,7 @@
   var EMAIL_TO = "mierpmta2024@gmail.com";
   var ZALO_URL = "https://zalo.me/0982958730";
   var TYPE_LABELS = { bug: "Báo lỗi", feature: "Góp ý tính năng", question: "Câu hỏi", other: "Khác" };
-  var REF_PREFIX = { "havs-text-search": "HTS", "havs-audio": "HAU", "khac": "HAVS" };
+  var REF_PREFIX = { "havs-text-search": "HTS", "havs-audio": "HAU", "havs-lanshare-data": "HSD", "h-pdf-full": "HPF", "khac": "HAVS" };
 
   function ready(fn) {
     if (document.readyState === "loading") {
@@ -74,6 +74,223 @@
           }
         );
       });
+    });
+  }
+
+  var ACTIVATION_CROCKFORD = /^[0-9A-HJKMNP-TV-Z]{8}$/;
+
+  function normalizeMachineCode(raw) {
+    var out = "";
+    String(raw || "")
+      .toUpperCase()
+      .split("")
+      .forEach(function (ch) {
+        if (ch === "-" || /\s/.test(ch)) return;
+        if (ch === "I" || ch === "L") ch = "1";
+        else if (ch === "O") ch = "0";
+        if (/[0-9A-Z]/.test(ch)) out += ch;
+      });
+    return out.slice(0, 8);
+  }
+
+  function formatMachineCode(code) {
+    if (!ACTIVATION_CROCKFORD.test(code)) return "";
+    return code.slice(0, 4) + "-" + code.slice(4);
+  }
+
+  function readActivationHash() {
+    var rawHash = (window.location.hash || "").replace(/^#/, "");
+    if (!rawHash) return { target: "", code: "" };
+    var qIdx = rawHash.indexOf("?");
+    var target = qIdx >= 0 ? rawHash.slice(0, qIdx) : rawHash;
+    var paramStr = qIdx >= 0 ? rawHash.slice(qIdx + 1) : "";
+    if (qIdx < 0 && rawHash.indexOf("=") >= 0) {
+      // Tương thích dạng cũ #may=<mã>: mã vẫn nằm trong fragment, không phải query string.
+      paramStr = rawHash;
+      target = "kich-hoat";
+    }
+    if (!paramStr) return { target: target, code: "" };
+    try {
+      var params = new URLSearchParams(paramStr);
+      return {
+        target: target,
+        code: normalizeMachineCode(params.get("may") || params.get("machine") || ""),
+      };
+    } catch (error) {
+      return { target: target, code: "" };
+    }
+  }
+
+  function initActivationSections() {
+    var roots = document.querySelectorAll("[data-activation]");
+    if (!roots.length) return;
+
+    Array.prototype.forEach.call(roots, function (root) {
+      var productName = root.getAttribute("data-product-name") || "phần mềm HAVS";
+      var productCode = root.getAttribute("data-product-code") || "HTS";
+      var input = root.querySelector("[data-machine-input]");
+      var status = root.querySelector("[data-machine-status]");
+      var copyStatus =
+        root.querySelector("[data-copy-status]") || document.querySelector("[data-copy-status]");
+      var displayEls = root.querySelectorAll("[data-machine-code]");
+      var messageEl = root.querySelector("[data-activation-message]");
+      var memoEl = root.querySelector("[data-transfer-memo]");
+      var copyMachineBtn = root.querySelector("[data-copy-machine]");
+      var copyMessageBtn = root.querySelector("[data-copy-message]");
+      var copyMemoBtn = root.querySelector("[data-copy-memo]");
+      var timer = null;
+      var state = { code: "", fromHash: false };
+
+      function isValid() {
+        return ACTIVATION_CROCKFORD.test(state.code);
+      }
+
+      function formatted() {
+        return formatMachineCode(state.code);
+      }
+
+      function messageText() {
+        return (
+          "Xin chào HAVS, tôi muốn nhận bản chính thức " +
+          productName +
+          ". Mã máy: " +
+          formatted()
+        );
+      }
+
+      function memoText() {
+        return productCode + " " + formatted();
+      }
+
+      function setDisabled(button, disabled) {
+        if (!button) return;
+        button.disabled = disabled;
+        button.setAttribute("aria-disabled", disabled ? "true" : "false");
+      }
+
+      function updateView() {
+        var valid = isValid();
+        var shown = valid ? formatted() : "—";
+        Array.prototype.forEach.call(displayEls, function (el) {
+          el.textContent = shown;
+        });
+        if (messageEl) {
+          messageEl.textContent = valid
+            ? messageText()
+            : "Xin chào HAVS, tôi muốn nhận bản chính thức " + productName + ". Mã máy: (chưa có)";
+        }
+        if (memoEl) {
+          memoEl.textContent = valid ? memoText() : productCode + " —";
+        }
+        setDisabled(copyMachineBtn, !valid);
+        setDisabled(copyMessageBtn, !valid);
+        setDisabled(copyMemoBtn, !valid);
+
+        if (status) {
+          status.classList.remove("is-valid", "is-error");
+          if (valid) {
+            status.classList.add("is-valid");
+            status.textContent = state.fromHash
+              ? "Đã nhận mã máy từ ứng dụng: " +
+                formatted() +
+                ". Bạn có thể sao chép nội dung bên dưới để gửi Zalo hoặc email."
+              : "Mã máy hợp lệ: " +
+                formatted() +
+                ". Hãy sao chép nội dung bên dưới để gửi Zalo hoặc email.";
+          } else if (state.code.length > 0) {
+            status.classList.add("is-error");
+            status.textContent =
+              "Mã máy cần đủ 8 ký tự (ví dụ K7M2-9QXD), không gồm I, L, O, U. Hãy kiểm tra lại trong ứng dụng.";
+          } else {
+            status.textContent =
+              "Đang chờ mã máy… Quét QR từ ứng dụng để điền sẵn, hoặc nhập 8 ký tự ở trên.";
+          }
+        }
+      }
+
+      function flashCopied(button, label) {
+        if (!button) return;
+        var textEl = button.querySelector("span");
+        if (!textEl) return;
+        var original = button.getAttribute("data-original-label") || textEl.textContent;
+        button.setAttribute("data-original-label", original);
+        textEl.textContent = label;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          textEl.textContent = original;
+        }, 1800);
+      }
+
+      function bindCopy(button, valueFn) {
+        if (!button) return;
+        button.addEventListener("click", function () {
+          if (!isValid()) return;
+          var value = valueFn();
+          copyText(value).then(
+            function () {
+              flashCopied(button, "Đã sao chép");
+              if (copyStatus) copyStatus.textContent = "Đã sao chép vào bộ nhớ tạm.";
+            },
+            function () {
+              if (copyStatus) {
+                copyStatus.textContent =
+                  "Trình duyệt không cho phép sao chép tự động — bạn có thể bôi đen nội dung và sao chép thủ công.";
+              }
+            }
+          );
+        });
+      }
+
+      bindCopy(copyMachineBtn, formatted);
+      bindCopy(copyMessageBtn, messageText);
+      bindCopy(copyMemoBtn, memoText);
+
+      function applyRaw(raw, fromHash) {
+        var normalized = normalizeMachineCode(raw);
+        state.code = normalized;
+        state.fromHash = Boolean(fromHash);
+        if (input) {
+          input.value = ACTIVATION_CROCKFORD.test(normalized) ? formatMachineCode(normalized) : normalized;
+        }
+        updateView();
+      }
+
+      function applyHash(shouldScroll) {
+        var parsed = readActivationHash();
+        if (parsed.target === "kich-hoat" || parsed.code) {
+          if (shouldScroll) root.scrollIntoView({ block: "start" });
+          if (parsed.code) applyRaw(parsed.code, true);
+        }
+      }
+
+      if (input) {
+        input.addEventListener("input", function () {
+          var normalized = normalizeMachineCode(input.value);
+          state.code = normalized;
+          state.fromHash = false;
+          input.value = ACTIVATION_CROCKFORD.test(normalized) ? formatMachineCode(normalized) : normalized;
+          updateView();
+        });
+        input.addEventListener("blur", function () {
+          if (ACTIVATION_CROCKFORD.test(state.code)) input.value = formatMachineCode(state.code);
+        });
+      }
+
+      window.addEventListener("hashchange", function () {
+        applyHash(true);
+      });
+
+      var initial = readActivationHash();
+      if (initial.code) {
+        applyRaw(initial.code, true);
+      } else {
+        updateView();
+      }
+      if (initial.code || initial.target === "kich-hoat") {
+        window.setTimeout(function () {
+          root.scrollIntoView({ block: "start" });
+        }, 0);
+      }
     });
   }
 
@@ -449,6 +666,7 @@
   ready(function () {
     initSiteNav();
     initCopyButtons();
+    initActivationSections();
     initFeedbackForms();
   });
 })();

@@ -26,6 +26,7 @@
   <link rel="preload" href="/assets/fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/fonts/BeVietnamPro-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/visibility.js"></script>
 
   <script type="application/ld+json">
   {
@@ -73,6 +74,21 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></symbol>
   </svg>
 
+  <section class="software-hidden-screen" data-software-hidden-screen aria-labelledby="software-hidden-title">
+    <div class="software-hidden-card">
+      <span class="software-hidden-icon" aria-hidden="true">
+        <svg class="icon"><use href="#i-shield"/></svg>
+      </span>
+      <p class="kicker">HAVS</p>
+      <h1 id="software-hidden-title" tabindex="-1">Phần mềm này đang tạm ẩn</h1>
+      <p>Trang bạn tìm hiện không khả dụng. Vui lòng quay lại trang chủ để xem các phần mềm khác.</p>
+      <a class="btn btn-primary" href="/">
+        Về trang chủ
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </section>
+
   <header class="site-header" data-site-header>
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="HAVS — về trang chủ">
@@ -105,6 +121,22 @@
                 <small>Văn bản thành giọng nói 48 kHz</small>
               </span>
               <span class="software-badge is-current">Đang xem</span>
+            </a>
+            <a class="software-item" href="/havs-lanshare-data/">
+              <img src="/havs-lanshare-data/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>HAVS Sharing Data</strong>
+                <small>Chia sẻ tệp &amp; chat trong LAN</small>
+              </span>
+              <span class="software-badge">Trải nghiệm</span>
+            </a>
+            <a class="software-item" href="/h-pdf-full/">
+              <img src="/h-pdf-full/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>H-PDF Full</strong>
+                <small>Bộ công cụ PDF tiếng Việt</small>
+              </span>
+              <span class="software-badge">Dùng ngay</span>
             </a>
             <a class="software-all" href="/#phan-mem">
               Xem tất cả phần mềm
@@ -539,6 +571,8 @@
                     <option value="" disabled>Chọn phần mềm…</option>
                     <option value="havs-text-search" data-name="Havs Text Search">Havs Text Search</option>
                     <option value="havs-audio" data-name="HAVS Audio" selected>HAVS Audio</option>
+                    <option value="havs-lanshare-data" data-name="HAVS Sharing Data">HAVS Sharing Data</option>
+                    <option value="h-pdf-full" data-name="H-PDF Full">H-PDF Full</option>
                     <option value="khac" data-name="Phần mềm khác / đề xuất mới">Phần mềm khác / đề xuất mới</option>
                   </select>
                   <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
@@ -671,5 +705,6 @@
   </footer>
 
   <script src="/script.js" defer></script>
+  <script src="/settings.js" defer></script>
 </body>
 </html>

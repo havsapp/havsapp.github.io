@@ -26,6 +26,7 @@
   <link rel="preload" href="/assets/fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/fonts/BeVietnamPro-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/visibility.js"></script>
 
   <script type="application/ld+json">
   {
@@ -64,6 +65,7 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M13 10l2 2"/></symbol>
     <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
     <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v5l-4 2v-7L4 5Z"/></symbol>
@@ -78,6 +80,21 @@
     <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></symbol>
   </svg>
+
+  <section class="software-hidden-screen" data-software-hidden-screen aria-labelledby="software-hidden-title">
+    <div class="software-hidden-card">
+      <span class="software-hidden-icon" aria-hidden="true">
+        <svg class="icon"><use href="#i-shield"/></svg>
+      </span>
+      <p class="kicker">HAVS</p>
+      <h1 id="software-hidden-title" tabindex="-1">Phần mềm này đang tạm ẩn</h1>
+      <p>Trang bạn tìm hiện không khả dụng. Vui lòng quay lại trang chủ để xem các phần mềm khác.</p>
+      <a class="btn btn-primary" href="/">
+        Về trang chủ
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </section>
 
   <header class="site-header" data-site-header>
     <div class="container header-inner">
@@ -112,6 +129,22 @@
               </span>
               <span class="software-badge">Trải nghiệm</span>
             </a>
+            <a class="software-item" href="/havs-lanshare-data/">
+              <img src="/havs-lanshare-data/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>HAVS Sharing Data</strong>
+                <small>Chia sẻ tệp &amp; chat trong LAN</small>
+              </span>
+              <span class="software-badge">Trải nghiệm</span>
+            </a>
+            <a class="software-item" href="/h-pdf-full/">
+              <img src="/h-pdf-full/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>H-PDF Full</strong>
+                <small>Bộ công cụ PDF tiếng Việt</small>
+              </span>
+              <span class="software-badge">Dùng ngay</span>
+            </a>
             <a class="software-all" href="/#phan-mem">
               Xem tất cả phần mềm
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -143,6 +176,7 @@
       <a href="#tinh-nang">Tính năng</a>
       <a href="#cach-dung">Cách dùng</a>
       <a href="#tai-ve">Trải nghiệm</a>
+      <a href="#kich-hoat">Kích hoạt</a>
       <a href="#cau-hoi">Câu hỏi</a>
       <a href="#lien-he">Phản hồi</a>
     </div>
@@ -179,7 +213,7 @@
               Xem tính năng
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <a class="btn btn-ghost btn-lg" href="/havs-text-search/kich-hoat/">
+            <a class="btn btn-ghost btn-lg" href="#kich-hoat">
               Kích hoạt bản chính thức
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
@@ -447,7 +481,7 @@
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Hết 30 ngày: ứng dụng khóa và hiển thị hướng dẫn nhận bản chính thức</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Thư viện và chỉ mục tài liệu của bạn vẫn được giữ nguyên</li>
             </ul>
-            <p class="trial-contact">Bản chính thức: <a href="/havs-text-search/kich-hoat/">xem 3 bước kích hoạt</a> (kể cả máy không có mạng). Cần hỗ trợ? Chat Zalo <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">0982 958 730</a> hoặc gửi email <a href="mailto:mierpmta2024@gmail.com">mierpmta2024@gmail.com</a>.</p>
+            <p class="trial-contact">Bản chính thức: xem <a href="#kich-hoat">3 bước kích hoạt</a> (kể cả máy không có mạng). Cần hỗ trợ? Chat Zalo <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">0982 958 730</a> hoặc gửi email <a href="mailto:mierpmta2024@gmail.com">mierpmta2024@gmail.com</a>.</p>
           </div>
 
           <div class="download-card">
@@ -468,12 +502,12 @@
             <div class="sha-box">
               <div class="sha-head">
                 <span>SHA-256</span>
-                <button class="copy-btn" type="button" data-copy="6eb64a666213edd8308a93b5aff6006d5255d4749c7465d4f16b19af7cf07c7a" hidden>
+                <button class="copy-btn" type="button" data-copy="1d99ef68d611345d2c6279a35f8edd27437cc34c3dc3bb68b1eaeb65eeece11f" hidden>
                   <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
                   <span data-copy-label>Sao chép</span>
                 </button>
               </div>
-              <code class="sha-value" id="sha-value">6eb64a666213edd8308a93b5aff6006d5255d4749c7465d4f16b19af7cf07c7a</code>
+              <code class="sha-value" id="sha-value">1d99ef68d611345d2c6279a35f8edd27437cc34c3dc3bb68b1eaeb65eeece11f</code>
             </div>
 
             <ol class="install-steps" role="list">
@@ -491,6 +525,117 @@
       </div>
     </section>
 
+    <!-- KÍCH HOẠT BẢN CHÍNH THỨC (3 BƯỚC) -->
+    <section class="section activate-section" id="kich-hoat" data-activation
+             data-product-name="Havs Text Search" data-product-code="HTS"
+             aria-labelledby="kich-hoat-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Bản chính thức</p>
+          <h2 id="kich-hoat-title">3 bước kích hoạt bản chính thức</h2>
+          <p class="section-lead">
+            Bản trải nghiệm đầy đủ tính năng trong <strong>30 ngày</strong>; hết hạn, dữ liệu thư viện và
+            tệp tài liệu của bạn vẫn được giữ nguyên. Kích hoạt offline ngay trên máy tính, không cần mạng.
+            Liên hệ Zalo/email để nhận thông tin chi phí bản chính thức và tệp kích hoạt <code>.lic</code>.
+          </p>
+        </header>
+
+        <div class="machine-card" aria-labelledby="machine-label">
+          <div class="machine-card-head">
+            <span class="machine-icon" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span>
+            <div>
+              <label class="machine-label" id="machine-label" for="machine-code-input">Mã máy của bạn</label>
+              <p class="machine-help">Gồm 8 ký tự Crockford Base32, ví dụ <code>K7M2-9QXD</code>. Quét QR trong ứng dụng để điền sẵn.</p>
+            </div>
+          </div>
+          <div class="machine-row">
+            <input class="machine-input" id="machine-code-input" data-machine-input type="text"
+                   name="machine" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                   maxlength="9" placeholder="XXXX-XXXX" aria-describedby="machine-status">
+            <div class="machine-current">
+              <span>Mã máy:</span>
+              <strong data-machine-code>—</strong>
+              <button class="copy-btn" type="button" data-copy-machine disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Sao chép mã</span>
+              </button>
+            </div>
+          </div>
+          <p class="machine-status" id="machine-status" data-machine-status role="status" aria-live="polite">
+            Đang chờ mã máy… Quét QR từ ứng dụng để điền sẵn, hoặc nhập 8 ký tự ở trên.
+          </p>
+        </div>
+
+        <div class="activate-grid">
+          <article class="activate-card">
+            <div class="activate-card-head">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Gửi mã máy qua Zalo &amp; nhận thông tin bản chính thức</h3>
+            </div>
+            <p>Sao chép nội dung soạn sẵn rồi gửi cho HAVS qua Zalo (hoặc email). HAVS xác nhận mã máy và trao đổi trực tiếp thông tin chi phí bản chính thức qua Zalo/email.</p>
+            <div class="message-box">
+              <p class="message-label">Nội dung sẽ gửi</p>
+              <p class="message-text" data-activation-message>Xin chào HAVS, tôi muốn nhận bản chính thức Havs Text Search. Mã máy: (chưa có)</p>
+              <div class="copy-row">
+                <button class="btn btn-ghost btn-sm" type="button" data-copy-message disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>Sao chép nội dung</span>
+                </button>
+                <a class="btn btn-zalo btn-sm" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+                  <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+                  Mở Zalo
+                </a>
+              </div>
+            </div>
+            <div class="qr-panel">
+              <img src="/assets/qr/zalo.png" width="984" height="1200" loading="lazy"
+                   alt="Mã QR Zalo hỗ trợ HAVS">
+              <p class="qr-caption"><strong>Quét QR Zalo</strong><br>hoặc bấm <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">zalo.me/0982958730</a></p>
+            </div>
+          </article>
+
+          <article class="activate-card">
+            <div class="activate-card-head">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Chuyển khoản theo QR</h3>
+            </div>
+            <p>Chuyển khoản theo thông tin đã thống nhất qua Zalo/email, ghi đúng nội dung chuyển khoản bên dưới rồi gửi ảnh xác nhận qua Zalo.</p>
+            <div class="qr-panel">
+              <img src="/havs-text-search/assets/qr/bank.png" width="1179" height="1290" loading="lazy"
+                   alt="Mã QR chuyển khoản bản chính thức Havs Text Search">
+              <p class="qr-caption"><strong>Quét QR chuyển khoản</strong><br>Nội dung chuyển khoản:</p>
+              <div class="copy-row copy-row-center">
+                <code class="memo-code" data-transfer-memo>HTS —</code>
+                <button class="copy-btn" type="button" data-copy-memo disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>Sao chép nội dung CK</span>
+                </button>
+              </div>
+              <p class="qr-hint">Không ghi số tiền cụ thể lên trang; chi phí bản chính thức được trao đổi riêng qua Zalo/email.</p>
+            </div>
+          </article>
+
+          <article class="activate-card">
+            <div class="activate-card-head">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Nhận tệp <code>.lic</code> và kích hoạt offline</h3>
+            </div>
+            <p>Sau khi xác nhận thanh toán, HAVS gửi tệp kích hoạt <code>.lic</code> qua Zalo. Tệp đã ký số và gắn đúng mã máy của bạn.</p>
+            <ol class="activate-instructions" role="list">
+              <li><strong>Chép tệp</strong> sang máy tính (USB/Bluetooth nếu máy không có mạng).</li>
+              <li>Mở <strong>Havs Text Search</strong> → <strong>Cài đặt</strong> → <strong>Bản quyền &amp; kích hoạt</strong> (hoặc cửa sổ kích hoạt khi hết hạn).</li>
+              <li>Bấm <strong>Kích hoạt bản chính thức</strong> → <strong>Chọn tệp kích hoạt (.lic)…</strong> → chọn tệp vừa chép.</li>
+            </ol>
+            <div class="activate-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <p>Ứng dụng xác thực tệp offline; badge “Trải nghiệm còn N ngày” biến mất và dùng không giới hạn thời gian. Dữ liệu của bạn luôn được giữ nguyên.</p>
+            </div>
+          </article>
+        </div>
+        <p class="activate-copy-status" data-copy-status role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="section faq" id="cau-hoi" aria-labelledby="faq-title">
       <div class="container faq-wrap">
@@ -505,11 +650,11 @@
           </details>
           <details>
             <summary>Hết 30 ngày trải nghiệm thì làm sao để dùng tiếp?</summary>
-            <p>Bản chính thức dùng không giới hạn thời gian, không tự động gia hạn. Bạn quét mã QR trong ứng dụng (hoặc mở <a href="/havs-text-search/kich-hoat/">trang kích hoạt</a>) để gửi mã máy qua Zalo, mời tác giả ly cà phê và nhận tệp kích hoạt <code>.lic</code>. Thư viện, chỉ mục và tệp tài liệu của bạn vẫn nguyên vẹn.</p>
+            <p>Bản chính thức dùng không giới hạn thời gian, không tự động gia hạn. Bạn quét mã QR trong ứng dụng (hoặc mở <a href="#kich-hoat">3 bước kích hoạt</a>) để gửi mã máy qua Zalo/email, nhận tệp kích hoạt <code>.lic</code> và kích hoạt offline. Thư viện, chỉ mục và tệp tài liệu của bạn vẫn nguyên vẹn.</p>
           </details>
           <details>
             <summary>Máy không có mạng có kích hoạt bản chính thức được không?</summary>
-            <p>Được. Bạn dùng điện thoại có mạng quét mã QR trong ứng dụng để mở <a href="/havs-text-search/kich-hoat/">trang kích hoạt</a> với mã máy điền sẵn. Sau khi chuyển khoản, HAVS gửi tệp <code>.lic</code> qua Zalo; bạn chép tệp sang máy tính bằng USB/Bluetooth rồi chọn trong hộp thoại kích hoạt. Ứng dụng xác thực tệp hoàn toàn offline, không cần Internet.</p>
+            <p>Được. Bạn dùng điện thoại có mạng quét mã QR trong ứng dụng để mở <a href="#kich-hoat">trang kích hoạt</a> với mã máy điền sẵn. Sau khi trao đổi và xác nhận qua Zalo/email, HAVS gửi tệp <code>.lic</code> qua Zalo; bạn chép tệp sang máy tính bằng USB/Bluetooth rồi chọn trong hộp thoại kích hoạt. Ứng dụng xác thực tệp hoàn toàn offline, không cần Internet.</p>
           </details>
           <details>
             <summary>Hết hạn trải nghiệm thì dữ liệu của tôi có mất không?</summary>
@@ -605,6 +750,8 @@
                     <option value="" disabled>Chọn phần mềm…</option>
                     <option value="havs-text-search" data-name="Havs Text Search" selected>Havs Text Search</option>
                     <option value="havs-audio" data-name="HAVS Audio">HAVS Audio</option>
+                    <option value="havs-lanshare-data" data-name="HAVS Sharing Data">HAVS Sharing Data</option>
+                    <option value="h-pdf-full" data-name="H-PDF Full">H-PDF Full</option>
                     <option value="khac" data-name="Phần mềm khác / đề xuất mới">Phần mềm khác / đề xuất mới</option>
                   </select>
                   <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
@@ -724,7 +871,7 @@
         <a href="#tinh-nang">Tính năng</a>
         <a href="#cach-dung">Cách dùng</a>
         <a href="#tai-ve">Trải nghiệm</a>
-        <a href="/havs-text-search/kich-hoat/">Kích hoạt bản chính thức</a>
+        <a href="#kich-hoat">Kích hoạt bản chính thức</a>
         <a href="#cau-hoi">Câu hỏi</a>
         <a href="#lien-he">Liên hệ &amp; Phản hồi</a>
         <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">Zalo</a>
@@ -738,5 +885,6 @@
   </footer>
 
   <script src="/script.js" defer></script>
+  <script src="/settings.js" defer></script>
 </body>
 </html>
