@@ -16,12 +16,12 @@ Trang chủ **HAVS** — kho phần mềm trải nghiệm cho Windows. Mỗi ph�
 index.html                  Trang chủ HAVS — danh mục phần mềm trải nghiệm
 havs-text-search/index.html Trang riêng của Havs Text Search (tính năng, ảnh, tải về, FAQ)
 havs-text-search/kich-hoat/index.html Trang kích hoạt bản chính thức (3 bước, QR Zalo + QR chuyển khoản, FAQ)
+havs-text-search/assets/     Tài nguyên riêng của Havs Text Search: ảnh OG, ảnh chụp (screenshots/), QR chuyển khoản của sản phẩm (qr/bank.png)
 havs-audio/index.html       Trang riêng của HAVS Audio (văn bản → giọng nói 48 kHz)
+havs-audio/assets/          Tài nguyên riêng của HAVS Audio: icon, ảnh OG, ảnh chụp (screenshots/)
+assets/                     Tài nguyên dùng chung toàn site: icon + logo HAVS (nguồn: assets/havs-logo.svg, PNG xuất từ đó), favicon, font Be Vietnam Pro (OFL), QR Zalo dùng chung (qr/zalo.png), ảnh OG trang chủ (og-cover-hub.png)
 styles.css, script.js       CSS và JS dùng chung (đường dẫn tuyệt đối từ gốc)
 activation.js               JS riêng cho trang kích hoạt (đọc #may=, nội dung soạn sẵn, nút sao chép)
-assets/qr/                  Ảnh QR dùng trên trang kích hoạt: zalo.png (QR Zalo), bank.png (QR chuyển khoản — thay bằng ảnh VietQR thật)
-assets/                     icon + logo HAVS (nguồn: assets/havs-logo.svg, PNG xuất từ đó), icon HAVS Audio, font Be Vietnam Pro (OFL), ảnh chụp, ảnh OG
-  screenshots/              Chỉ dùng ảnh mẫu/tổng hợp đã kiểm duyệt (havs-text-search: hero.png, excel-preview.png, settings.png; HAVS Audio: havs-audio-*.png)
 robots.txt, sitemap.xml     SEO
 .nojekyll                  Tắt xử lý Jekyll để phục vụ nguyên trạng tệp tĩnh
 ```
@@ -31,7 +31,7 @@ robots.txt, sitemap.xml     SEO
 1. Tạo thư mục `ten-phan-mem/index.html` (chép từ `havs-text-search/index.html` rồi sửa nội dung; cập nhật `canonical`, `og:url`, JSON-LD, tiêu đề phần phản hồi và `selected` cho đúng phần mềm).
 2. Trong `index.html` ở gốc: đổi thẻ "Phần mềm tiếp theo" thành thẻ phần mềm mới (hoặc thêm thẻ vào `.hub-products-grid`).
 3. Thêm mục vào dropdown **Phần mềm** trong header của cả 3 trang (`index.html`, `havs-text-search/index.html`, `havs-audio/index.html`) và thêm `<option>` tương ứng vào ô chọn phần mềm trong biểu mẫu `#lien-he` của cả 3 trang.
-4. Thêm URL vào `sitemap.xml` và giữ ảnh mới trong `assets/screenshots/` (chỉ ảnh đã kiểm duyệt, không có tài liệu thật).
+4. Thêm URL vào `sitemap.xml` và giữ tài nguyên riêng của sản phẩm trong `<slug>/assets/` (icon `icon.png`, ảnh OG `og-cover.png`, ảnh chụp `screenshots/` — chỉ ảnh đã kiểm duyệt, không có tài liệu thật); QR chuyển khoản của sản phẩm đặt tại `<slug>/assets/qr/bank.png`. Tài nguyên dùng chung toàn site (logo, favicon, font, QR Zalo) để ở `assets/` gốc.
 5. Commit và push nhánh `main`; GitHub Pages tự triển khai.
 
 ## Liên hệ & Phản hồi

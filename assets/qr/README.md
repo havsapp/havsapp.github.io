@@ -1,6 +1,5 @@
-# Ảnh QR cho trang kích hoạt
+# QR Zalo dùng chung
 
-- `zalo.png` — QR mở chat Zalo `https://zalo.me/0982958730` (đã sinh sẵn).
-- `bank.png` — QR chuyển khoản / VietQR của tài khoản nhận thanh toán.
-  Hiện là ảnh giữ chỗ; thay bằng ảnh QR ngân hàng thật (cùng tên tệp `bank.png`, nên dùng ảnh vuông ≥ 640×640, nền trắng, có đủ mã QR).
-  Không cần sửa HTML/CSS sau khi thay ảnh.
+- `zalo.png` — QR mở chat Zalo `https://zalo.me/0982958730` (đã sinh sẵn), dùng chung cho mọi trang trên site qua đường dẫn `/assets/qr/zalo.png`.
+
+QR chuyển khoản (`bank.png`) là của riêng từng sản phẩm và nằm trong thư mục của sản phẩm đó, ví dụ `/<slug>/assets/qr/bank.png` — không đặt QR ngân hàng ở thư mục dùng chung này để tránh nhầm mã giữa các sản phẩm.
