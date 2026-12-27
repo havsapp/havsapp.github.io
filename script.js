@@ -78,6 +78,7 @@
   }
 
   var ACTIVATION_CROCKFORD = /^[0-9A-HJKMNP-TV-Z]{8}$/;
+  var ACTIVATION_REQ1 = /^REQ1\.[A-Za-z0-9_-]{20,512}\.[0-9A-Fa-f]{4}$/;
 
   function normalizeMachineCode(raw) {
     var out = "";
@@ -98,7 +99,40 @@
     return code.slice(0, 4) + "-" + code.slice(4);
   }
 
-  function readActivationHash() {
+  function normalizeReq1Code(raw) {
+    return String(raw || "").replace(/\s+/g, "");
+  }
+
+  function req1Checksum(code) {
+    var parts = String(code || "").split(".");
+    return parts.length === 3 ? parts[2].toUpperCase() : "";
+  }
+
+  function crc16Ccitt(ascii) {
+    var crc = 0xffff;
+    for (var i = 0; i < ascii.length; i += 1) {
+      crc ^= (ascii.charCodeAt(i) & 0xff) << 8;
+      for (var bit = 0; bit < 8; bit += 1) {
+        crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+      }
+    }
+    return crc;
+  }
+
+  function isValidReq1Code(code) {
+    if (!ACTIVATION_REQ1.test(code)) return false;
+    var parts = code.split(".");
+    if (parts.length !== 3) return false;
+    var expected = parseInt(parts[2], 16);
+    return crc16Ccitt(parts[1]) === expected;
+  }
+
+  function shortReq1Code(code) {
+    if (!isValidReq1Code(code)) return "";
+    return "REQ1…" + req1Checksum(code);
+  }
+
+  function readActivationHash(isReq1) {
     var rawHash = (window.location.hash || "").replace(/^#/, "");
     if (!rawHash) return { target: "", code: "" };
     var qIdx = rawHash.indexOf("?");
@@ -112,9 +146,10 @@
     if (!paramStr) return { target: target, code: "" };
     try {
       var params = new URLSearchParams(paramStr);
+      var raw = params.get("may") || params.get("machine") || "";
       return {
         target: target,
-        code: normalizeMachineCode(params.get("may") || params.get("machine") || ""),
+        code: isReq1 ? normalizeReq1Code(raw) : normalizeMachineCode(raw),
       };
     } catch (error) {
       return { target: target, code: "" };
@@ -128,6 +163,7 @@
     Array.prototype.forEach.call(roots, function (root) {
       var productName = root.getAttribute("data-product-name") || "phần mềm HAVS";
       var productCode = root.getAttribute("data-product-code") || "HTS";
+      var isReq1 = root.getAttribute("data-activation-mode") === "req1";
       var input = root.querySelector("[data-machine-input]");
       var status = root.querySelector("[data-machine-status]");
       var copyStatus =
@@ -138,15 +174,18 @@
       var copyMachineBtn = root.querySelector("[data-copy-machine]");
       var copyMessageBtn = root.querySelector("[data-copy-message]");
       var copyMemoBtn = root.querySelector("[data-copy-memo]");
-      var timer = null;
       var state = { code: "", fromHash: false };
 
       function isValid() {
-        return ACTIVATION_CROCKFORD.test(state.code);
+        return isReq1 ? isValidReq1Code(state.code) : ACTIVATION_CROCKFORD.test(state.code);
       }
 
       function formatted() {
-        return formatMachineCode(state.code);
+        return isReq1 ? state.code : formatMachineCode(state.code);
+      }
+
+      function displayCode() {
+        return isReq1 ? shortReq1Code(state.code) : formatMachineCode(state.code);
       }
 
       function messageText() {
@@ -159,7 +198,7 @@
       }
 
       function memoText() {
-        return productCode + " " + formatted();
+        return isReq1 ? productCode + " " + req1Checksum(state.code) : productCode + " " + formatted();
       }
 
       function setDisabled(button, disabled) {
@@ -170,7 +209,7 @@
 
       function updateView() {
         var valid = isValid();
-        var shown = valid ? formatted() : "—";
+        var shown = valid ? displayCode() : "—";
         Array.prototype.forEach.call(displayEls, function (el) {
           el.textContent = shown;
         });
@@ -185,25 +224,30 @@
         setDisabled(copyMachineBtn, !valid);
         setDisabled(copyMessageBtn, !valid);
         setDisabled(copyMemoBtn, !valid);
+        if (input) {
+          input.setAttribute("aria-invalid", !valid && state.code.length > 0 ? "true" : "false");
+        }
 
         if (status) {
           status.classList.remove("is-valid", "is-error");
           if (valid) {
             status.classList.add("is-valid");
             status.textContent = state.fromHash
-              ? "Đã nhận mã máy từ ứng dụng: " +
-                formatted() +
-                ". Bạn có thể sao chép nội dung bên dưới để gửi Zalo hoặc email."
-              : "Mã máy hợp lệ: " +
-                formatted() +
-                ". Hãy sao chép nội dung bên dưới để gửi Zalo hoặc email.";
+              ? "Đã nhận mã máy hợp lệ (" +
+                displayCode() +
+                "). Bạn có thể sao chép nội dung bên dưới để gửi Zalo hoặc email."
+              : "Mã máy hợp lệ (" +
+                displayCode() +
+                "). Hãy sao chép nội dung bên dưới để gửi Zalo hoặc email.";
           } else if (state.code.length > 0) {
             status.classList.add("is-error");
-            status.textContent =
-              "Mã máy cần đủ 8 ký tự (ví dụ K7M2-9QXD), không gồm I, L, O, U. Hãy kiểm tra lại trong ứng dụng.";
+            status.textContent = isReq1
+              ? "Mã máy chưa đúng định dạng REQ1.<dữ liệu>.<4 ký tự hex>. Hãy sao chép nguyên vẹn mã máy từ ứng dụng."
+              : "Mã máy cần đủ 8 ký tự (ví dụ K7M2-9QXD), không gồm I, L, O, U. Hãy kiểm tra lại trong ứng dụng.";
           } else {
-            status.textContent =
-              "Đang chờ mã máy… Quét QR từ ứng dụng để điền sẵn, hoặc nhập 8 ký tự ở trên.";
+            status.textContent = isReq1
+              ? "Đang chờ mã máy… Mở ứng dụng → Sao chép mã máy (REQ1…) rồi dán vào ô trên."
+              : "Đang chờ mã máy… Quét QR từ ứng dụng để điền sẵn, hoặc nhập 8 ký tự ở trên.";
           }
         }
       }
@@ -215,8 +259,8 @@
         var original = button.getAttribute("data-original-label") || textEl.textContent;
         button.setAttribute("data-original-label", original);
         textEl.textContent = label;
-        window.clearTimeout(timer);
-        timer = window.setTimeout(function () {
+        window.clearTimeout(button._copyTimer);
+        button._copyTimer = window.setTimeout(function () {
           textEl.textContent = original;
         }, 1800);
       }
@@ -246,17 +290,21 @@
       bindCopy(copyMemoBtn, memoText);
 
       function applyRaw(raw, fromHash) {
-        var normalized = normalizeMachineCode(raw);
+        var normalized = isReq1 ? normalizeReq1Code(raw) : normalizeMachineCode(raw);
         state.code = normalized;
         state.fromHash = Boolean(fromHash);
         if (input) {
-          input.value = ACTIVATION_CROCKFORD.test(normalized) ? formatMachineCode(normalized) : normalized;
+          input.value = isReq1
+            ? normalized
+            : ACTIVATION_CROCKFORD.test(normalized)
+            ? formatMachineCode(normalized)
+            : normalized;
         }
         updateView();
       }
 
       function applyHash(shouldScroll) {
-        var parsed = readActivationHash();
+        var parsed = readActivationHash(isReq1);
         if (parsed.target === "kich-hoat" || parsed.code) {
           if (shouldScroll) root.scrollIntoView({ block: "start" });
           if (parsed.code) applyRaw(parsed.code, true);
@@ -265,14 +313,20 @@
 
       if (input) {
         input.addEventListener("input", function () {
-          var normalized = normalizeMachineCode(input.value);
+          var normalized = isReq1 ? normalizeReq1Code(input.value) : normalizeMachineCode(input.value);
           state.code = normalized;
           state.fromHash = false;
-          input.value = ACTIVATION_CROCKFORD.test(normalized) ? formatMachineCode(normalized) : normalized;
+          if (!isReq1) {
+            input.value = ACTIVATION_CROCKFORD.test(normalized) ? formatMachineCode(normalized) : normalized;
+          }
           updateView();
         });
         input.addEventListener("blur", function () {
-          if (ACTIVATION_CROCKFORD.test(state.code)) input.value = formatMachineCode(state.code);
+          if (isReq1) {
+            input.value = state.code;
+          } else if (ACTIVATION_CROCKFORD.test(state.code)) {
+            input.value = formatMachineCode(state.code);
+          }
         });
       }
 
@@ -280,7 +334,7 @@
         applyHash(true);
       });
 
-      var initial = readActivationHash();
+      var initial = readActivationHash(isReq1);
       if (initial.code) {
         applyRaw(initial.code, true);
       } else {

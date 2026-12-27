@@ -2984,6 +2984,14 @@ a.shelf-item:hover {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.machine-input.machine-input-req1 {
+  flex: 1 1 380px;
+  max-width: 100%;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
 .machine-input:focus {
   outline: 3px solid var(--orange);
   outline-offset: 2px;
