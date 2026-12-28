@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Theo dõi lượt tải — HAVS</title>
+<style>
+  :root {
+    --bg: #f3f5f1;
+    --card: #ffffff;
+    --soft: #f7f9f6;
+    --border: #dfe5df;
+    --border-strong: #c6d0c8;
+    --text: #17241d;
+    --muted: #55655c;
+    --faint: #5d6e64;
+    --green: #0b9444;
+    --green-ink: #086f34;
+    --green-ink-hover: #065a2a;
+    --green-soft: #e3f4e9;
+    --green-line: #bfe0cc;
+    --amber: #8a5200;
+    --amber-soft: #fff4e5;
+    --amber-line: #f0d3a8;
+    --red: #a83326;
+    --red-soft: #fbe9e7;
+    --red-line: #efc4be;
+    --shadow-sm: 0 1px 2px rgba(23, 36, 29, 0.06), 0 1px 3px rgba(23, 36, 29, 0.05);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 420px at 50% -160px, rgba(11, 148, 68, 0.09), transparent 65%),
+      var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green-ink); text-underline-offset: 2px; }
+  a:hover { color: var(--green-ink-hover); }
+  :focus-visible { outline: 3px solid rgba(11, 148, 68, 0.38); outline-offset: 2px; border-radius: 6px; }
+  .container { width: min(1160px, 100% - 32px); margin-inline: auto; }
+  .hero { padding: 34px 0 18px; }
+  .hero-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .eyebrow { margin: 0 0 8px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--green-ink); }
+  h1 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .lead { margin: 10px 0 0; max-width: 64ch; color: var(--muted); font-size: 0.98rem; }
+  .btn {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--green);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 11px 20px;
+    min-width: 128px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { background: var(--green-ink); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.65; cursor: progress; }
+  .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 8px 0 14px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); min-width: 0; }
+  .stat-label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); margin-bottom: 4px; }
+  .stat-value { display: block; font-size: 1.7rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat-value-sm { font-size: 1.3rem; padding-top: 0.12rem; }
+  .stat-hint { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--faint); }
+  .status-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 26px; margin-bottom: 12px; }
+  .status { margin: 0; font-size: 0.88rem; color: var(--muted); }
+  .status[data-tone="ok"] { color: var(--green-ink); }
+  .status[data-tone="warn"] { color: var(--amber); }
+  .status[data-tone="error"] { color: var(--red); }
+  .source-note { margin: 0; font-size: 0.78rem; color: var(--faint); }
+  .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .app-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); min-width: 0; }
+  .app-card.is-error { border-color: var(--red-line); }
+  .app-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .app-identity { display: flex; gap: 12px; align-items: center; min-width: 0; }
+  .app-icon { width: 44px; height: 44px; border-radius: 11px; background: var(--soft); border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; flex: none; font-weight: 700; color: var(--green-ink); }
+  .app-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .app-head h2 { margin: 0; font-size: 1.06rem; line-height: 1.25; letter-spacing: -0.01em; }
+  .app-tagline { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .repo-link { font-size: 0.8rem; font-weight: 600; white-space: nowrap; text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; background: var(--soft); flex: none; }
+  .repo-link:hover { border-color: var(--green-line); background: var(--green-soft); }
+  .app-total { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 2px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+  .total-main { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .big-num { font-size: 2.05rem; line-height: 1; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .total-unit { font-size: 0.88rem; color: var(--muted); }
+  .latest-line { margin: 0; font-size: 0.8rem; color: var(--muted); text-align: right; }
+  .latest-line a { font-weight: 600; text-decoration: none; }
+  .latest-line a:hover { text-decoration: underline; }
+  .release { display: block; }
+  .release + .release { border-top: 1px solid var(--border); }
+  .release summary { display: grid; grid-template-columns: 16px auto 1fr auto; align-items: center; gap: 8px; padding: 9px 2px; cursor: pointer; list-style: none; font-size: 0.86rem; border-radius: 8px; }
+  .release summary::-webkit-details-marker { display: none; }
+  .release summary:hover { background: var(--soft); }
+  .chev { display: inline-block; color: var(--faint); font-size: 0.8rem; transition: transform 0.15s ease; transform-origin: center; }
+  .release[open] .chev { transform: rotate(90deg); }
+  .release-tag { font-weight: 600; color: var(--text); }
+  .release-date { color: var(--muted); font-size: 0.8rem; }
+  .release-count { font-weight: 700; font-variant-numeric: tabular-nums; padding-left: 10px; }
+  .asset-list { list-style: none; margin: 0 0 10px; padding: 2px 0 0 24px; display: grid; gap: 5px; }
+  .asset-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.78rem; }
+  .asset-name { color: var(--muted); overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .asset-name.is-sidecar { color: var(--faint); }
+  .asset-count { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+  .asset-hint { margin: 0 0 8px 24px; font-size: 0.75rem; color: var(--faint); }
+  .empty-note { margin: 8px 0 0; font-size: 0.86rem; color: var(--muted); }
+  .stale-note { margin: 0 0 10px; padding: 9px 11px; border: 1px solid var(--amber-line); background: var(--amber-soft); color: var(--amber); border-radius: var(--radius-sm); font-size: 0.8rem; }
+  .app-error { padding: 12px 14px; border: 1px solid var(--red-line); background: var(--red-soft); border-radius: var(--radius-sm); color: var(--red); }
+  .app-error strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
+  .app-error p { margin: 0; font-size: 0.84rem; }
+  .app-error .error-hint { margin-top: 5px; opacity: 0.85; }
+  .skeleton-line { height: 12px; border-radius: 999px; background: linear-gradient(90deg, var(--soft) 25%, #e9eee9 37%, var(--soft) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; margin-top: 11px; }
+  .skeleton-line-lg { height: 34px; width: 42%; margin-top: 16px; }
+  .skeleton .app-tagline { visibility: hidden; }
+  @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+  .foot { margin: 22px 0 38px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--faint); font-size: 0.78rem; display: grid; gap: 5px; }
+  .foot p { margin: 0; }
+  @media (max-width: 900px) {
+    .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .app-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .container { width: min(100% - 22px, 1160px); }
+    .hero { padding-top: 24px; }
+    .stat-card { padding: 13px 14px; }
+    .app-card { padding: 16px; }
+    .app-head { flex-wrap: wrap; }
+    .latest-line { text-align: left; }
+    .repo-link { font-size: 0.74rem; padding: 4px 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton-line { animation: none; }
+    .chev, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow">HAVS · Công cụ theo dõi</p>
+      <h1>Lượt tải phần mềm</h1>
+      <p class="lead">Số lượt tải bản trải nghiệm theo từng ứng dụng và phiên bản, lấy trực tiếp từ GitHub Releases.</p>
+    </div>
+    <button id="refresh-btn" class="btn" type="button">Làm mới</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="summary" aria-label="Tổng quan lượt tải">
+    <div class="stat-card">
+      <span class="stat-label">Tổng lượt tải</span>
+      <strong class="stat-value" id="total-downloads">—</strong>
+      <span class="stat-hint">Không tính tệp kiểm tra .sha256</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Ứng dụng</span>
+      <strong class="stat-value" id="app-count">—</strong>
+      <span class="stat-hint" id="app-count-hint">đang tải…</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Phiên bản</span>
+      <strong class="stat-value" id="release-count">—</strong>
+      <span class="stat-hint">đã phát hành trên GitHub</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Cập nhật lúc</span>
+      <strong class="stat-value stat-value-sm" id="updated-at">—</strong>
+      <span class="stat-hint" id="updated-hint">giờ máy bạn</span>
+    </div>
+  </section>
+
+  <div class="status-row">
+    <p id="status" class="status" role="status" aria-live="polite">Đang tải số liệu…</p>
+    <p class="source-note">Nguồn: GitHub Releases API</p>
+  </div>
+
+  <section id="apps" class="app-grid" aria-label="Lượt tải theo ứng dụng" aria-busy="true"></section>
+
+  <footer class="foot">
+    <p>Tổng lượt tải tính các tệp phát hành chính (không gồm tệp kiểm tra .sha256/.sha512/.sig…). Mỗi tệp được GitHub đếm từ mọi nguồn tải, không phải số người dùng duy nhất; đổi hoặc xóa tệp có thể làm bộ đếm bắt đầu lại.</p>
+    <p>GitHub API công khai giới hạn 60 lượt gọi mỗi giờ cho mỗi địa chỉ IP. Nếu hết lượt hoặc mất mạng, công cụ sẽ hiển thị số liệu đã lưu gần nhất trong trình duyệt (nếu có).</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var OWNER = "havsapp";
+  var APPS = [
+    {
+      slug: "havs-text-search",
+      name: "Havs Text Search",
+      tagline: "Tìm kiếm PDF · Word · Excel",
+      icon: "../assets/app-icon.png"
+    },
+    {
+      slug: "havs-audio",
+      name: "HAVS Audio",
+      tagline: "Văn bản thành giọng nói 48 kHz",
+      icon: "../havs-audio/assets/icon.png"
+    },
+    {
+      slug: "havs-lanshare-data",
+      name: "HAVS Sharing Data",
+      tagline: "Chia sẻ tệp & chat trong LAN",
+      icon: "../havs-lanshare-data/assets/icon.png"
+    },
+    {
+      slug: "h-pdf-full",
+      name: "H-PDF Full",
+      tagline: "Bộ công cụ PDF tiếng Việt",
+      icon: "../h-pdf-full/assets/icon.png"
+    }
+  ];
+  var CACHE_KEY = "havs.downloadStats.v1";
+  var FETCH_TIMEOUT_MS = 15000;
+  var MAX_RELEASE_PAGES = 5;
+  var SIDECAR_PATTERN = /\.(?:sha256|sha512|sha1|md5|sig|asc)$/i;
+  var numberFormatter = new Intl.NumberFormat("vi-VN");
+
+  var refreshBtn = document.getElementById("refresh-btn");
+  var statusEl = document.getElementById("status");
+  var appsEl = document.getElementById("apps");
+  var totalDownloadsEl = document.getElementById("total-downloads");
+  var appCountEl = document.getElementById("app-count");
+  var appCountHintEl = document.getElementById("app-count-hint");
+  var releaseCountEl = document.getElementById("release-count");
+  var updatedAtEl = document.getElementById("updated-at");
+  var updatedHintEl = document.getElementById("updated-hint");
+
+  var state = {
+    loading: false,
+    results: null,
+    cache: readCache()
+  };
+
+  function StatError(message, options) {
+    this.name = "StatError";
+    this.message = message;
+    this.status = options && options.status ? options.status : 0;
+    this.resetAt = options && options.resetAt ? options.resetAt : null;
+  }
+  StatError.prototype = Object.create(Error.prototype);
+  StatError.prototype.constructor = StatError;
+
+  function toCount(value) {
+    var number = Number(value);
+    if (!Number.isFinite(number) || number <= 0) return 0;
+    return Math.floor(number);
+  }
+
+  function formatNumber(value) {
+    return numberFormatter.format(toCount(value));
+  }
+
+  function formatClock(ms) {
+    var date = new Date(ms);
+    if (Number.isNaN(date.getTime())) return "—";
+    return date.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false });
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "—";
+    var date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "—";
+    return date.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+  }
+
+  function formatDateTime(ms) {
+    var date = new Date(ms);
+    if (Number.isNaN(date.getTime())) return "—";
+    return formatClock(ms) + " " + formatDate(date.toISOString());
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function readCache() {
+    try {
+      var raw = window.localStorage.getItem(CACHE_KEY);
+      if (!raw) return { apps: {} };
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || !parsed.apps || typeof parsed.apps !== "object") {
+        return { apps: {} };
+      }
+      return { apps: parsed.apps };
+    } catch (error) {
+      return { apps: {} };
+    }
+  }
+
+  function readCachedEntry(slug) {
+    var entry = state.cache && state.cache.apps ? state.cache.apps[slug] : null;
+    if (!entry || !Array.isArray(entry.releases)) return null;
+    return {
+      fetchedAt: Number(entry.fetchedAt) || 0,
+      releases: entry.releases
+    };
+  }
+
+  function saveCacheEntry(slug, data) {
+    state.cache.apps[slug] = data;
+    try {
+      window.localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), apps: state.cache.apps }));
+    } catch (error) {
+      /* Trình duyệt chặn localStorage thì vẫn hiển thị số liệu vừa tải. */
+    }
+  }
+
+  function setStatus(message, tone) {
+    statusEl.textContent = message;
+    statusEl.dataset.tone = tone || "info";
+  }
+
+  function setBusy(busy) {
+    refreshBtn.disabled = busy;
+    refreshBtn.setAttribute("aria-busy", String(busy));
+    refreshBtn.textContent = busy ? "Đang tải…" : "Làm mới";
+  }
+
+  async function fetchJson(url) {
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () { controller.abort(); }, FETCH_TIMEOUT_MS);
+    try {
+      var response;
+      try {
+        response = await fetch(url, {
+          method: "GET",
+          cache: "no-store",
+          headers: { Accept: "application/vnd.github+json" },
+          signal: controller.signal
+        });
+      } catch (error) {
+        if (error && error.name === "AbortError") {
+          throw new StatError("Hết thời gian chờ GitHub API.");
+        }
+        throw new StatError("Không kết nối được GitHub API. Kiểm tra mạng rồi thử lại.");
+      }
+
+      if (!response.ok) {
+        var remaining = response.headers.get("x-ratelimit-remaining");
+        var resetSeconds = Number(response.headers.get("x-ratelimit-reset"));
+        if ((response.status === 403 || response.status === 429) && remaining === "0") {
+          var resetAt = Number.isFinite(resetSeconds) && resetSeconds > 0 ? resetSeconds * 1000 : null;
+          var suffix = resetAt ? " Thử lại sau " + formatClock(resetAt) + "." : "";
+          throw new StatError("GitHub API đã hết lượt gọi miễn phí (60 lượt/giờ)." + suffix, {
+            status: response.status,
+            resetAt: resetAt
+          });
+        }
+        if (response.status === 404) {
+          throw new StatError("Không tìm thấy kho phát hành công khai trên GitHub.", { status: 404 });
+        }
+        if (response.status === 403) {
+          throw new StatError("GitHub tạm từ chối yêu cầu (có thể do giới hạn lượt gọi). Thử lại sau ít phút.", { status: 403 });
+        }
+        throw new StatError("GitHub trả về lỗi " + response.status + ".", { status: response.status });
+      }
+
+      try {
+        return await response.json();
+      } catch (error) {
+        if (error && error.name === "AbortError") {
+          throw new StatError("Hết thời gian chờ GitHub API.");
+        }
+        throw new StatError("Phản hồi từ GitHub không đúng định dạng.");
+      }
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  function summarizeRelease(release) {
+    var rawAssets = release && Array.isArray(release.assets) ? release.assets : [];
+    var assets = rawAssets.map(function (asset) {
+      var name = String(asset && asset.name ? asset.name : "(không tên)");
+      return {
+        name: name,
+        downloads: toCount(asset && asset.download_count),
+        primary: !SIDECAR_PATTERN.test(name)
+      };
+    });
+    var primaryDownloads = assets.reduce(function (sum, asset) {
+      return sum + (asset.primary ? asset.downloads : 0);
+    }, 0);
+    var totalDownloads = assets.reduce(function (sum, asset) {
+      return sum + asset.downloads;
+    }, 0);
+    return {
+      tag: String(release && (release.tag_name || release.name) ? (release.tag_name || release.name) : "(không tên)"),
+      publishedAt: String(release && (release.published_at || release.created_at) ? (release.published_at || release.created_at) : ""),
+      prerelease: Boolean(release && release.prerelease),
+      url: String(release && release.html_url ? release.html_url : ""),
+      assets: assets,
+      primaryDownloads: primaryDownloads,
+      sidecarDownloads: totalDownloads - primaryDownloads
+    };
+  }
+
+  async function fetchReleases(slug) {
+    var releases = [];
+    for (var page = 1; page <= MAX_RELEASE_PAGES; page += 1) {
+      var url = "https://api.github.com/repos/" + encodeURIComponent(OWNER) + "/" + encodeURIComponent(slug) +
+        "/releases?per_page=100&page=" + page;
+      var batch = await fetchJson(url);
+      if (!Array.isArray(batch)) {
+        throw new StatError("Dữ liệu GitHub Releases không hợp lệ.");
+      }
+      for (var i = 0; i < batch.length; i += 1) {
+        releases.push(summarizeRelease(batch[i]));
+      }
+      if (batch.length < 100) break;
+    }
+    return sortReleasesDesc(releases);
+  }
+
+  function sortReleasesDesc(list) {
+    return list.slice().sort(function (a, b) {
+      var timeA = Date.parse(a && a.publishedAt) || 0;
+      var timeB = Date.parse(b && b.publishedAt) || 0;
+      return timeB - timeA;
+    });
+  }
+
+  function summarizeApp(app, releases) {
+    var sorted = sortReleasesDesc(Array.isArray(releases) ? releases : []);
+    var totalDownloads = sorted.reduce(function (sum, release) {
+      return sum + toCount(release.primaryDownloads);
+    }, 0);
+    return {
+      app: app,
+      releases: sorted,
+      totalDownloads: totalDownloads,
+      releaseCount: sorted.length,
+      latest: sorted[0] || null
+    };
+  }
+
+  function buildAppHeader(app) {
+    var header = el("div", "app-head");
+    var identity = el("div", "app-identity");
+    var iconWrap = el("span", "app-icon");
+    var img = document.createElement("img");
+    img.src = app.icon;
+    img.alt = "";
+    img.width = 44;
+    img.height = 44;
+    img.loading = "lazy";
+    img.addEventListener("error", function () {
+      img.remove();
+      iconWrap.textContent = app.name.charAt(0);
+    });
+    iconWrap.appendChild(img);
+
+    var titleWrap = el("div");
+    titleWrap.appendChild(el("h2", "", app.name));
+    titleWrap.appendChild(el("p", "app-tagline", app.tagline));
+    identity.append(iconWrap, titleWrap);
+
+    var link = el("a", "repo-link", "GitHub Releases ↗");
+    link.href = "https://github.com/" + OWNER + "/" + app.slug + "/releases";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.setAttribute("aria-label", "Mở GitHub Releases của " + app.name);
+
+    header.append(identity, link);
+    return header;
+  }
+
+  function buildReleaseRow(release) {
+    var details = el("details", "release");
+    var summary = el("summary");
+
+    var chev = el("span", "chev", "›");
+    chev.setAttribute("aria-hidden", "true");
+    summary.appendChild(chev);
+    summary.appendChild(el("span", "release-tag", release.tag || "(không tên)"));
+    summary.appendChild(el("span", "release-date", formatDate(release.publishedAt)));
+    summary.appendChild(el("span", "release-count", formatNumber(release.primaryDownloads)));
+    details.appendChild(summary);
+
+    var assets = Array.isArray(release.assets) ? release.assets : [];
+    if (assets.length === 0) {
+      details.appendChild(el("p", "asset-hint", "Phiên bản này không có tệp đính kèm."));
+      return details;
+    }
+
+    var list = el("ul", "asset-list");
+    assets.forEach(function (asset) {
+      var item = document.createElement("li");
+      var name = el("span", "asset-name" + (asset.primary ? "" : " is-sidecar"), asset.name);
+      if (!asset.primary) name.title = "Tệp kiểm tra — không tính vào tổng lượt tải";
+      item.append(name, el("span", "asset-count", formatNumber(asset.downloads)));
+      list.appendChild(item);
+    });
+    details.appendChild(list);
+    details.appendChild(el("p", "asset-hint", "Tệp .sha256 là mã kiểm tra, không tính vào tổng lượt tải."));
+    return details;
+  }
+
+  function buildAppCard(result) {
+    var card = el("article", "app-card");
+    card.appendChild(buildAppHeader(result.app));
+
+    if (result.error && !result.data) {
+      card.classList.add("is-error");
+      var errorBox = el("div", "app-error");
+      errorBox.appendChild(el("strong", "", "Chưa lấy được số liệu"));
+      errorBox.appendChild(el("p", "", result.error));
+      errorBox.appendChild(el("p", "error-hint", "Bấm “Làm mới” để thử lại."));
+      card.appendChild(errorBox);
+      return card;
+    }
+
+    if (result.stale) {
+      card.appendChild(el(
+        "p",
+        "stale-note",
+        "Chưa cập nhật được: " + result.error + " Đang hiển thị số liệu lưu lúc " +
+          formatDateTime(result.data.fetchedAt) + "."
+      ));
+    }
+
+    var summary = summarizeApp(result.app, result.data.releases);
+
+    var totalRow = el("div", "app-total");
+    var totalMain = el("div", "total-main");
+    totalMain.appendChild(el("strong", "big-num", formatNumber(summary.totalDownloads)));
+    totalMain.appendChild(el("span", "total-unit", "lượt tải"));
+    totalRow.appendChild(totalMain);
+
+    if (summary.latest) {
+      var latestLine = el("p", "latest-line");
+      latestLine.appendChild(document.createTextNode("Mới nhất "));
+      if (summary.latest.url) {
+        var latestLink = el("a", "", summary.latest.tag);
+        latestLink.href = summary.latest.url;
+        latestLink.target = "_blank";
+        latestLink.rel = "noopener";
+        latestLine.appendChild(latestLink);
+      } else {
+        latestLine.appendChild(document.createTextNode(summary.latest.tag));
+      }
+      latestLine.appendChild(document.createTextNode(
+        " · " + formatNumber(summary.latest.primaryDownloads) + " lượt tải · " +
+        formatDate(summary.latest.publishedAt)
+      ));
+      totalRow.appendChild(latestLine);
+    }
+    card.appendChild(totalRow);
+
+    if (summary.releaseCount === 0) {
+      card.appendChild(el("p", "empty-note", "Chưa có bản phát hành nào trên GitHub Releases."));
+      return card;
+    }
+
+    summary.releases.forEach(function (release) {
+      card.appendChild(buildReleaseRow(release));
+    });
+    return card;
+  }
+
+  function renderSkeletons() {
+    appsEl.setAttribute("aria-busy", "true");
+    var cards = APPS.map(function (app) {
+      var card = el("article", "app-card skeleton");
+      card.appendChild(buildAppHeader(app));
+      card.appendChild(el("div", "skeleton-line skeleton-line-lg"));
+      card.appendChild(el("div", "skeleton-line"));
+      card.appendChild(el("div", "skeleton-line"));
+      return card;
+    });
+    appsEl.replaceChildren.apply(appsEl, cards);
+  }
+
+  function renderSummary(results) {
+    var withData = results.filter(function (result) { return Boolean(result.data); });
+    if (withData.length === 0) {
+      totalDownloadsEl.textContent = "—";
+      appCountEl.textContent = formatNumber(APPS.length);
+      appCountHintEl.textContent = "Chưa có số liệu";
+      releaseCountEl.textContent = "—";
+      updatedAtEl.textContent = "—";
+      updatedHintEl.textContent = "Chưa có số liệu";
+      return;
+    }
+    var totalDownloads = 0;
+    var releaseCount = 0;
+    var appsWithReleases = 0;
+    var latestFetchedAt = 0;
+    var staleCount = 0;
+
+    withData.forEach(function (result) {
+      var summary = summarizeApp(result.app, result.data.releases);
+      totalDownloads += summary.totalDownloads;
+      releaseCount += summary.releaseCount;
+      if (summary.releaseCount > 0) appsWithReleases += 1;
+      if (result.data.fetchedAt > latestFetchedAt) latestFetchedAt = result.data.fetchedAt;
+      if (result.stale) staleCount += 1;
+    });
+
+    totalDownloadsEl.textContent = formatNumber(totalDownloads);
+    appCountEl.textContent = formatNumber(APPS.length);
+    appCountHintEl.textContent = appsWithReleases + " ứng dụng có bản phát hành";
+    releaseCountEl.textContent = formatNumber(releaseCount);
+    updatedAtEl.textContent = latestFetchedAt ? formatClock(latestFetchedAt) : "—";
+    if (staleCount > 0) {
+      updatedHintEl.textContent = "Có dữ liệu lưu trước đó";
+    } else if (withData.length === APPS.length) {
+      updatedHintEl.textContent = formatDate(new Date(latestFetchedAt).toISOString()) + " · giờ máy bạn";
+    } else {
+      updatedHintEl.textContent = "Chưa đủ dữ liệu";
+    }
+  }
+
+  function render() {
+    var results = state.results || [];
+    appsEl.removeAttribute("aria-busy");
+    var cards = results.map(buildAppCard);
+    appsEl.replaceChildren.apply(appsEl, cards);
+    renderSummary(results);
+  }
+
+  async function loadAll() {
+    if (state.loading) return;
+    state.loading = true;
+    setBusy(true);
+    if (!state.results) {
+      renderSkeletons();
+    }
+    setStatus(state.results ? "Đang cập nhật số liệu từ GitHub…" : "Đang tải số liệu từ GitHub…", "info");
+
+    var results = await Promise.all(APPS.map(async function (app) {
+      try {
+        var releases = await fetchReleases(app.slug);
+        var data = { fetchedAt: Date.now(), releases: releases };
+        saveCacheEntry(app.slug, data);
+        return { app: app, data: data, error: null, stale: false };
+      } catch (error) {
+        var message = error instanceof Error && error.message ? error.message : "Lỗi không xác định.";
+        var cached = readCachedEntry(app.slug);
+        if (cached) {
+          return { app: app, data: cached, error: message, stale: true };
+        }
+        return { app: app, data: null, error: message, stale: false };
+      }
+    }));
+
+    state.results = results;
+    state.loading = false;
+    render();
+    setBusy(false);
+
+    var okCount = results.filter(function (result) { return !result.error; }).length;
+    var failed = results.filter(function (result) { return Boolean(result.error); });
+    if (okCount === results.length) {
+      setStatus("Đã cập nhật lúc " + formatClock(Date.now()) + ".", "ok");
+    } else if (okCount === 0) {
+      var hasStale = failed.some(function (result) { return result.stale; });
+      setStatus(
+        "Không cập nhật được số liệu mới: " + failed[0].error +
+          (hasStale ? " Đang hiển thị dữ liệu đã lưu trước đó." : ""),
+        "error"
+      );
+    } else {
+      setStatus(
+        "Đã cập nhật " + okCount + "/" + results.length + " ứng dụng; " +
+          failed.length + " ứng dụng chưa cập nhật được.",
+        "warn"
+      );
+    }
+  }
+
+  refreshBtn.addEventListener("click", function () { loadAll(); });
+  loadAll();
+})();
+</script>
+</body>
+</html>

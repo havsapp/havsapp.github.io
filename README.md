@@ -35,6 +35,8 @@ visibility.js               JS tải sớm trên mọi trang: đọc software-vi
 settings.js                 Nút Cài đặt (chỉ chủ trang GitHub MiERP thấy sau khi xác thực): bật/tắt hiển thị phần mềm, ghi cấu hình qua GitHub Contents API
 software-visibility.json    Cấu hình công khai {"hidden": [...]} — danh sách slug phần mềm đang ẩn (ghi bởi nút Cài đặt)
 robots.txt, sitemap.xml     SEO
+scripts/check-no-price.ps1  Kiểm tra không lộ giá công khai (chạy bởi CI)
+scripts/download-stats.html Công cụ nội bộ theo dõi lượt tải GitHub Releases (noindex)
 .nojekyll                  Tắt xử lý Jekyll để phục vụ nguyên trạng tệp tĩnh
 ```
 
@@ -64,6 +66,13 @@ robots.txt, sitemap.xml     SEO
 - Mục `#lien-he` trên cả 3 trang dùng chung biểu mẫu `[data-feedback-form]` trong `script.js`; phản hồi luôn gắn với phần mềm được chọn.
 - Hiện chưa có backend: biểu mẫu kiểm tra dữ liệu, tạo mã tham chiếu riêng (`HTS`/`HAU`/`HAVS-YYMMDD-XXXX`), soạn sẵn nội dung rồi mở email (`mailto:`) hoặc sao chép để gửi qua Zalo. HAVS trả lời trực tiếp qua email/Zalo người gửi để lại.
 - Khi kết nối backend (Supabase/Worker…), thay bước gửi trong `setupFeedbackForm` bằng lời gọi API và giữ nguyên payload/mã tham chiếu; khi đó mới bật tra cứu trạng thái trực tuyến.
+
+## Theo dõi lượt tải
+
+- Mở `scripts/download-stats.html` trực tiếp bằng trình duyệt (double-click hoặc kéo vào cửa sổ trình duyệt), bấm **Làm mới** để lấy số liệu mới nhất.
+- Công cụ đọc GitHub Releases API của từng kho trong `APPS` (mảng cấu hình trong file HTML), hiển thị tổng lượt tải, lượt tải từng phiên bản và từng tệp. Tổng không tính các tệp kiểm tra `.sha256`/`.sha512`/`.sig`…
+- GitHub API công khai giới hạn 60 lượt gọi/giờ/IP; kết quả gần nhất được lưu trong `localStorage` để dùng tạm khi hết lượt hoặc mất mạng.
+- Thêm ứng dụng mới: thêm một mục `{ slug, name, tagline, icon }` vào mảng `APPS` trong `scripts/download-stats.html` (repo GitHub phải cùng tên `slug` dưới tài khoản `havsapp`).
 
 ## Cập nhật khi có phiên bản mới
 
