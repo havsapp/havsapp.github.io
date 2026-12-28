@@ -5,7 +5,7 @@
   var EMAIL_TO = "mierpmta2024@gmail.com";
   var ZALO_URL = "https://zalo.me/0982958730";
   var TYPE_LABELS = { bug: "Báo lỗi", feature: "Góp ý tính năng", question: "Câu hỏi", other: "Khác" };
-  var REF_PREFIX = { "havs-text-search": "HTS", "havs-audio": "HAU", "havs-lanshare-data": "HSD", "h-pdf-full": "HPF", "khac": "HAVS" };
+  var REF_PREFIX = { "havs-text-search": "HTS", "havs-audio": "HAU", "havs-lanshare-data": "HSD", "h-pdf-full": "HPF", "havs-doc-classify": "HDC", "khac": "HAVS" };
 
   function ready(fn) {
     if (document.readyState === "loading") {

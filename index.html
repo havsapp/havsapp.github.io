@@ -98,6 +98,18 @@
             "operatingSystem": "Windows 10, Windows 11 (x64)",
             "softwareVersion": "1.0.7"
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "HDC-Phân loại văn bản",
+            "url": "https://havsapp.github.io/havs-doc-classify/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11 (x64)",
+            "softwareVersion": "1.1.0"
+          }
         }
       ]
     }
@@ -147,6 +159,14 @@
               <span class="software-item-text">
                 <strong>Havs Text Search</strong>
                 <small>Tìm kiếm PDF · Word · Excel</small>
+              </span>
+              <span class="software-badge">Trải nghiệm</span>
+            </a>
+            <a class="software-item" href="/havs-doc-classify/">
+              <img src="/havs-doc-classify/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>HDC-Phân loại văn bản</strong>
+                <small>Phân loại văn bản pháp luật offline</small>
               </span>
               <span class="software-badge">Trải nghiệm</span>
             </a>
@@ -243,6 +263,14 @@
                 <small>Bộ công cụ PDF tiếng Việt</small>
               </span>
               <span class="shelf-badge">Dùng ngay</span>
+            </a>
+            <a class="shelf-item" href="/havs-doc-classify/">
+              <img src="/havs-doc-classify/assets/icon.png" width="44" height="44" alt="" class="shelf-app-icon">
+              <span class="shelf-item-text">
+                <strong>HDC-Phân loại văn bản</strong>
+                <small>Phân loại văn bản pháp luật offline</small>
+              </span>
+              <span class="shelf-badge">Trải nghiệm</span>
             </a>
             <div class="shelf-foot">
               <span>Windows 10/11</span><span aria-hidden="true">·</span>
@@ -504,6 +532,60 @@
             </div>
           </article>
 
+          <article class="app-card" aria-labelledby="app-hdc-title">
+            <a class="app-card-media" href="/havs-doc-classify/" aria-label="Xem chi tiết và tải bản dùng ngay HDC-Phân loại văn bản">
+              <div class="shot">
+                <img src="/havs-doc-classify/assets/screenshots/hero.png" width="1598" height="817" loading="lazy"
+                     alt="Giao diện HDC-Phân loại văn bản: bảng 5 cột metadata văn bản pháp luật, panel chi tiết và badge Trải nghiệm còn 30 ngày.">
+              </div>
+              <span class="app-status">Đang mở trải nghiệm</span>
+            </a>
+            <div class="app-card-body">
+              <div class="app-card-head">
+                <img src="/havs-doc-classify/assets/icon.png" width="54" height="54" alt="" class="app-card-icon">
+                <div>
+                  <h3 id="app-hdc-title">HDC-Phân loại văn bản <span class="ver">v1.1.0</span></h3>
+                  <p class="app-card-tag">Phân loại &amp; trích xuất metadata văn bản pháp luật</p>
+                </div>
+              </div>
+              <p class="app-card-desc">
+                Quét đệ quy DOCX, DOC, PDF và ảnh scan; OCR tiếng Việt <strong>vi_PP-OCRv6</strong> nhúng sẵn offline.
+                Tự điền 5 trường metadata pháp luật, lưu <strong>SQLite chống trùng SHA-256</strong> và xuất CSV UTF-8 11 cột.
+              </p>
+              <ul class="ticks" role="list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>OCR offline + đọc DOC thuần Rust, không cần Internet</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Bảng 5 cột, ngày dd/mm/yyyy, tìm tiếng Việt không dấu</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>SQLite chống trùng, tự đồng bộ thư mục, CSV UTF-8 có BOM</li>
+              </ul>
+              <div class="app-meta" aria-label="Thông tin bản dùng ngay">
+                <span>Windows 10/11 x64</span>
+                <span>75,3 MB</span>
+                <span>v1.1.0</span>
+                <span>Trải nghiệm 30 ngày</span>
+              </div>
+              <div class="app-download">
+                <div class="app-actions">
+                  <a class="btn btn-primary btn-lg" href="/havs-doc-classify/">
+                    Xem chi tiết &amp; tải về
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </a>
+                  <a class="btn btn-ghost btn-lg" href="https://github.com/havsapp/havs-doc-classify/releases/download/v1.1.0/Havs-DocClassify-1.1.0-windows-x64.zip">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                    Tải trực tiếp (.zip)
+                  </a>
+                </div>
+                <p class="app-sha">
+                  SHA-256 (v1.1.0): <code>1d6ae86e…d941</code> —
+                  <a href="/havs-doc-classify/#tai-ve">xem đầy đủ &amp; cách kiểm tra</a>
+                </p>
+                <p class="app-sha">
+                  Bản chính thức kích hoạt offline bằng <code>LIC1.</code> / tệp <code>.lic</code> —
+                  <a href="/havs-doc-classify/#kich-hoat">xem 3 bước kích hoạt</a>
+                </p>
+              </div>
+            </div>
+          </article>
+
           <aside class="hub-side" aria-label="Thông tin thêm">
             <div class="side-card soon-card">
               <span class="soon-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
@@ -608,6 +690,7 @@
                     <option value="havs-audio" data-name="HAVS Audio">HAVS Audio</option>
                     <option value="havs-lanshare-data" data-name="HAVS Sharing Data">HAVS Sharing Data</option>
                     <option value="h-pdf-full" data-name="H-PDF Full">H-PDF Full</option>
+                    <option value="havs-doc-classify" data-name="HDC-Phân loại văn bản">HDC-Phân loại văn bản</option>
                     <option value="khac" data-name="Phần mềm khác / đề xuất mới">Phần mềm khác / đề xuất mới</option>
                   </select>
                   <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
@@ -728,6 +811,7 @@
         <a href="/havs-audio/">HAVS Audio</a>
         <a href="/havs-lanshare-data/">HAVS Sharing Data</a>
         <a href="/h-pdf-full/">H-PDF Full</a>
+        <a href="/havs-doc-classify/">HDC-Phân loại văn bản</a>
         <a href="#lien-he">Liên hệ &amp; Phản hồi</a>
         <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">Zalo</a>
         <a href="mailto:mierpmta2024@gmail.com">Email</a>

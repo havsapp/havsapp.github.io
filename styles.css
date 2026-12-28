@@ -4573,3 +4573,33 @@ html.is-software-hidden .software-hidden-screen {
     transition: none;
   }
 }
+
+/* Trang sản phẩm dùng h2 cho màn hình tạm ẩn để mỗi trang chỉ có một h1. */
+.software-hidden-card .software-hidden-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.software-hidden-card .software-hidden-title:focus {
+  outline: none;
+}
+
+/* Trang HDC-Phân loại văn bản: thu gọn mock-folder để không tràn ngang trên mobile. */
+.hdc-mock {
+  min-width: 0;
+}
+
+.hdc-mock .mock-lib {
+  min-width: 0;
+}
+
+.hdc-mock .mock-folders {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hdc-mock .mock-folder {
+  min-width: 0;
+}

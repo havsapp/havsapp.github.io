@@ -34,6 +34,12 @@
       name: "H-PDF Full",
       tagline: "Bộ công cụ PDF tiếng Việt",
       icon: "/h-pdf-full/assets/icon.png"
+    },
+    {
+      slug: "havs-doc-classify",
+      name: "HDC-Phân loại văn bản",
+      tagline: "Phân loại văn bản pháp luật offline",
+      icon: "/havs-doc-classify/assets/icon.png"
     }
   ];
   var SLUGS = SOFTWARE.map(function (item) {
@@ -147,7 +153,7 @@
     ensureNoIndex();
 
     if (canFocus && !state.noticeFocused) {
-      var heading = document.querySelector("[data-software-hidden-screen] h1");
+      var heading = document.querySelector("[data-software-hidden-screen] h1, [data-software-hidden-screen] h2");
       if (heading && typeof heading.focus === "function") {
         state.noticeFocused = true;
         try {

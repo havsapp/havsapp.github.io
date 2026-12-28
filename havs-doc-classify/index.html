@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HDC-Phân loại văn bản — Phân loại &amp; trích xuất metadata văn bản pháp luật</title>
+  <meta name="description" content="Quét, OCR tiếng Việt offline và trích xuất metadata văn bản pháp luật: Số, Tên, Cơ quan, Ngày, Loại; lưu SQLite, xuất CSV. Trải nghiệm 30 ngày cho Windows 10/11 x64.">
+  <meta name="theme-color" content="#0b9444">
+  <link rel="canonical" href="https://havsapp.github.io/havs-doc-classify/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="HAVS">
+  <meta property="og:title" content="HDC-Phân loại văn bản — Phân loại &amp; trích xuất metadata văn bản pháp luật">
+  <meta property="og:description" content="Quét đệ quy DOCX, DOC, PDF, ảnh scan; OCR tiếng Việt vi_PP-OCRv6 nhúng sẵn; chuẩn hóa 5 trường metadata, lưu SQLite và xuất CSV UTF-8. Trải nghiệm 30 ngày, kích hoạt offline.">
+  <meta property="og:url" content="https://havsapp.github.io/havs-doc-classify/">
+  <meta property="og:image" content="https://havsapp.github.io/havs-doc-classify/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HDC-Phân loại văn bản — Phân loại &amp; trích xuất metadata văn bản pháp luật">
+  <meta name="twitter:description" content="Quét đệ quy DOCX, DOC, PDF, ảnh scan; OCR tiếng Việt offline; chuẩn hóa 5 trường metadata, lưu SQLite và xuất CSV UTF-8. Trải nghiệm 30 ngày.">
+  <meta name="twitter:image" content="https://havsapp.github.io/havs-doc-classify/assets/og-cover.png">
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/havs-doc-classify/assets/icon.png">
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/BeVietnamPro-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/visibility.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HDC-Phân loại văn bản",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11 (x64)",
+    "softwareVersion": "1.1.0",
+    "inLanguage": "vi",
+    "description": "Ứng dụng desktop Windows quét, OCR tiếng Việt offline và trích xuất metadata văn bản pháp luật: Số văn bản, Tên văn bản, Cơ quan phát hành, Ngày phát hành, Loại văn bản; lưu SQLite chống trùng và xuất CSV UTF-8. Trải nghiệm 30 ngày, kích hoạt bản quyền offline 1-Click.",
+    "url": "https://havsapp.github.io/havs-doc-classify/",
+    "downloadUrl": "https://github.com/havsapp/havs-doc-classify/releases/download/v1.1.0/Havs-DocClassify-1.1.0-windows-x64.zip",
+    "screenshot": "https://havsapp.github.io/havs-doc-classify/assets/screenshots/hero.png",
+    "publisher": { "@type": "Organization", "name": "HAVS", "url": "https://havsapp.github.io/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <!-- Bộ biểu tượng dùng chung -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 9.8 4.1-1.4 7-5.4 7-9.8V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10M9 9h6M9 15h6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M13 10l2 2"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v5l-4 2v-7L4 5Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-zalo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0068ff"/><path d="M24 10.5c-7.6 0-13.8 5.4-13.8 12 0 3.7 1.9 7 4.9 9.2-.2 1.7-.9 3.3-2.1 4.6 2.4-.2 4.6-1.1 6.3-2.4 1.5.4 3.1.6 4.7.6 7.6 0 13.8-5.4 13.8-12s-6.2-12-13.8-12Z" fill="#ffffff"/><text x="24" y="27.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#0068ff">Zalo</text></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+  </svg>
+
+  <section class="software-hidden-screen" data-software-hidden-screen aria-labelledby="software-hidden-title">
+    <div class="software-hidden-card">
+      <span class="software-hidden-icon" aria-hidden="true">
+        <svg class="icon"><use href="#i-shield"/></svg>
+      </span>
+      <p class="kicker">HAVS</p>
+      <h2 id="software-hidden-title" class="software-hidden-title" tabindex="-1">Phần mềm này đang tạm ẩn</h2>
+      <p>Trang bạn tìm hiện không khả dụng. Vui lòng quay lại trang chủ để xem các phần mềm khác.</p>
+      <a class="btn btn-primary" href="/">
+        Về trang chủ
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <header class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="HAVS — về trang chủ">
+        <img src="/assets/havs-logo.png" width="38" height="38" alt="" class="brand-icon">
+        <span class="brand-text">
+          <span class="brand-name">HAVS</span>
+          <span class="brand-product">HDC-Phân loại văn bản</span>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" data-site-nav aria-label="Điều hướng chính">
+        <div class="nav-group" data-dropdown>
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="software-menu" data-dropdown-trigger>
+            Phần mềm
+            <svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="software-menu" id="software-menu">
+            <p class="software-menu-label">Ứng dụng Windows</p>
+            <a class="software-item" href="/havs-text-search/">
+              <img src="/assets/app-icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>Havs Text Search</strong>
+                <small>Tìm kiếm PDF · Word · Excel</small>
+              </span>
+              <span class="software-badge">Trải nghiệm</span>
+            </a>
+            <a class="software-item" href="/havs-audio/">
+              <img src="/havs-audio/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>HAVS Audio</strong>
+                <small>Văn bản thành giọng nói 48 kHz</small>
+              </span>
+              <span class="software-badge">Dùng thử</span>
+            </a>
+            <a class="software-item" href="/havs-lanshare-data/">
+              <img src="/havs-lanshare-data/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>HAVS Sharing Data</strong>
+                <small>Chia sẻ tệp &amp; chat trong LAN</small>
+              </span>
+              <span class="software-badge">Trải nghiệm</span>
+            </a>
+            <a class="software-item" href="/h-pdf-full/">
+              <img src="/h-pdf-full/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>H-PDF Full</strong>
+                <small>Bộ công cụ PDF tiếng Việt</small>
+              </span>
+              <span class="software-badge">Dùng ngay</span>
+            </a>
+            <a class="software-item" href="/havs-doc-classify/" aria-current="page">
+              <img src="/havs-doc-classify/assets/icon.png" width="40" height="40" alt="" class="software-icon">
+              <span class="software-item-text">
+                <strong>HDC-Phân loại văn bản</strong>
+                <small>Phân loại văn bản pháp luật offline</small>
+              </span>
+              <span class="software-badge is-current">Đang xem</span>
+            </a>
+            <a class="software-all" href="/#phan-mem">
+              Xem tất cả phần mềm
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+        <a class="nav-link" href="#lien-he">Liên hệ &amp; Phản hồi</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-primary" href="#tai-ve">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Tải bản dùng ngay
+          </a>
+        </div>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#tai-ve">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        <span>Tải bản dùng ngay</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu" data-nav-toggle>
+        <svg class="icon nav-toggle-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon nav-toggle-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="page-toc" aria-label="Mục lục trang">
+    <div class="container page-toc-inner">
+      <span class="page-toc-label">HDC-Phân loại văn bản</span>
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#cach-dung">Cách dùng</a>
+      <a href="#tai-ve">Tải về</a>
+      <a href="#kich-hoat">Kích hoạt</a>
+      <a href="#cau-hoi">Câu hỏi</a>
+      <a href="#lien-he">Phản hồi</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Đường dẫn trang">
+          <a href="/"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Tất cả phần mềm</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span aria-current="page">HDC-Phân loại văn bản</span>
+        </nav>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Bản dùng ngay · Trải nghiệm 30 ngày · Windows 10/11 x64
+          </p>
+          <h1 id="hero-title">Phân loại và trích xuất metadata văn bản pháp luật <span class="hl">offline</span>.</h1>
+          <p class="hero-lead">
+            Quét đệ quy <code>.docx</code>, <code>.doc</code>, <code>.pdf</code> và ảnh scan; OCR tiếng Việt
+            <strong>vi_PP-OCRv6 nhúng sẵn</strong> ngay trên máy. Ứng dụng tự điền 5 trường
+            <strong>Số văn bản, Tên văn bản, Cơ quan phát hành, Ngày phát hành, Loại văn bản</strong>,
+            lưu SQLite chống trùng theo SHA-256 và xuất CSV UTF-8.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/havsapp/havs-doc-classify/releases/download/v1.1.0/Havs-DocClassify-1.1.0-windows-x64.zip">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Tải bản dùng ngay
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#tinh-nang">
+              Xem tính năng
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#kich-hoat">
+              Kích hoạt bản chính thức
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <ul class="hero-meta" role="list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>OCR tiếng Việt nhúng sẵn, chạy offline</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Trải nghiệm 30 ngày, không cần đăng ký</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Không cần Python, Node.js hay Internet</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="shot shot-hero">
+            <img src="/havs-doc-classify/assets/screenshots/hero.png" width="1598" height="817"
+                 alt="Giao diện HDC-Phân loại văn bản: bảng 5 cột Số văn bản, Tên văn bản, Cơ quan phát hành, Ngày phát hành, Loại văn bản; panel chi tiết 5 trường; badge Trải nghiệm còn 30 ngày và dữ liệu mẫu gồm Luật, Kết luận, Kế hoạch.">
+          </div>
+          <div class="float-card float-query" aria-hidden="true">
+            <span class="float-label">Ví dụ</span>
+            <span class="query-demo"><code>265/KHCN-VP</code><svg class="icon"><use href="#i-arrow"/></svg><mark>Kế hoạch</mark></span>
+          </div>
+          <div class="float-card float-speed" aria-hidden="true">
+            <svg class="icon"><use href="#i-scan"/></svg>
+            <span><strong>vi_PP-OCRv6</strong> · OCR offline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust" aria-label="Điểm nổi bật của HDC-Phân loại văn bản">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+          <div><strong>OCR offline nhúng sẵn</strong><span>Model vi_PP-OCRv6 (ONNX) nằm sẵn trong ứng dụng, không cần tải thêm.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
+          <div><strong>5 trường metadata</strong><span>Số, Tên, Cơ quan, Ngày, Loại được chuẩn hóa theo văn bản thực tế.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+          <div><strong>SQLite chống trùng</strong><span>Upsert theo SHA-256, tự phát hiện tệp mới, sửa, xóa trong thư mục.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+          <div><strong>CSV UTF-8 có BOM</strong><span>11 cột đúng thứ tự, mở trực tiếp trong Excel, chống formula injection.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features" id="tinh-nang" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Tính năng</p>
+          <h2 id="features-title">Quét tài liệu, đọc tiếng Việt và chuẩn hóa metadata trong một ứng dụng</h2>
+          <p class="section-lead">Dành cho thư mục hồ sơ pháp lý nhiều định dạng: từ DOCX, DOC, PDF đến ảnh scan — xử lý hoàn toàn trên máy, không gửi tài liệu ra mạng.</p>
+        </header>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Quét &amp; OCR đa định dạng</p>
+            <h3>Đọc DOCX, DOC, PDF và ảnh scan bằng OCR tiếng Việt offline</h3>
+            <p>Quét <strong>đệ quy</strong> các tệp <code>.txt</code>, <code>.md</code>, <code>.docx</code>, <code>.doc</code>, <code>.pdf</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.tif</code>, <code>.tiff</code>. PDF lấy text tối đa <strong>3 trang đầu</strong>; PDF scan không có lớp text được render bằng <code>hayro</code> rồi OCR bằng <strong>vi_PP-OCRv6</strong>.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>DOC có 3 tầng fallback: LibreOffice (nếu có) → tài liệu tương đương cùng mã → bộ đọc DOC thuần Rust</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tự giải mã DOCX dùng bảng mã TCVN3 (font <code>.VnTime</code>, <code>.VnTimeH</code>…) về Unicode</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bỏ qua tệp khóa <code>~$...</code> / <code>.~lock...#</code>; tệp lỗi được ghi trạng thái để review</span></li>
+            </ul>
+          </div>
+          <figure class="feature-media">
+            <div class="mock hdc-mock" role="img" aria-label="Minh hoạ quét thư mục: 6 tệp đã quét, 5 trích xuất thành công, 1 tệp cần review; danh sách tệp DOCX, TXT, DOC kèm trạng thái.">
+              <div class="mock-bar">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mock-title">Quét thư mục · 6/6 tệp</span>
+                <span class="mock-pill">OCR offline</span>
+              </div>
+              <div class="mock-lib">
+                <div class="mock-stats">
+                  <div class="mock-stat ok"><strong>6</strong><span>Tệp đã quét</span></div>
+                  <div class="mock-stat ok"><strong>5</strong><span>Trích xuất OK</span></div>
+                  <div class="mock-stat warn"><strong>1</strong><span>Cần review</span></div>
+                  <div class="mock-stat"><strong>3</strong><span>Trang PDF tối đa</span></div>
+                </div>
+                <div class="mock-folders">
+                  <div class="mock-folder"><span class="mock-dot"></span><div><strong>24_2018_QH14.docx</strong><small>DOCX · Luật An ninh mạng</small></div><span class="mock-tag">OK</span></div>
+                  <div class="mock-folder"><span class="mock-dot"></span><div><strong>265_KHCN-VP.txt</strong><small>TXT · Kế hoạch</small></div><span class="mock-tag">OK</span></div>
+                  <div class="mock-folder"><span class="mock-dot orange"></span><div><strong>a_ghi_chu_ho_so.txt</strong><small>Thiếu số/ngày · needs_review</small></div><span class="mock-tag orange">Review</span></div>
+                </div>
+              </div>
+              <p class="mock-foot">Minh hoạ giao diện — dữ liệu mẫu, không phải ảnh chụp tài liệu thật.</p>
+            </div>
+            <figcaption>Minh hoạ <strong>quét thư mục</strong> — tiến trình từng tệp, OCR offline và đánh dấu dòng cần kiểm tra.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feature-row reverse">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg>Metadata pháp luật</p>
+            <h3>Tự điền Số, Tên, Cơ quan, Ngày, Loại theo mẫu văn bản thực tế</h3>
+            <p>Giữ đủ cụm số hiển thị như <code>265/KHCN-VP</code>, <code>2289/QĐ-TTg</code>, <code>9769/BYT-TCCB</code>; ghép tên cơ quan bị ngắt dòng, hiển thị header 2 cấp dạng <code>&lt;dòng dưới&gt;/&lt;dòng trên&gt;</code>; ngày chuẩn <code>dd/mm/yyyy</code>; nhận diện cả <strong>Thông báo</strong> và <strong>Kết luận</strong>.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tên văn bản lấy đúng tiêu đề sau nhãn loại, dừng trước dòng chức danh người ký</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Công văn lấy tiêu đề dưới số văn bản và đổi <code>V/v</code> thành <code>Về việc</code></span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bỏ hẳn Trích yếu khỏi giao diện, tìm kiếm và CSV; ô Tên văn bản tự giãn chiều cao</span></li>
+            </ul>
+          </div>
+          <figure class="feature-media">
+            <div class="mock hdc-mock" role="img" aria-label="Minh hoạ metadata 5 trường của một văn bản mẫu: số 265/KHCN-VP, loại Kế hoạch, cơ quan Sở Khoa học và Công nghệ/UBND tỉnh Quảng Ninh, ngày 19/05/2009 và tên văn bản dài.">
+              <div class="mock-bar">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mock-title">Chi tiết văn bản · 5 trường</span>
+                <span class="mock-pill">dd/mm/yyyy</span>
+              </div>
+              <div class="mock-doc">
+                <div class="mock-page">
+                  <p class="mock-overline">Số văn bản · Loại văn bản</p>
+                  <h4>265/KHCN-VP · Kế hoạch</h4>
+                  <p class="mock-line"><strong>Cơ quan phát hành:</strong> <mark>SỞ KHOA HỌC VÀ CÔNG NGHỆ/UBND TỈNH QUẢNG NINH</mark></p>
+                  <p class="mock-line"><strong>Ngày phát hành:</strong> 19/05/2009</p>
+                  <p class="mock-line"><strong>Tên văn bản:</strong> Tuyển dụng viên chức cho các đơn vị trực thuộc Sở Khoa học và Công nghệ năm 2009</p>
+                  <p class="mock-line subtle">Không còn Trích yếu · Tên văn bản tự giãn chiều cao.</p>
+                </div>
+              </div>
+              <p class="mock-foot">Minh hoạ giao diện — dữ liệu mẫu tổng hợp.</p>
+            </div>
+            <figcaption>Minh hoạ <strong>panel chi tiết</strong> — 5 trường metadata chuẩn hóa, sao chép trực tiếp hoặc bấm <em>Sao chép</em>.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Tìm kiếm &amp; sắp xếp</p>
+            <h3>Tìm không dấu, sắp xếp số tự nhiên và ngày theo thời gian</h3>
+            <p>Gõ <code>an ninh mang</code> vẫn ra <strong>An ninh mạng</strong>; dán trực tiếp ngày phát hành hoặc tên văn bản vừa sao chép vào ô tìm kiếm vẫn tìm thấy. Cột <strong>Số văn bản</strong> sắp theo số tự nhiên đứng đầu (9 &lt; 10 &lt; 100), cột <strong>Ngày phát hành</strong> sắp theo thứ tự thời gian.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bảng chính 5 cột: Số văn bản, Tên văn bản, Cơ quan phát hành, Ngày phát hành, Loại văn bản</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tìm theo “Tất cả (5 trường)” hoặc từng trường; không phân biệt dấu và hoa–thường</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Dòng cần review được tô nền cam nhạt + vạch cam; nhấp đúp mở tệp gốc</span></li>
+            </ul>
+          </div>
+          <figure class="feature-media">
+            <div class="mock hdc-mock" role="img" aria-label="Minh hoạ kết quả tìm kiếm không dấu: từ khoá an ninh mang trả về dòng 24/2018/QH14 loại Luật, cơ quan Quốc hội, ngày 12/06/2018.">
+              <div class="mock-bar">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mock-title">Tìm kiếm: “an ninh mang”</span>
+                <span class="mock-pill">Tất cả (5 trường)</span>
+              </div>
+              <div class="mock-lib">
+                <div class="mock-stats">
+                  <div class="mock-stat ok"><strong>6</strong><span>Tổng văn bản</span></div>
+                  <div class="mock-stat"><strong>1</strong><span>Kết quả khớp</span></div>
+                  <div class="mock-stat"><strong>5</strong><span>Cột hiển thị</span></div>
+                  <div class="mock-stat warn"><strong>1</strong><span>Cần review</span></div>
+                </div>
+                <div class="mock-folders">
+                  <div class="mock-folder"><span class="mock-dot"></span><div><strong>24/2018/QH14 · An ninh mạng</strong><small>Quốc hội · 12/06/2018 · Luật</small></div><span class="mock-tag">Khớp</span></div>
+                  <div class="mock-folder"><span class="mock-dot"></span><div><strong>265/KHCN-VP · Kế hoạch</strong><small>Sở Khoa học và Công nghệ/UBND tỉnh Quảng Ninh · 19/05/2009</small></div><span class="mock-tag">Kế hoạch</span></div>
+                </div>
+              </div>
+              <p class="mock-foot">Minh hoạ giao diện — dữ liệu mẫu tổng hợp.</p>
+            </div>
+            <figcaption>Minh hoạ <strong>tìm kiếm không dấu</strong> — kết quả hiển thị đủ số, tên, cơ quan, ngày và loại.</figcaption>
+          </figure>
+        </article>
+
+        <article class="feature-row reverse">
+          <div class="feature-copy">
+            <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Lưu trữ &amp; đồng bộ</p>
+            <h3>SQLite chống trùng, tự cập nhật thư mục và xuất CSV 11 cột</h3>
+            <p>Mọi bản ghi nằm trong SQLite <code>data/documents.sqlite</code>, khóa chống trùng theo <strong>SHA-256</strong>. Khi thêm, sửa hoặc xóa tệp, nút <strong>Cập nhật</strong> tự bật; ứng dụng đồng bộ lại và xuất CSV UTF-8 có BOM gồm đúng <strong>11 cột</strong>.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tự xử lý lại bản ghi cũ còn Trích yếu hoặc ngày <code>yyyy-mm-dd</code> khi đồng bộ</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Lưu <code>original_path</code>, <code>link_goc</code> dạng <code>file://</code>, nội dung đã trích và trạng thái review</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>CSV chống formula injection; dòng cần review có <code>confidence</code> và <code>review_reason</code></span></li>
+            </ul>
+          </div>
+          <figure class="feature-media">
+            <div class="mock hdc-mock" role="img" aria-label="Minh hoạ lưu trữ SQLite và xuất CSV UTF-8 có BOM 11 cột: 6 bản ghi, không trùng SHA-256, 11 cột CSV và 1 dòng cần review.">
+              <div class="mock-bar">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mock-title">SQLite · documents.sqlite</span>
+                <span class="mock-pill">CSV UTF-8 BOM</span>
+              </div>
+              <div class="mock-lib">
+                <div class="mock-stats">
+                  <div class="mock-stat ok"><strong>6</strong><span>Bản ghi</span></div>
+                  <div class="mock-stat ok"><strong>0</strong><span>Trùng SHA-256</span></div>
+                  <div class="mock-stat"><strong>11</strong><span>Cột CSV</span></div>
+                  <div class="mock-stat warn"><strong>1</strong><span>Cần review</span></div>
+                </div>
+                <div class="mock-folders">
+                  <div class="mock-folder"><span class="mock-dot"></span><div><strong>export.csv</strong><small>so_van_ban, ten_van_ban, co_quan_phat_hanh, ngay_ban_hanh, loai_van_ban, link_goc, confidence…</small></div><span class="mock-tag">11 cột</span></div>
+                  <div class="mock-folder"><span class="mock-dot"></span><div><strong>documents.sqlite</strong><small>Bảng documents · migration tự động cho DB cũ</small></div><span class="mock-tag">SQLite</span></div>
+                </div>
+              </div>
+              <p class="mock-foot">Minh hoạ giao diện — dữ liệu mẫu tổng hợp.</p>
+            </div>
+            <figcaption>Minh hoạ <strong>lưu trữ &amp; đồng bộ</strong> — SQLite chống trùng SHA-256 và CSV UTF-8 có BOM.</figcaption>
+          </figure>
+        </article>
+
+        <div class="mini-grid" aria-label="Các khả năng khác">
+          <div class="mini-card">
+            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span>
+            <h4>Kích hoạt offline 1-Click</h4>
+            <p>Dán chuỗi <code>LIC1...</code>, chọn tệp <code>.lic</code> hoặc kéo-thả <code>.lic</code> vào cửa sổ; xác thực Ed25519 + HWID 3/4 trên máy.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h4>Trải nghiệm 30 ngày</h4>
+            <p>Dùng đầy đủ tính năng, không cần tài khoản hay mạng. Hết hạn: khóa mềm, dữ liệu SQLite và tệp gốc vẫn nguyên vẹn.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
+            <h4>DOC không cần LibreOffice</h4>
+            <p>Fallback đọc DOC thuần Rust bằng <code>docboss-doc</code>; vẫn ưu tiên LibreOffice hoặc tài liệu tương đương nếu có.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <h4>Tự cập nhật thư mục</h4>
+            <p>Kiểm tra thay đổi theo mtime/kích thước mỗi 2 giây; nút <strong>Cập nhật</strong> tự bật khi tệp thêm, sửa hoặc xóa.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+            <h4>Phục hồi chữ số PDF</h4>
+            <p>OCR vùng header cho chữ số viết tay màu xanh hoặc chữ đen trong annotation/widget bị lớp text PDF bỏ sót.</p>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+            <h4>CLI tiện dụng</h4>
+            <p><code>--scan</code>, <code>--export-csv</code>, <code>--data-dir</code>, <code>--db</code>, <code>--csv</code>, <code>--version</code> cho quy trình tự động.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="section steps" id="cach-dung" aria-labelledby="steps-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Cách dùng</p>
+          <h2 id="steps-title">Bắt đầu trong 3 bước</h2>
+        </header>
+        <ol class="steps-grid" role="list">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <h3>Chọn thư mục &amp; quét</h3>
+            <p>Mở <strong>HDC-Phân loại văn bản</strong>, bấm <strong>Chọn thư mục…</strong> trỏ tới thư mục hồ sơ (có thể lồng thư mục con). Bấm <strong>Quét</strong>; ứng dụng xử lý nền, hiển thị vòng tiến trình và dòng trạng thái theo từng tệp.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <span class="step-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
+            <h3>Kiểm tra bảng 5 cột metadata</h3>
+            <p>Bảng hiển thị <strong>Số văn bản, Tên văn bản, Cơ quan phát hành, Ngày phát hành, Loại văn bản</strong>. Dòng nền cam là dòng cần kiểm tra (<code>needs_review</code>); chọn dòng để xem panel chi tiết, bấm <strong>Sao chép</strong> hoặc nhấp đúp để mở tệp gốc.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <h3>Tìm kiếm, cập nhật &amp; xuất CSV</h3>
+            <p>Gõ từ khóa không dấu vào ô tìm kiếm (chọn “Tất cả (5 trường)” hoặc từng trường). Khi thư mục thay đổi, bấm <strong>Cập nhật</strong>; bấm <strong>Xuất CSV</strong> để lưu báo cáo UTF-8 có BOM.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD / TRIAL -->
+    <section class="section trial" id="tai-ve" aria-labelledby="trial-title">
+      <div class="container">
+        <div class="trial-card">
+          <div class="trial-info">
+            <p class="kicker">Bản dùng ngay</p>
+            <h2 id="trial-title">Tải bản trải nghiệm 30 ngày về máy</h2>
+            <p class="trial-lead">Không cần đăng ký, không cần tài khoản, không cần mạng. Bản dùng ngay là gói portable <code>.zip</code>; thời gian trải nghiệm 30 ngày được tính từ lần chạy đầu tiên trên máy của bạn.</p>
+            <ul class="ticks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Đầy đủ tính năng: quét &amp; OCR offline, 5 trường metadata, SQLite chống trùng, tìm kiếm, CSV 11 cột</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Chạy hoàn toàn trên máy, không gửi nội dung tài liệu ra mạng</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Hết 30 ngày: ứng dụng khóa mềm và hướng dẫn kích hoạt; dữ liệu SQLite/tệp gốc luôn nguyên vẹn</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Không cần cài đặt — giải nén và chạy <code>havs-doc-classify.exe</code> (Windows 10/11 x64)</span></li>
+            </ul>
+            <p class="trial-contact">Bản chính thức: xem <a href="#kich-hoat">3 bước kích hoạt</a> (kể cả máy không có mạng). Cần hỗ trợ? Chat Zalo <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">0982 958 730</a> hoặc gửi email <a href="mailto:mierpmta2024@gmail.com">mierpmta2024@gmail.com</a>.</p>
+          </div>
+
+          <div class="download-card">
+            <div class="download-head">
+              <img src="/havs-doc-classify/assets/icon.png" width="56" height="56" alt="" class="download-icon">
+              <div>
+                <h3>HDC-Phân loại văn bản <span class="ver">v1.1.0</span></h3>
+                <p class="download-sub">Bản dùng ngay · Trải nghiệm 30 ngày · Windows 10/11 x64</p>
+              </div>
+            </div>
+
+            <a class="btn btn-primary btn-block btn-lg" href="https://github.com/havsapp/havs-doc-classify/releases/download/v1.1.0/Havs-DocClassify-1.1.0-windows-x64.zip">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Tải bản dùng ngay (.zip)
+            </a>
+            <p class="download-meta">75,3 MB · Giải nén và chạy <code>havs-doc-classify.exe</code> · Không cần cài đặt</p>
+
+            <div class="sha-box">
+              <div class="sha-head">
+                <span>SHA-256</span>
+                <button class="copy-btn" type="button" data-copy="1d6ae86e59c615843f23a6d4ae146f8371b904c02e2287c08491f3f4130ad941" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span data-copy-label>Sao chép</span>
+                </button>
+              </div>
+              <code class="sha-value" id="sha-value">1d6ae86e59c615843f23a6d4ae146f8371b904c02e2287c08491f3f4130ad941</code>
+            </div>
+            <p class="download-meta">Kiểm tra: <code>Get-FileHash .\Havs-DocClassify-1.1.0-windows-x64.zip -Algorithm SHA256</code> — kết quả phải khớp mã trên.</p>
+
+            <ol class="install-steps" role="list">
+              <li>Tải tệp <code>.zip</code> về máy</li>
+              <li>Giải nén ra thư mục bất kỳ</li>
+              <li>Chạy <code>havs-doc-classify.exe</code></li>
+            </ol>
+
+            <div class="smart-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <p><strong>Bản dựng chưa ký số:</strong> Windows SmartScreen có thể hiện cảnh báo. Bấm <em>More info</em> → <em>Run anyway</em>, và nên đối chiếu mã SHA-256 ở trên trước khi chạy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KÍCH HOẠT BẢN CHÍNH THỨC (3 BƯỚC) -->
+    <section class="section activate-section" id="kich-hoat" data-activation data-activation-mode="req1"
+             data-product-name="HDC-Phân loại văn bản" data-product-code="HDC"
+             aria-labelledby="kich-hoat-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">Bản chính thức</p>
+          <h2 id="kich-hoat-title">3 bước kích hoạt bản chính thức</h2>
+          <p class="section-lead">
+            Bản trải nghiệm đầy đủ tính năng trong <strong>30 ngày</strong>; hết hạn, dữ liệu SQLite và tệp tài liệu
+            gốc của bạn vẫn được giữ nguyên. Kích hoạt offline 1-Click ngay trên máy tính, không cần mạng.
+            Liên hệ Zalo/email để nhận thông tin bản chính thức và chuỗi <code>LIC1.</code> / tệp <code>.lic</code>.
+          </p>
+        </header>
+
+        <div class="machine-card" role="region" aria-labelledby="machine-label">
+          <div class="machine-card-head">
+            <span class="machine-icon" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span>
+            <div>
+              <label class="machine-label" id="machine-label" for="machine-code-input">Mã máy của bạn (<code>REQ1.</code>)</label>
+              <p class="machine-help">Mở <strong>HDC-Phân loại văn bản</strong> → bấm badge trải nghiệm trên header (hoặc <strong>Bản quyền</strong>) → bấm <strong>Sao chép mã máy</strong> (hoặc <strong>Xuất tệp .req</strong> cho máy không có mạng) rồi dán vào ô dưới để soạn sẵn tin nhắn Zalo.</p>
+            </div>
+          </div>
+          <div class="machine-row">
+            <input class="machine-input machine-input-req1" id="machine-code-input" data-machine-input type="text"
+                   name="machine" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   maxlength="600" placeholder="Dán mã REQ1. sao chép từ ứng dụng" aria-describedby="machine-status">
+            <div class="machine-current">
+              <span>Mã máy:</span>
+              <strong data-machine-code>–</strong>
+              <button class="copy-btn" type="button" data-copy-machine disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Sao chép mã</span>
+              </button>
+            </div>
+          </div>
+          <p class="machine-status" id="machine-status" data-machine-status role="status" aria-live="polite">
+            Đang chờ mã máy. Mở ứng dụng → Sao chép mã máy (REQ1.) rồi dán vào ô trên.
+          </p>
+        </div>
+
+        <div class="activate-grid">
+          <article class="activate-card">
+            <div class="activate-card-head">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Gửi mã máy (<code>REQ1.</code>) qua Zalo &amp; nhận thông tin</h3>
+            </div>
+            <p>Sao chép nội dung soạn sẵn (hoặc gửi tệp <code>.req</code>) cho HAVS qua Zalo hoặc email. HAVS xác nhận mã máy và trao đổi trực tiếp thông tin bản chính thức qua Zalo/email.</p>
+            <div class="message-box">
+              <p class="message-label">Nội dung sẽ gửi</p>
+              <p class="message-text" data-activation-message>Xin chào HAVS, tôi muốn nhận bản chính thức HDC-Phân loại văn bản. Mã máy: (chưa có)</p>
+              <div class="copy-row">
+                <button class="btn btn-ghost btn-sm" type="button" data-copy-message disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>Sao chép nội dung</span>
+                </button>
+                <a class="btn btn-zalo btn-sm" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+                  <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+                  Mở Zalo
+                </a>
+              </div>
+            </div>
+            <div class="qr-panel">
+              <img src="/assets/qr/zalo.png" width="984" height="1200" loading="lazy"
+                   alt="Mã QR Zalo hỗ trợ HAVS">
+              <p class="qr-caption"><strong>Quét QR Zalo</strong><br>hoặc bấm <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">zalo.me/0982958730</a></p>
+            </div>
+          </article>
+
+          <article class="activate-card">
+            <div class="activate-card-head">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Chuyển khoản theo thông tin HAVS gửi</h3>
+            </div>
+            <p>Sau khi xác nhận mã máy và trao đổi qua Zalo/email, HAVS gửi thông tin chuyển khoản cùng nội dung ghi rõ theo mã máy. Ghi đúng nội dung bên dưới rồi gửi ảnh xác nhận qua Zalo.</p>
+            <div class="qr-panel">
+              <p class="qr-caption"><strong>Nội dung chuyển khoản</strong><br>Gồm mã sản phẩm HDC và 4 ký tự cuối của mã máy:</p>
+              <div class="copy-row copy-row-center">
+                <code class="memo-code" data-transfer-memo>HDC —</code>
+                <button class="copy-btn" type="button" data-copy-memo disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span>Sao chép nội dung CK</span>
+                </button>
+              </div>
+              <p class="qr-hint">Thông tin chuyển khoản được trao đổi riêng qua Zalo/email; không công khai trên trang.</p>
+            </div>
+          </article>
+
+          <article class="activate-card">
+            <div class="activate-card-head">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Nhận mã <code>LIC1.</code> / tệp <code>.lic</code> và kích hoạt 1-Click</h3>
+            </div>
+            <p>Sau khi xác nhận thanh toán, HAVS gửi chuỗi bản quyền <code>LIC1.</code> và tệp <code>.lic</code> qua Zalo. Bản quyền đã ký số và gắn đúng máy của bạn.</p>
+            <ol class="activate-instructions" role="list">
+              <li><strong>Sao chép chuỗi <code>LIC1.</code></strong> hoặc chép tệp <code>.lic</code> sang máy tính (USB/Bluetooth nếu máy không có mạng).</li>
+              <li>Mở <strong>HDC-Phân loại văn bản</strong> → bấm badge trải nghiệm trên header → hộp thoại <strong>Bản quyền &amp; kích hoạt offline (1-Click)</strong> (hoặc màn hình kích hoạt khi hết hạn).</li>
+              <li>Dán chuỗi <code>LIC1.</code> rồi bấm <strong>Kích hoạt ngay</strong>, hoặc bấm <strong>Chọn tệp .lic (1-Click)</strong>, hoặc <strong>kéo-thả tệp <code>.lic</code></strong> vào cửa sổ ứng dụng.</li>
+            </ol>
+            <div class="activate-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <p>Ứng dụng xác thực chữ ký Ed25519 + HWID hoàn toàn offline; badge chuyển thành “Bản quyền” ngay lập tức và dùng không giới hạn thời gian. Dữ liệu của bạn luôn được giữ nguyên.</p>
+            </div>
+          </article>
+        </div>
+        <p class="activate-copy-status" data-copy-status role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="cau-hoi" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <header class="section-head left">
+          <p class="kicker">Câu hỏi thường gặp</p>
+          <h2 id="faq-title">Những điều bạn có thể đang thắc mắc</h2>
+        </header>
+        <div class="faq-list">
+          <details>
+            <summary>Bản trải nghiệm có giới hạn gì?</summary>
+            <p>Bản trải nghiệm dùng đầy đủ tính năng trong <strong>30 ngày</strong> kể từ lần chạy đầu tiên trên máy. Không cần đăng ký tài khoản và không cần kết nối mạng. Header hiển thị badge “Trải nghiệm: còn N ngày”. Khi hết 30 ngày, ứng dụng khóa mềm và hiển thị hướng dẫn liên hệ HAVS để nhận bản chính thức.</p>
+          </details>
+          <details>
+            <summary>Hết 30 ngày trải nghiệm thì làm sao để dùng tiếp?</summary>
+            <p>Bản chính thức dùng không giới hạn thời gian. Mở ứng dụng, bấm badge trải nghiệm để lấy mã máy <code>REQ1...</code> (hoặc xuất tệp <code>.req</code>), gửi qua Zalo/email theo <a href="#kich-hoat">3 bước kích hoạt</a> để nhận chuỗi <code>LIC1...</code> hoặc tệp <code>.lic</code>, rồi kích hoạt offline. Dữ liệu SQLite và tệp gốc của bạn vẫn nguyên vẹn.</p>
+          </details>
+          <details>
+            <summary>Hết hạn trải nghiệm thì dữ liệu của tôi có mất không?</summary>
+            <p>Không. Dữ liệu văn bản nằm tại <code>data\documents.sqlite</code> (bản portable, cạnh thư mục chạy) hoặc <code>%LOCALAPPDATA%\Programs\Havs-DocClassify\data\</code> (bản cài đặt). Trạng thái trải nghiệm lưu tại <code>%LOCALAPPDATA%\havs-doc-classify\trial.dat</code> và Registry <code>HKCU</code>; bản quyền lưu tại <code>license.lic</code> cạnh tệp exe hoặc trong <code>%LOCALAPPDATA%\havs-doc-classify\</code>. Khóa mềm không xóa dữ liệu hay tệp gốc.</p>
+          </details>
+          <details>
+            <summary>Máy không có mạng có kích hoạt bản chính thức được không?</summary>
+            <p>Được. Bạn lấy mã máy <code>REQ1...</code> trong ứng dụng (có thể xuất tệp <code>.req</code>), gửi cho HAVS qua điện thoại/Zalo hoặc email từ máy khác. Sau khi nhận chuỗi <code>LIC1...</code> hoặc tệp <code>.lic</code>, chép sang máy tính bằng USB/Bluetooth rồi dán chuỗi, chọn tệp hoặc kéo-thả tệp <code>.lic</code> vào cửa sổ ứng dụng. Ứng dụng xác thực chữ ký Ed25519 và HWID hoàn toàn offline.</p>
+          </details>
+          <details>
+            <summary>Ứng dụng có gửi dữ liệu lên Internet hay cloud không?</summary>
+            <p>Không. Toàn bộ quá trình quét, OCR, chuẩn hóa metadata, lưu SQLite, xuất CSV và kích hoạt bản quyền diễn ra trên máy của bạn. Ứng dụng không gửi nội dung tài liệu ra mạng, không có telemetry hay tài khoản trực tuyến.</p>
+          </details>
+          <details>
+            <summary>Ứng dụng đọc được những định dạng nào và có giới hạn gì?</summary>
+            <p>Hỗ trợ <code>.txt</code>, <code>.md</code>, <code>.docx</code>, <code>.doc</code>, <code>.pdf</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.tif</code>, <code>.tiff</code>. PDF chỉ trích text/OCR tối đa <strong>3 trang đầu</strong>; ảnh TIFF nhiều trang chỉ đọc trang đầu. DOC được đọc qua LibreOffice nếu có, sau đó tài liệu tương đương cùng mã, cuối cùng là bộ đọc DOC thuần Rust. Tệp lỗi hoặc thiếu trường được đánh dấu <code>needs_review</code> để bạn kiểm tra.</p>
+          </details>
+          <details>
+            <summary>Cấu hình máy cần gì?</summary>
+            <p>Windows 10/11 x64. Không cần cài Python, Node.js, Rust, ONNX Runtime hay Internet; model OCR <code>vi_PP-OCRv6</code> và font Be Vietnam Pro đã nhúng sẵn trong ứng dụng. Không bắt buộc LibreOffice; nếu có, ứng dụng dùng thêm để chuyển DOC sang DOCX.</p>
+          </details>
+          <details>
+            <summary>Vì sao Windows hiện cảnh báo khi tôi chạy tệp .exe?</summary>
+            <p>Bản dựng chưa có chữ ký số nên SmartScreen có thể cảnh báo với phần mềm mới. Bạn bấm <em>More info</em> → <em>Run anyway</em>. Để yên tâm, hãy đối chiếu mã SHA-256 của tệp tải về với mã công bố trên trang này trước khi chạy.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIÊN HỆ & PHẢN HỒI -->
+    <section class="section feedback-section" id="lien-he" aria-labelledby="feedback-title">
+      <div class="container">
+        <div class="feedback-grid">
+          <div class="feedback-intro">
+            <p class="kicker">Liên hệ &amp; Phản hồi</p>
+            <h2 id="feedback-title">Phản hồi về <span class="hl">HDC-Phân loại văn bản</span>.</h2>
+            <p class="section-lead">Phản hồi của bạn được gắn sẵn với HDC-Phân loại văn bản để HAVS nắm đúng ngữ cảnh và trả lời qua email hoặc Zalo. Phản hồi là riêng tư — không hiển thị công khai.</p>
+
+            <ol class="feedback-steps" role="list">
+              <li>
+                <span class="feedback-step-num" aria-hidden="true">1</span>
+                <div><strong>Chọn loại phản hồi</strong><span>Phần mềm đã được chọn sẵn là HDC-Phân loại văn bản — bạn có thể đổi nếu cần.</span></div>
+              </li>
+              <li>
+                <span class="feedback-step-num" aria-hidden="true">2</span>
+                <div><strong>Gửi qua email hoặc Zalo</strong><span>Biểu mẫu soạn sẵn nội dung kèm mã tham chiếu riêng.</span></div>
+              </li>
+              <li>
+                <span class="feedback-step-num" aria-hidden="true">3</span>
+                <div><strong>Nhận trả lời trực tiếp</strong><span>HAVS phản hồi qua email hoặc Zalo bạn để lại.</span></div>
+              </li>
+            </ol>
+
+            <div class="feedback-channels">
+              <p class="feedback-channels-title">Hoặc liên hệ trực tiếp</p>
+              <ul class="contact-list" role="list">
+                <li>
+                  <a class="contact-link" href="https://zalo.me/0982958730" target="_blank" rel="noopener">
+                    <span class="contact-ico"><svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg></span>
+                    <span class="contact-text"><small>Zalo</small><strong>0982 958 730</strong></span>
+                    <svg class="icon contact-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="contact-link" href="mailto:mierpmta2024@gmail.com">
+                    <span class="contact-ico mail"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                    <span class="contact-text"><small>Email</small><strong>mierpmta2024@gmail.com</strong></span>
+                    <svg class="icon contact-go" aria-hidden="true"><use href="#i-arrow"/></svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="feedback-tracking">
+              <span class="feedback-tracking-icon" aria-hidden="true"><svg class="icon"><use href="#i-hash"/></svg></span>
+              <div>
+                <strong>Mã tham chiếu cho mỗi phản hồi</strong>
+                <p>Mỗi lần gửi, biểu mẫu tạo mã riêng (VD: <code>HDC-261228-A7F3</code>) để HAVS đối chiếu và trả lời đúng phản hồi. Tra cứu trực tuyến sẽ mở khi HAVS kết nối máy chủ phản hồi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback-card" data-feedback-wrap>
+            <div class="feedback-card-head">
+              <div>
+                <h3>Biểu mẫu phản hồi</h3>
+                <p>Điền thông tin bên dưới — nội dung sẽ được soạn sẵn để gửi qua email hoặc Zalo.</p>
+              </div>
+              <span class="privacy-pill"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Riêng tư</span>
+            </div>
+
+            <form class="feedback-form" data-feedback-form novalidate>
+              <div class="field">
+                <label for="feedback-software">Phần mềm <span class="req" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="feedback-software" name="software" required aria-describedby="feedback-software-error">
+                    <option value="" disabled>Chọn phần mềm…</option>
+                    <option value="havs-text-search" data-name="Havs Text Search">Havs Text Search</option>
+                    <option value="havs-audio" data-name="HAVS Audio">HAVS Audio</option>
+                    <option value="havs-lanshare-data" data-name="HAVS Sharing Data">HAVS Sharing Data</option>
+                    <option value="h-pdf-full" data-name="H-PDF Full">H-PDF Full</option>
+                    <option value="havs-doc-classify" data-name="HDC-Phân loại văn bản" selected>HDC-Phân loại văn bản</option>
+                    <option value="khac" data-name="Phần mềm khác / đề xuất mới">Phần mềm khác / đề xuất mới</option>
+                  </select>
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                </div>
+                <p class="field-error" id="feedback-software-error" data-error-for="software" aria-live="polite"></p>
+              </div>
+
+              <fieldset class="field field-type" aria-describedby="feedback-type-error">
+                <legend>Loại phản hồi <span class="req" aria-hidden="true">*</span></legend>
+                <div class="type-options">
+                  <label class="type-option">
+                    <input type="radio" name="type" value="bug" required>
+                    <span>Báo lỗi</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="feature">
+                    <span>Góp ý tính năng</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="question">
+                    <span>Câu hỏi</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="other">
+                    <span>Khác</span>
+                  </label>
+                </div>
+                <p class="field-error" id="feedback-type-error" data-error-for="type" aria-live="polite"></p>
+              </fieldset>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="feedback-name">Tên / cách xưng hô <span class="optional">(không bắt buộc)</span></label>
+                  <input id="feedback-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="VD: Anh Minh">
+                </div>
+                <div class="field">
+                  <label for="feedback-contact">Email hoặc Zalo để nhận trả lời <span class="req" aria-hidden="true">*</span></label>
+                  <input id="feedback-contact" name="contact" type="text" inputmode="email" maxlength="120" autocomplete="email" placeholder="email hoặc số Zalo" required aria-describedby="feedback-contact-error">
+                  <p class="field-error" id="feedback-contact-error" data-error-for="contact" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label for="feedback-message">Nội dung phản hồi <span class="req" aria-hidden="true">*</span></label>
+                  <span class="char-count" data-char-count>0 / 1500</span>
+                </div>
+                <textarea id="feedback-message" name="message" rows="5" maxlength="1500" minlength="10" required placeholder="Mô tả điều bạn gặp phải hoặc mong muốn… Càng cụ thể (phiên bản, thao tác, thông báo lỗi) càng dễ hỗ trợ." aria-describedby="feedback-message-error"></textarea>
+                <p class="field-error" id="feedback-message-error" data-error-for="message" aria-live="polite"></p>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="feedback-website">Website</label>
+                <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="feedback-submit-row">
+                <button class="btn btn-primary btn-lg" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                  Gửi qua email
+                </button>
+                <button class="btn btn-ghost btn-lg" type="button" data-feedback-zalo>
+                  <svg class="zalo-icon" aria-hidden="true"><use href="#i-zalo"/></svg>
+                  Gửi qua Zalo
+                </button>
+              </div>
+              <p class="form-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Biểu mẫu soạn nội dung ngay trên trình duyệt và mở ứng dụng email/Zalo — trang web không lưu dữ liệu của bạn.</p>
+            </form>
+
+            <div class="feedback-result" data-feedback-result hidden tabindex="-1" aria-live="polite">
+              <div class="feedback-result-head">
+                <span class="feedback-result-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                <div>
+                  <strong data-feedback-result-title>Phản hồi đã sẵn sàng để gửi</strong>
+                  <p data-feedback-result-desc></p>
+                </div>
+              </div>
+              <div class="feedback-ref">
+                <span>Mã tham chiếu</span>
+                <code data-feedback-ref>—</code>
+                <button class="copy-btn" type="button" data-feedback-copy-ref>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span data-feedback-ref-label>Sao chép mã</span>
+                </button>
+              </div>
+              <div class="feedback-result-actions">
+                <a class="btn btn-primary" data-feedback-mailto href="#">Mở email</a>
+                <a class="btn btn-ghost" data-feedback-zalo-link href="https://zalo.me/0982958730" target="_blank" rel="noopener">Mở Zalo</a>
+                <button class="btn btn-ghost" type="button" data-feedback-copy>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span data-feedback-copy-label>Sao chép nội dung</span>
+                </button>
+              </div>
+              <p class="feedback-copy-status" data-feedback-status role="status" aria-live="polite"></p>
+              <details class="feedback-preview">
+                <summary>Xem nội dung sẽ gửi</summary>
+                <pre data-feedback-preview></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/havs-logo.png" width="32" height="32" alt="" class="brand-icon">
+        <div>
+          <strong>HAVS · HDC-Phân loại văn bản</strong>
+          <p>Phân loại &amp; trích xuất metadata văn bản pháp luật offline — OCR tiếng Việt nhúng sẵn, SQLite chống trùng, CSV UTF-8.</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết chân trang">
+        <a href="/">Trang chủ HAVS</a>
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#cach-dung">Cách dùng</a>
+        <a href="#tai-ve">Tải về</a>
+        <a href="#kich-hoat">Kích hoạt</a>
+        <a href="#cau-hoi">Câu hỏi</a>
+        <a href="#lien-he">Liên hệ &amp; Phản hồi</a>
+        <a href="https://zalo.me/0982958730" target="_blank" rel="noopener">Zalo</a>
+        <a href="mailto:mierpmta2024@gmail.com">Email</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 HAVS · LongPV. HDC-Phân loại văn bản là phần mềm dành cho Windows 10/11 x64.</p>
+      <p>Không thu thập dữ liệu · Không cookie theo dõi</p>
+    </div>
+  </footer>
+
+  <script src="/script.js" defer></script>
+  <script src="/settings.js" defer></script>
+</body>
+</html>

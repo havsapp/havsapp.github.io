@@ -13,6 +13,9 @@ Trang chủ **HAVS** — kho phần mềm trải nghiệm cho Windows. Mỗi ph�
   · Kích hoạt bản chính thức: <https://havsapp.github.io/havs-lanshare-data/#kich-hoat>
 - H-PDF Full: <https://havsapp.github.io/h-pdf-full/>
   · Bản dùng ngay (zip + SHA-256): <https://github.com/havsapp/h-pdf-full/releases>
+- HDC-Phân loại văn bản: <https://havsapp.github.io/havs-doc-classify/>
+  · Bản dùng ngay (zip + SHA-256): <https://github.com/havsapp/havs-doc-classify/releases>
+  · Kích hoạt bản chính thức: <https://havsapp.github.io/havs-doc-classify/#kich-hoat>
 - Liên hệ: Zalo [0982 958 730](https://zalo.me/0982958730) · Email <mierpmta2024@gmail.com>
 
 ## Cấu trúc
@@ -28,6 +31,8 @@ havs-lanshare-data/index.html Trang riêng của HAVS Sharing Data (chia sẻ t�
 havs-lanshare-data/assets/  Tài nguyên riêng của HAVS Sharing Data: icon, ảnh OG, ảnh minh hoạ (screenshots/), QR chuyển khoản (qr/bank.png)
 h-pdf-full/index.html       Trang riêng của H-PDF Full (hơn 100 công cụ PDF, bản dùng ngay, minh hoạ CSS, FAQ)
 h-pdf-full/assets/          Tài nguyên riêng của H-PDF Full: icon, ảnh OG (og-cover.png)
+havs-doc-classify/index.html Trang riêng của HDC-Phân loại văn bản (OCR offline, metadata pháp luật, section #kich-hoat)
+havs-doc-classify/assets/  Tài nguyên riêng của HDC-Phân loại văn bản: icon, ảnh OG, ảnh chụp (screenshots/)
 assets/                     Tài nguyên dùng chung toàn site: icon + logo HAVS (nguồn: assets/havs-logo.svg, PNG xuất từ đó), favicon, font Be Vietnam Pro (OFL), QR Zalo dùng chung (qr/zalo.png), ảnh OG trang chủ (og-cover-hub.png)
 styles.css, script.js       CSS và JS dùng chung (đường dẫn tuyệt đối từ gốc)
 activation.js               JS riêng cho trang kích hoạt (đọc #may=, nội dung soạn sẵn, nút sao chép)
