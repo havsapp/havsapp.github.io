@@ -11,7 +11,7 @@
   <meta property="og:locale" content="vi_VN">
   <meta property="og:site_name" content="HAVS">
   <meta property="og:title" content="HDC-Phân loại văn bản — Phân loại &amp; trích xuất metadata văn bản pháp luật">
-  <meta property="og:description" content="Quét đệ quy DOCX, DOC, PDF, ảnh scan; OCR tiếng Việt vi_PP-OCRv6 nhúng sẵn; chuẩn hóa 5 trường metadata, lưu SQLite và xuất CSV UTF-8. Trải nghiệm 30 ngày, kích hoạt offline.">
+  <meta property="og:description" content="Quét đệ quy DOCX, DOC, PDF, ảnh scan; OCR tiếng Việt nhúng sẵn; chuẩn hóa 5 trường metadata, lưu SQLite và xuất CSV UTF-8. Trải nghiệm 30 ngày, kích hoạt offline.">
   <meta property="og:url" content="https://havsapp.github.io/havs-doc-classify/">
   <meta property="og:image" content="https://havsapp.github.io/havs-doc-classify/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
@@ -205,7 +205,7 @@
           <h1 id="hero-title">Phân loại và trích xuất metadata văn bản pháp luật <span class="hl">offline</span>.</h1>
           <p class="hero-lead">
             Quét đệ quy <code>.docx</code>, <code>.doc</code>, <code>.pdf</code> và ảnh scan; OCR tiếng Việt
-            <strong>vi_PP-OCRv6 nhúng sẵn</strong> ngay trên máy. Ứng dụng tự điền 5 trường
+            <strong>nhúng sẵn</strong> ngay trên máy, xử lý offline. Ứng dụng tự điền 5 trường
             <strong>Số văn bản, Tên văn bản, Cơ quan phát hành, Ngày phát hành, Loại văn bản</strong>,
             lưu SQLite chống trùng theo SHA-256 và xuất CSV UTF-8.
           </p>
@@ -241,7 +241,7 @@
           </div>
           <div class="float-card float-speed" aria-hidden="true">
             <svg class="icon"><use href="#i-scan"/></svg>
-            <span><strong>vi_PP-OCRv6</strong> · OCR offline</span>
+            <span><strong>OCR tiếng Việt</strong> · chạy offline</span>
           </div>
         </div>
       </div>
@@ -252,7 +252,7 @@
       <div class="container trust-grid">
         <div class="trust-item">
           <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
-          <div><strong>OCR offline nhúng sẵn</strong><span>Model vi_PP-OCRv6 (ONNX) nằm sẵn trong ứng dụng, không cần tải thêm.</span></div>
+          <div><strong>OCR offline nhúng sẵn</strong><span>Bộ nhận dạng tiếng Việt nằm sẵn trong ứng dụng, không cần tải thêm.</span></div>
         </div>
         <div class="trust-item">
           <span class="trust-icon orange"><svg class="icon" aria-hidden="true"><use href="#i-files"/></svg></span>
@@ -282,7 +282,7 @@
           <div class="feature-copy">
             <p class="feature-tag"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>Quét &amp; OCR đa định dạng</p>
             <h3>Đọc DOCX, DOC, PDF và ảnh scan bằng OCR tiếng Việt offline</h3>
-            <p>Quét <strong>đệ quy</strong> các tệp <code>.txt</code>, <code>.md</code>, <code>.docx</code>, <code>.doc</code>, <code>.pdf</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.tif</code>, <code>.tiff</code>. PDF lấy text tối đa <strong>3 trang đầu</strong>; PDF scan không có lớp text được render bằng <code>hayro</code> rồi OCR bằng <strong>vi_PP-OCRv6</strong>.</p>
+            <p>Quét <strong>đệ quy</strong> các tệp <code>.txt</code>, <code>.md</code>, <code>.docx</code>, <code>.doc</code>, <code>.pdf</code>, <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.tif</code>, <code>.tiff</code>. PDF lấy text tối đa <strong>3 trang đầu</strong>; PDF scan không có lớp text được render thành ảnh rồi OCR bằng bộ nhận dạng tiếng Việt nhúng sẵn.</p>
             <ul class="ticks" role="list">
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>DOC có 3 tầng fallback: LibreOffice (nếu có) → tài liệu tương đương cùng mã → bộ đọc DOC thuần Rust</span></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Tự giải mã DOCX dùng bảng mã TCVN3 (font <code>.VnTime</code>, <code>.VnTimeH</code>…) về Unicode</span></li>
@@ -629,7 +629,7 @@
                   <span>Sao chép nội dung CK</span>
                 </button>
               </div>
-              <p class="qr-hint">Thông tin chuyển khoản được trao đổi riêng qua Zalo/email; không công khai trên trang.</p>
+              <p class="qr-hint">Cảm ơn bạn đã ủng hộ.</p>
             </div>
           </article>
 
@@ -688,7 +688,7 @@
           </details>
           <details>
             <summary>Cấu hình máy cần gì?</summary>
-            <p>Windows 10/11 x64. Không cần cài Python, Node.js, Rust, ONNX Runtime hay Internet; model OCR <code>vi_PP-OCRv6</code> và font Be Vietnam Pro đã nhúng sẵn trong ứng dụng. Không bắt buộc LibreOffice; nếu có, ứng dụng dùng thêm để chuyển DOC sang DOCX.</p>
+            <p>Windows 10/11 x64. Không cần cài Python, Node.js, Rust hay Internet; bộ OCR tiếng Việt và font hiển thị đã nhúng sẵn trong ứng dụng. Không bắt buộc LibreOffice; nếu có, ứng dụng dùng thêm để chuyển DOC sang DOCX.</p>
           </details>
           <details>
             <summary>Vì sao Windows hiện cảnh báo khi tôi chạy tệp .exe?</summary>
